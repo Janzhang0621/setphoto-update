@@ -310,6 +310,181 @@
   .seg-btn.active{ background:var(--accent); color:#fff; font-weight:600;}
   .sync-guard .btn.ghost{background:transparent;border-color:rgba(255,179,0,.5);color:#a47000;}
 
+  /* ================= V96 界面重构：启动欢迎页 ================= */
+  #splash{
+    position:fixed; inset:0; z-index:500; color:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(56,189,248,.28) 0%, transparent 46%),
+      radial-gradient(circle at 50% 110%, rgba(129,140,248,.26) 0%, transparent 55%),
+      linear-gradient(160deg,#14234a 0%,#0f172a 60%,#080e1c 100%);
+    transition:opacity .32s ease;
+  }
+  #splash.fade-out{opacity:0; pointer-events:none;}
+  #splash.hidden{display:none !important;}
+  .splash-stage{position:relative; width:260px; height:260px; display:flex; align-items:center; justify-content:center;}
+  .splash-ring{position:absolute; width:230px; height:230px; border-radius:50%; border:1px solid rgba(125,211,252,.28); animation:spSpin 14s linear infinite;}
+  .splash-ring.r2{width:186px;height:186px;border-style:dashed;border-color:rgba(167,139,250,.32);animation:spSpinRev 10s linear infinite;}
+  .splash-ring.r3{width:268px;height:268px;border-color:rgba(125,211,252,.12);animation:spSpin 22s linear infinite;}
+  .splash-glow{position:absolute; width:190px; height:190px; border-radius:50%;
+    background:radial-gradient(circle,rgba(56,189,248,.42) 0%,rgba(129,140,248,.2) 45%,transparent 72%);
+    animation:spBreathe 2.4s ease-in-out infinite;}
+  .splash-s{position:relative; font:800 108px/1 Arial,"Helvetica Neue",sans-serif; letter-spacing:-4px;
+    background:linear-gradient(180deg,#ffffff 0%,#7dd3fc 52%,#818cf8 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 10px 26px rgba(56,189,248,.55)); animation:spFloat 2.6s ease-in-out infinite;}
+  .splash-shine{position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px;
+    border-radius:50%; background:conic-gradient(from 0deg,transparent 0deg,rgba(255,255,255,.22) 40deg,transparent 90deg);
+    animation:spSpin 3.2s linear infinite; pointer-events:none;}
+  .splash-title{margin-top:6px; font-size:20px; font-weight:800; letter-spacing:5px; color:#eaf6ff;}
+  .splash-sub{margin-top:8px; font-size:12px; letter-spacing:3px; color:#8fb6d8;}
+  .splash-enter{margin-top:34px; padding:10px 30px; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(125,211,252,.5); color:#eaf6ff; font-size:13px; font-weight:700; letter-spacing:2px;
+    background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(129,140,248,.22)); backdrop-filter:blur(6px);}
+  .splash-enter:active{transform:scale(.96);}
+  .splash-tip{margin-top:14px; font-size:10px; color:#63809e; letter-spacing:1px;}
+  @keyframes spSpin{to{transform:rotate(360deg);}}
+  @keyframes spSpinRev{to{transform:rotate(-360deg);}}
+  @keyframes spBreathe{0%,100%{transform:scale(.88);opacity:.65;}50%{transform:scale(1.12);opacity:1;}}
+  @keyframes spFloat{0%,100%{transform:translateY(4px) scale(1);}50%{transform:translateY(-6px) scale(1.04);}}
+
+  /* ================= V96 首页：柔和渐变 + 卡片化 ================= */
+  body{
+    background:
+      radial-gradient(1100px 560px at 8% -10%, rgba(56,189,248,.16), transparent 62%),
+      radial-gradient(900px 520px at 100% 0%, rgba(167,139,250,.14), transparent 58%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  header{
+    background:linear-gradient(135deg,rgba(30,41,59,.96),rgba(17,27,46,.96));
+    backdrop-filter:blur(10px);
+  }
+  .hero-card{
+    position:relative; overflow:hidden; margin:4px 0 12px; padding:17px 16px 14px;
+    border-radius:22px; color:#fff;
+    background:linear-gradient(135deg,#1d4ed8 0%,#4338ca 46%,#0e7490 100%);
+    box-shadow:0 14px 34px rgba(2,8,23,.42);
+  }
+  .hero-card::before{content:""; position:absolute; right:-60px; top:-90px; width:230px; height:230px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);}
+  .hero-card::after{content:""; position:absolute; left:-40px; bottom:-110px; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle,rgba(125,211,252,.18),transparent 70%);}
+  .hero-card > *{position:relative; z-index:1;}
+  .hero-eyebrow{font-size:10px; letter-spacing:2.5px; color:rgba(224,242,254,.75); font-weight:700;}
+  .hero-title{font-size:19px; font-weight:800; margin-top:2px; letter-spacing:.5px;}
+  .hero-sub{font-size:11px; color:rgba(224,242,254,.78); margin-top:3px;}
+  .hero-main{display:flex; align-items:center; gap:16px; margin-top:12px;}
+  .hero-ring{position:relative; width:104px; height:104px; flex-shrink:0;}
+  .hero-ring svg{width:104px; height:104px; display:block;}
+  .hero-ring .hero-rate{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:21px; font-weight:800; color:#fff;}
+  .hero-metrics{flex:1; display:grid; grid-template-columns:repeat(2,1fr); gap:7px 10px; min-width:0;}
+  .hero-metric{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.16);
+    border-radius:11px; padding:6px 8px; display:flex; align-items:baseline; gap:5px;}
+  .hero-metric b{font-size:16px; font-weight:800; line-height:1.1;}
+  .hero-metric span{font-size:10px; color:rgba(226,248,255,.82);}
+  .hero-bar{height:8px; margin-top:13px; border-radius:999px; background:rgba(255,255,255,.2); overflow:hidden;}
+  .hero-bar > i{display:block; height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#a5f3fc,#ffffff); transition:width .45s ease;}
+  .hero-foot{display:flex; justify-content:space-between; margin-top:7px; font-size:10px; color:rgba(226,248,255,.85);}
+  .board-entry{
+    display:flex; align-items:center; gap:11px; margin:0 0 12px; padding:12px 13px; cursor:pointer;
+    border-radius:16px; border:1px solid rgba(167,139,250,.28);
+    background:linear-gradient(120deg,rgba(56,189,248,.14),rgba(167,139,250,.16));
+    box-shadow:0 6px 18px rgba(2,8,23,.22);
+  }
+  .board-entry:active{transform:scale(.99);}
+  .board-entry .be-ic{width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    font-size:19px; background:linear-gradient(135deg,#38bdf8,#818cf8); color:#06172b;}
+  .board-entry .be-txt{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .board-entry .be-txt b{font-size:13px; color:#e8f4ff;}
+  .board-entry .be-txt span{font-size:10px; color:var(--muted);}
+  .board-entry .be-arrow{font-size:20px; color:#7dd3fc;}
+  .stats{
+    border-radius:16px; padding:9px 9px 6px;
+    background:linear-gradient(135deg,rgba(30,41,59,.85),rgba(30,41,59,.55));
+    border:1px solid rgba(148,163,184,.12);
+  }
+  .stat{background:rgba(15,23,42,.45); border:1px solid rgba(148,163,184,.12); border-radius:12px;}
+  .set-list{gap:10px;}
+  .set-item{
+    background:linear-gradient(135deg,rgba(30,41,59,.96),rgba(23,33,53,.92));
+    border:1px solid rgba(148,163,184,.15); border-radius:18px; padding:11px 11px;
+    box-shadow:0 8px 22px rgba(2,8,23,.28);
+  }
+  .set-item:active{transform:scale(.995);}
+  .set-item .set-thumb{
+    position:relative; width:52px; height:52px; flex-shrink:0; border-radius:13px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg,#38bdf8,#6366f1); color:#fff; font-weight:800; font-size:15px; letter-spacing:-.5px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .set-thumb::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 60%);}
+  .set-thumb i{position:absolute; right:2px; bottom:2px; z-index:1; font-style:normal; font-size:9px;
+    padding:1px 4px; border-radius:6px; background:rgba(2,8,23,.55); color:#e2f5ff;}
+  .set-item .as{font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .set-item .name{color:#dbe6f3;}
+  .grad-tag{font-size:9px; font-weight:700; padding:1px 7px; border-radius:999px; color:#eaf6ff;
+    background:linear-gradient(90deg,rgba(56,189,248,.35),rgba(167,139,250,.35));
+    border:1px solid rgba(125,211,252,.3); white-space:nowrap;}
+  .progress > i{background:linear-gradient(90deg,#38bdf8,#818cf8);}
+  .badge.done{background:linear-gradient(90deg,rgba(34,197,94,.22),rgba(34,197,94,.1)); border-color:rgba(34,197,94,.4); color:#86efac;}
+  .badge.doing{background:linear-gradient(90deg,rgba(245,158,11,.22),rgba(245,158,11,.1)); border-color:rgba(245,158,11,.4); color:#fcd34d;}
+  .badge.todo{background:rgba(148,163,184,.12); border-color:rgba(148,163,184,.3); color:#cbd5e1;}
+  .panel{border-color:rgba(148,163,184,.14); box-shadow:0 5px 18px rgba(2,8,23,.2);}
+
+  /* ================= V96 副屏看板前置页 ================= */
+  .board-hero{display:flex; align-items:center; gap:12px; margin-bottom:12px; padding:14px;
+    border-radius:18px; background:linear-gradient(125deg,rgba(56,189,248,.18),rgba(167,139,250,.18));
+    border:1px solid rgba(167,139,250,.26);}
+  .board-hero .bh-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:22px;background:linear-gradient(135deg,#a78bfa,#38bdf8);color:#081526;}
+  .board-hero b{display:block; font-size:14px; color:#eaf6ff;}
+  .board-hero span{font-size:11px; color:var(--muted);}
+
+  /* ================= V96 设置：分组菜单 ================= */
+  .settings-head{padding:12px 4px 4px;}
+  .settings-head .sh-t{font-size:18px; font-weight:800; color:#eaf6ff;}
+  .settings-head .sh-s{font-size:11px; color:var(--muted); margin-top:2px;}
+  .settings-grid{display:flex; flex-direction:column; gap:10px; margin-top:12px;}
+  .settings-tile{display:flex; align-items:center; gap:12px; cursor:pointer; min-height:62px; padding:11px 12px;
+    border-radius:16px; border:1px solid rgba(148,163,184,.15);
+    background:linear-gradient(135deg,rgba(30,41,59,.95),rgba(23,33,53,.9));
+    box-shadow:0 6px 18px rgba(2,8,23,.25);}
+  .settings-tile:active{transform:scale(.99);}
+  .settings-tile .st-ic{width:38px;height:38px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:19px; color:#06172b; background:linear-gradient(135deg,#38bdf8,#6366f1);}
+  .settings-tile .st-ic.purple{background:linear-gradient(135deg,#a78bfa,#ec4899);}
+  .settings-tile .st-ic.green{background:linear-gradient(135deg,#4ade80,#0ea5e9);}
+  .settings-tile .st-ic.orange{background:linear-gradient(135deg,#fbbf24,#f97316);}
+  .settings-tile .st-ic.cyan{background:linear-gradient(135deg,#22d3ee,#3b82f6);}
+  .settings-tile .st-ic.slate{background:linear-gradient(135deg,#94a3b8,#64748b);}
+  .settings-tile .st-txt{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .settings-tile .st-txt b{font-size:13px; color:#e8f2ff;}
+  .settings-tile .st-txt small{font-size:10px; color:var(--muted); margin-top:1px;}
+  .settings-tile .st-arrow{font-size:20px; color:#7dd3fc;}
+  .settings-detail-head{display:flex; align-items:center; gap:10px; margin:2px 0 4px;}
+  .settings-detail-head b{font-size:15px; color:#eaf6ff;}
+  .settings-detail-head .sdh-sp{flex:1;}
+  .io-tile{display:flex; align-items:center; gap:10px; margin-top:8px; padding:10px 12px; border-radius:13px;
+    cursor:pointer; background:linear-gradient(120deg,rgba(56,189,248,.12),rgba(167,139,250,.12));
+    border:1px solid rgba(125,211,252,.24);}
+  .io-tile:active{transform:scale(.99);}
+  .io-tile .iot-ic{font-size:19px;}
+  .io-tile .iot-tx{flex:1; display:flex; flex-direction:column;}
+  .io-tile .iot-tx b{font-size:12px; color:#e8f2ff;}
+  .io-tile .iot-tx small{font-size:10px; color:var(--muted);}
+
+  nav{
+    background:linear-gradient(180deg,rgba(30,41,59,.97),rgba(15,23,42,.98));
+    backdrop-filter:blur(12px);
+  }
+  nav .tab.on{background:rgba(56,189,248,.13); box-shadow:inset 0 -2px 0 var(--accent);}
+
+  @media (prefers-reduced-motion: reduce){
+    .splash-ring,.splash-glow,.splash-s,.splash-shine{animation:none !important;}
+  }
 </style>
 </head>
 <body>
@@ -337,6 +512,34 @@
 <main>
   <!-- 工作台 -->
   <section id="view-home">
+    <div class="hero-card">
+      <div class="hero-eyebrow">SHOOTING OVERVIEW</div>
+      <div class="hero-title">拍摄进度总览</div>
+      <div class="hero-sub">每一套都清晰在握 · 进度实时同步</div>
+      <div class="hero-main">
+        <div class="hero-ring">
+          <svg viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="50" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/>
+            <circle id="heroRingFg" cx="59" cy="59" r="50" fill="none" stroke="#a5f3fc" stroke-width="10"
+                    stroke-linecap="round" stroke-dasharray="0 314.16" transform="rotate(-90 59 59)"/>
+          </svg>
+          <div class="hero-rate" id="ovRate">0%</div>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric"><b id="ovDone">0</b><span>已完成</span></div>
+          <div class="hero-metric"><b id="ovTotal">0</b><span>总套装</span></div>
+          <div class="hero-metric"><b id="ovItem">0</b><span>单品</span></div>
+          <div class="hero-metric"><b id="ovPhoto">0</b><span>照片</span></div>
+        </div>
+      </div>
+      <div class="hero-bar"><i id="ovBar"></i></div>
+      <div class="hero-foot"><span>今日新增 <b id="ovToday">0</b> 张</span><span>已完成 / 全部套装</span></div>
+    </div>
+    <div class="board-entry" onclick="go('board')">
+      <div class="be-ic">📺</div>
+      <div class="be-txt"><b>副屏看板 · 快速进入</b><span>平板扫码选面 · 大字提示 · 遥控拍照</span></div>
+      <div class="be-arrow">›</div>
+    </div>
     <div class="stats" id="statsBar" style="padding:0 0 4px;">
       <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
       <div class="stat" data-f="done" onclick="setFilter('done')"><div class="num c-ok" id="stDone">0</div><div class="lbl">已完成</div></div>
@@ -358,6 +561,41 @@
         <button class="btn block" onclick="exportZip(currentList())">⬇ 导出照片 (ZIP)</button>
         <button class="btn block" onclick="exportCsv(currentList())">⬇ 导出清单 (CSV)</button>
       </div>
+    </div>
+  </section>
+
+  <!-- V96 副屏看板（从设置页前置为一级页面） -->
+  <section id="view-board" class="hidden">
+    <div class="board-hero">
+      <div class="bh-ic">📺</div>
+      <div><b>副屏看板</b><span>主手机开热点 · 平板连同一 WiFi 打开看板地址</span></div>
+    </div>
+    <div class="panel" id="boardPanel">
+      <h3>📺 副屏看板（平板遥控拍摄）</h3>
+      <div class="hint" style="margin:0 0 12px;line-height:1.7;">
+        平板打开看板后可「扫标签拍照」识别套装 → 勾选本次要拍的面 → 按所选定位主屏；主屏只拍勾选的面，无需按清单顺序。
+      </div>
+      <div class="field"><label>看板地址（复制到平板浏览器）</label>
+        <input type="text" id="boardUrl" readonly value="获取中…" style="font-weight:700;color:#0a8f3c;font-size:15px;" />
+      </div>
+      <div class="hint" id="boardInfo" style="margin:4px 0 12px;">—</div>
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
+        <button class="btn" onclick="refreshBoardPanel()">🔄 刷新地址</button>
+        <button class="btn" onclick="pushBoardQueue();refreshBoardPanel()">🔄 刷新看板数据</button>
+        <button class="btn primary" onclick="boardNextLocal()">▶ 拍下一个未拍项</button>
+      </div>
+      <div id="boardCands" class="hint" style="margin-top:8px;"></div>
+      <div class="hint" style="margin-top:10px;line-height:1.7;">
+        ⚠️ 打不开请依次排查：<br/>
+        ① 主手机<b>先开热点</b>，平板连的是这个热点（不是别的 WiFi）；<br/>
+        ② 打开热点后回到本页点「🔄 刷新地址」（IP 会变）；<br/>
+        ③ 主手机 App <b>保持在前台</b>、屏幕别熄屏；<br/>
+        ④ 若上面列了多个地址，<b>逐个复制到平板浏览器试</b>，能打开的那个就是对的；<br/>
+        ⑤ 仍打不开多为手机热点的「AP 隔离」限制（个别机型），可换用两台设备连同一个普通路由器 WiFi。
+      </div>
+    </div>
+    <div class="shoot-actions">
+      <button class="btn" onclick="go('home')">◀ 返回工作台</button>
     </div>
   </section>
 
@@ -486,6 +724,10 @@
 
   <!-- 导入 -->
   <section id="view-import" class="hidden">
+    <div class="settings-detail-head">
+      <button class="btn sm" onclick="backToSettings('data')">‹ 返回设置</button>
+      <b>导入清单</b>
+    </div>
     <div class="panel">
       <h3>① 上传 Excel / CSV</h3>
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" onchange="onFilePicked(this)" />
@@ -520,6 +762,10 @@
 
   <!-- 导出 -->
   <section id="view-export" class="hidden">
+    <div class="settings-detail-head">
+      <button class="btn sm" onclick="backToSettings('data')">‹ 返回设置</button>
+      <b>导出照片 / 报表</b>
+    </div>
     <div class="muted" style="margin:0 4px 10px;">把已拍照片交给电脑或同事，两种方式任选：① 打包成 ZIP 下载，或 ② 直接在安卓手机里同步到文件夹。</div>
     <div class="panel">
       <h3>① 打包下载照片（ZIP）</h3>
@@ -559,8 +805,44 @@
 
   <!-- 设置 -->
   <section id="view-settings" class="hidden">
+    <!-- V96 分组设置：一级菜单 -->
+    <div id="settingsMenu">
+      <div class="settings-head">
+        <div class="sh-t">设置</div>
+        <div class="sh-s">按分类管理邮件、拍摄、数据与更新</div>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-tile" onclick="openSettings('mail')">
+          <div class="st-ic">✉️</div><div class="st-txt"><b>邮件</b><small>每周五进度周报 · SMTP 发送</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="openSettings('photo')">
+          <div class="st-ic green">🖼️</div><div class="st-txt"><b>照片</b><small>画质 / 尺寸 / 增强 / 居中</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="openSettings('general')">
+          <div class="st-ic cyan">⚙️</div><div class="st-txt"><b>设置</b><small>防抖连拍 / 取景辅助线</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="openSettings('guide')">
+          <div class="st-ic orange">📖</div><div class="st-txt"><b>使用说明</b><small>拍摄流程与常见问题</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="openSettings('data')">
+          <div class="st-ic purple">💾</div><div class="st-txt"><b>数据管理</b><small>备份 / 恢复 / 清空 / 导入导出</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="openSettings('update')">
+          <div class="st-ic">⬆️</div><div class="st-txt"><b>在线更新</b><small>免重装 APK 更新网页</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="openSettings('about')">
+          <div class="st-ic slate">ℹ️</div><div class="st-txt"><b>关于版本</b><small>当前版本与功能一览</small></div><div class="st-arrow">›</div>
+        </div>
+      </div>
+    </div>
+    <!-- V96 分组设置：二级详情（默认全部隐藏，由 openSettings 控制） -->
+    <div id="settingsDetailHead" class="settings-detail-head hidden">
+      <button class="btn sm" onclick="settingsBack()">‹ 返回</button>
+      <b id="settingsDetailTitle">设置</b>
+      <div class="sdh-sp"></div>
+    </div>
     <!-- V76 每周五进度周报邮件 -->
-    <div class="panel" id="mailPanel">
+    <div class="panel settings-group hidden" data-sg="mail" id="mailPanel">
       <h3>📧 每周五进度周报邮件</h3>
       <div class="hint" style="margin:0 0 12px;">
         每周五定时把<b>拍摄进度报表（CSV 附件）</b>与正文进度摘要发到你的邮箱。只填收件邮箱也能用（周五自动带好收件人与附件、拉起邮件 App，点一下发送）；配置发件邮箱后则<b>全自动静默发送</b>，一次都不用点。
@@ -624,8 +906,8 @@
         定时发送按自然周去重（一周一次）；「发送测试邮件」「立即发送一次」<b>不占用本周名额</b>，周五仍会正常自动发送。
       </div>
     </div>
-    <div class="panel">
-      <h3>照片压缩</h3>
+    <div class="panel settings-group hidden" data-sg="photo">
+      <h3>🖼️ 照片压缩 / 画质</h3>
       <div class="hint" style="margin:0 0 12px;">📐 照片统一输出 <b>4:3</b> 格式（居中裁切），默认 <b>原始尺寸 + JPEG 100%</b> 最高清输出，方便后期抠图；分辨率越大越清晰、越占存储空间。</div>
       <div class="field"><label>最长边像素（越大越清晰、越占空间）</label>
         <select id="photoSize">
@@ -646,11 +928,6 @@
         </select>
       </div>
       <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="antiShake" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
-        防抖连拍选优（连拍多张，自动挑最清晰的一张保存）
-      </label></div>
-      <div class="hint" style="margin:0 0 12px;">🤳 手抖或按下瞬间模糊时建议开启：每次快门连拍 2 张，按清晰度择优保存，类似“实况选最佳帧”。拍稳时可在拍摄界面右上角一键「防抖 关」，改为单张快拍，更快。</div>
-      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
         <input type="checkbox" id="enhance" style="width:18px;height:18px;accent-color:#0a8f3c;">
         照片增强（提亮·通透·方便抠图）— 默认关闭，保留相机原色
       </label></div>
@@ -665,17 +942,26 @@
           <option value="75" selected>75%</option><option value="80">80%</option><option value="85">85%</option>
         </select>
       </div>
+      <button class="btn primary block" onclick="saveSettings()">保存照片设置</button>
+    </div>
+    <div class="panel settings-group hidden" data-sg="general">
+      <h3>⚙️ 通用拍摄设置</h3>
       <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="capGuide" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
+        <input type="checkbox" id="antiShake" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
+        防抖连拍选优（连拍多张，自动挑最清晰的一张保存）
+      </label></div>
+      <div class="hint" style="margin:0 0 12px;">🤳 手抖或按下瞬间模糊时建议开启：每次快门连拍 2 张，按清晰度择优保存，类似“实况选最佳帧”。拍稳时可在拍摄界面右上角一键「防抖 关」，改为单张快拍，更快。</div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="capGuideChk" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
         取景辅助线（九宫格·中心准星）
       </label></div>
       <div class="hint" style="margin:0 0 12px;">📐 拍照时把手机抬高、用九宫格和中心准星对齐构图，确保产品完整落在画面内即可。<b>照片按取景位置原样保存</b>——<b>不平移、不放大、不拉伸、不裁切，像素即相机输出原图</b>，方便后期抠图；不改变相机焦距。青色辅助线在白底/暗底都清晰可见。</div>
-      <button class="btn primary block" onclick="saveSettings()">保存设置</button>
+      <button class="btn primary block" onclick="saveSettings()">保存通用设置</button>
     </div>
-    <div class="panel">
-      <h3>使用说明</h3>
+    <div class="panel settings-group hidden" data-sg="guide">
+      <h3>📖 使用说明</h3>
       <div class="muted" style="line-height:1.8;">
-        1. 「导入」上传 Excel 清单（列：套装AS / 单品AS / 套装名称 / 单品名称）。<br/>
+        1. 设置 →「数据管理」→「导入清单」上传 Excel 清单（列：套装AS / 单品AS / 套装名称 / 单品名称）。<br/>
         2. 工作台点「继续拍摄」，定位到第一个未完成的套装。<br/>
         3. 进入套装拍摄页：套装整体拍 <b>-1（正面/打字面）</b> 与 <b>-2（反面/无字面）</b> 两个面；每个单品同样各拍 -1 / -2 两个面（照片数量不限）。<br/>
         4. 拍完点「完成本套装 ▸」，自动回到工作台；<b>只要拍了至少 1 张照片即视为该套装完成</b>。<br/>
@@ -684,9 +970,15 @@
         7. <b>取景辅助线</b>：九宫格 + 正中心准星帮你对齐构图，把产品放在画面合适位置、完整入镜即可，照片按取景位置原样保存。
       </div>
     </div>
-    <div class="panel">
-      <h3>数据管理（备份 / 恢复 / 清空）</h3>
-      <button class="btn warn block" onclick="exportBackup()">⬇ 备份全部数据 (含照片)</button>
+    <div class="panel settings-group hidden" data-sg="data">
+      <h3>💾 数据管理（备份 / 恢复 / 清空）</h3>
+      <div class="io-tile" onclick="go('import')">
+        <span class="iot-ic">📥</span><span class="iot-tx"><b>导入清单</b><small>Excel / CSV 上传、列识别、手动添加套装</small></span><span class="st-arrow">›</span>
+      </div>
+      <div class="io-tile" onclick="go('export')">
+        <span class="iot-ic">📤</span><span class="iot-tx"><b>导出照片 / 报表</b><small>ZIP 打包、同步到手机文件夹、CSV 报表</small></span><span class="st-arrow">›</span>
+      </div>
+      <button class="btn warn block" style="margin-top:12px;" onclick="exportBackup()">⬇ 备份全部数据 (含照片)</button>
       <div class="hint">备份到「下载 / 套装拍照流水线」。照片多时会自动分成多个小 ZIP（每卷约 40MB），<b>请全部保留</b>，恢复时一次选中所有卷即可。内存占用恒定，不会再闪退。</div>
       <div class="hint" id="backupProgress" style="color:var(--accent,#2a7);font-weight:600;min-height:18px;"></div>
       <button class="btn block" onclick="importBackup()">⬆ 导入备份文件</button>
@@ -695,29 +987,7 @@
       <button class="btn danger block" style="margin-top:8px;" onclick="clearAll()">清空全部数据</button>
       <div class="hint">清空会删除所有套装与照片，且无法恢复，请谨慎操作。</div>
     </div>
-    <div class="panel">
-      <h3>📺 副屏看板（平板遥控拍摄）</h3>
-      <div class="hint" style="margin:0 0 12px;">主手机开热点 → 平板连这个 WiFi → 平板浏览器打开下面地址。用法：点「📷 扫标签拍照」对准套装标签拍照 → 主手机识别出套装后，平板列出所有可拍面，<b>勾选本次要拍的面（不拍的不选）</b> → 点「按所选开始拍摄」，主手机只按勾选的面依次定位。<b>不必按清单顺序</b>，随手拿哪个扫哪个。摆好产品后点「遥控拍照」即可。</div>
-      <div class="field"><label>平板浏览器访问地址（需在同一 WiFi / 热点）</label>
-        <input type="text" id="boardUrl" readonly value="获取中…" style="font-weight:700;color:#0a8f3c;font-size:15px;" />
-      </div>
-      <div class="hint" id="boardInfo" style="margin:4px 0 12px;">—</div>
-      <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
-        <button class="btn" onclick="refreshBoardPanel()">🔄 刷新地址</button>
-        <button class="btn" onclick="pushBoardQueue();refreshBoardPanel()">🔄 刷新看板数据</button>
-        <button class="btn primary" onclick="boardNextLocal()">▶ 拍下一个未拍项</button>
-      </div>
-      <div id="boardCands" class="hint" style="margin-top:8px;"></div>
-      <div class="hint" style="margin-top:10px;line-height:1.7;">
-        ⚠️ 打不开请依次排查：<br/>
-        ① 主手机<b>先开热点</b>，平板连的是这个热点（不是别的 WiFi）；<br/>
-        ② 打开热点后回到本页点「🔄 刷新地址」（IP 会变）；<br/>
-        ③ 主手机 App <b>保持在前台</b>、屏幕别熄屏；<br/>
-        ④ 若上面列了多个地址，<b>逐个复制到平板浏览器试</b>，能打开的那个就是对的；<br/>
-        ⑤ 仍打不开多为手机热点的「AP 隔离」限制（个别机型），可换用两台设备连同一个普通路由器 WiFi。
-      </div>
-    </div>
-    <div class="panel">
+    <div class="panel settings-group hidden" data-sg="update">
       <h3>⬆️ 在线更新（免重装 APK）</h3>
       <div class="hint" style="margin:0 0 12px;line-height:1.7;">✅ 已配置默认更新地址，App 每次启动会<b>自动检查并更新网页</b>，无需手动操作、免下载安装 APK。<b>只有网页功能更新才走这里</b>；涉及相机/副屏等原生功能的新版本仍需覆盖安装。</div>
       <div class="field"><label>当前生效版本</label><input type="text" id="updCur" readonly value="加载中…" style="font-weight:700;color:#0a8f3c;" /></div>
@@ -731,8 +1001,8 @@
       </div>
       <div class="hint" id="updStatus" style="margin:10px 0 0;line-height:1.7;">—</div>
     </div>
-    <div class="panel">
-      <h3>关于版本</h3>
+    <div class="panel settings-group hidden" data-sg="about">
+      <h3>ℹ️ 关于版本</h3>
       <div class="field"><label>当前版本</label><input type="text" id="aboutVer" readonly value="加载中…" style="font-weight:700;color:#0a8f3c;" /></div>
       <div class="hint" style="margin:0 0 10px;">覆盖安装新版本不会丢失任何已拍数据；版本号可在本页随时查看。纯网页功能更新可用上方「在线更新」免重装。</div>
       <div class="muted" style="line-height:1.9;" id="aboutFeatures">
@@ -789,9 +1059,8 @@
 
 <nav>
   <div class="tab on" data-t="home" onclick="go('home')"><span class="ic">🏠</span>工作台</div>
+  <div class="tab" data-t="board" onclick="go('board')"><span class="ic">📺</span>看板</div>
   <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic">📊</span>进度</div>
-  <div class="tab" data-t="import" onclick="go('import')"><span class="ic">📥</span>导入</div>
-  <div class="tab" data-t="export" onclick="go('export')"><span class="ic">📤</span>导出</div>
   <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic">⚙️</span>设置</div>
 </nav>
 
@@ -844,6 +1113,22 @@
   </div>
 </div>
 
+<!-- V96 启动欢迎页：S 字母呼吸/旋转光晕动画 -->
+<div id="splash" class="hidden" onclick="hideSplash()">
+  <div class="splash-stage">
+    <div class="splash-ring r3"></div>
+    <div class="splash-ring"></div>
+    <div class="splash-ring r2"></div>
+    <div class="splash-glow"></div>
+    <div class="splash-s">S</div>
+    <div class="splash-shine"></div>
+  </div>
+  <div class="splash-title">SCHAEFFLER</div>
+  <div class="splash-sub">产品拍摄套件</div>
+  <button class="splash-enter" onclick="hideSplash()">进 入</button>
+  <div class="splash-tip">点击任意处可跳过</div>
+</div>
+
 <script>
 /* ================= 基础 ================= */
 const $ = id => document.getElementById(id);
@@ -879,7 +1164,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261216-95';
+const BUILD = '20261216-96';
 function verShort(){ return 'V'+((BUILD.split('-').pop()||BUILD).replace(/^v/i,'')); }
 
 /* ================= V94 在线热更新 ================= */
@@ -978,7 +1263,7 @@ async function loadSettings(){ const s=await getMeta('settings'); if(s&&s.v) set
   try{
     if(!localStorage.getItem('sp_origMigrated91')){ settings.autoFit=false; settings.enhance=false; await setMeta('settings',settings); localStorage.setItem('sp_origMigrated91','1'); }
   }catch(_){}
-  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuide')) $('capGuide').checked = (settings.capGuide!==false); if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
+  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuideChk')) $('capGuideChk').checked = (settings.capGuide!==false); if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
 }
 async function saveSettings(){
   const ms=parseInt($('photoSize').value,10); settings.maxSize=isNaN(ms)?3840:ms; // 0=原始尺寸（不缩放），合法保留，不再误转 1280 导致选项变空格
@@ -987,7 +1272,7 @@ async function saveSettings(){
   if($('enhance')) settings.enhance=$('enhance').checked;
   if($('autoFit')) settings.autoFit=$('autoFit').checked;
   if($('fitRatio')){ const fr=parseInt($('fitRatio').value,10); settings.fitRatio=isNaN(fr)?0.75:fr/100; }
-  if($('capGuide')) settings.capGuide=$('capGuide').checked;
+  if($('capGuideChk')) settings.capGuide=$('capGuideChk').checked;
   await setMeta('settings',settings);
   toast(settings.maxSize===0 ? '设置已保存（原图直出，不缩放）' : ('设置已保存（最长边 '+settings.maxSize+'px · 质量 '+Math.round(settings.quality*100)+'%）'+(settings.antiShake?' · 防抖开':'')+(settings.enhance?' · 增强开':'原色原图')+(settings.autoFit?' · 自动居中开':'· 保持原位置')));
 }
@@ -1011,7 +1296,7 @@ function readMailConfigNative(){
 function loadMailConfig(){
   if(!mailBridge()){
     const st=$('mailStatus');
-    if(st) st.textContent='⚠️ 此功能仅安卓 APK 可用；当前为网页版，请安装安卓应用或在「导出」页手动下载报表。';
+    if(st) st.textContent='⚠️ 此功能仅安卓 APK 可用；当前为网页版，请安装安卓应用或在 设置 → 数据管理 → 导出照片/报表 手动下载报表。';
     const p=$('mailPanel'); if(p) p.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
     return;
   }
@@ -1299,19 +1584,77 @@ async function boardNextLocal(){
   window.boardGoto(i);
 }
 
+/* ================= V96 启动欢迎页 ================= */
+const SPLASH_KEY='sp_splash_seen_v96';
+let splashTimer=null, splashDone=false;
+function splashAllowed(){
+  try{ return sessionStorage.getItem(SPLASH_KEY)!=='1'; }catch(_){ return true; }
+}
+function startSplash(){
+  const s=$('splash'); if(!s) return;
+  if(!splashAllowed()){ s.classList.add('hidden'); return; }
+  splashDone=false;
+  s.classList.remove('hidden','fade-out');
+  clearTimeout(splashTimer);
+  splashTimer=setTimeout(hideSplash, 1500); // 1.5 秒后自动淡入工作台，可随时点击跳过
+}
+function hideSplash(){
+  if(splashDone) return;
+  splashDone=true;
+  clearTimeout(splashTimer);
+  try{ sessionStorage.setItem(SPLASH_KEY,'1'); }catch(_){}
+  const s=$('splash'); if(!s) return;
+  s.classList.add('fade-out');
+  setTimeout(()=>{ s.classList.add('hidden'); s.classList.remove('fade-out'); }, 320);
+}
+function splashReset(){ try{ sessionStorage.removeItem(SPLASH_KEY); }catch(_){} }
+
+/* ================= V96 设置分组菜单 ================= */
+const SETTINGS_TITLES={
+  mail:'邮件 · 每周五进度周报', photo:'照片 · 画质与增强', general:'设置 · 通用拍摄',
+  guide:'使用说明', data:'数据管理', update:'在线更新', about:'关于版本'
+};
+let settingsSection='';
+function openSettings(sec){
+  settingsSection = sec || '';
+  const menu=$('settingsMenu'), head=$('settingsDetailHead');
+  if(!menu) return;
+  document.querySelectorAll('#view-settings .settings-group').forEach(g=>{
+    g.classList.toggle('hidden', g.dataset.sg!==settingsSection);
+  });
+  const title=$('settingsDetailTitle'); if(title) title.textContent=SETTINGS_TITLES[settingsSection]||'设置';
+  if(settingsSection){
+    menu.classList.add('hidden');
+    if(head) head.classList.remove('hidden');
+  }else{
+    menu.classList.remove('hidden');
+    if(head) head.classList.add('hidden');
+  }
+  if(settingsSection==='mail'){ try{ loadMailConfig(); }catch(_){} }
+  if(settingsSection==='update'){ try{ updLoadInfo(); }catch(_){} }
+  if(settingsSection==='about'){ const a=$('aboutVer'); if(a) a.value=verShort()+'（构建 '+BUILD+'）'; }
+  window.scrollTo(0,0);
+}
+function settingsBack(){ openSettings(''); }
+/* 导入/导出二级页返回设置页，并直接展开「数据管理」分组 */
+function backToSettings(sec){ go('settings'); openSettings(sec||'data'); }
+
 /* ================= 导航 ================= */
 function go(v){
   cur.view=v;
   document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-  $('view-'+v).classList.remove('hidden');
-  document.querySelectorAll('nav .tab').forEach(t=>t.classList.toggle('on', t.dataset.t===v));
+  const sec=$('view-'+v); if(sec) sec.classList.remove('hidden');
+  // 导入/导出已并入设置，导航高亮「设置」
+  const tabKey=(v==='import'||v==='export')?'settings':v;
+  document.querySelectorAll('nav .tab').forEach(t=>t.classList.toggle('on', t.dataset.t===tabKey));
   if(v==='shoot'){ renderShoot(); }
   else if(v==='set'){ renderSetDetail(); }
   else if(v==='gallery'){ renderGallery(); }
   else if(v==='home'){ renderSetList(); }
   else if(v==='stats'){ renderCharts(); }
+  else if(v==='board'){ pushBoardQueue(); try{ refreshBoardPanel(); }catch(_){} }
   else if(v==='export'){ renderExport(); }
-  else if(v==='settings'){ pushBoardQueue(); loadSettings(); loadMailConfig(); try{ refreshBoardPanel(); }catch(_){} }
+  else if(v==='settings'){ pushBoardQueue(); loadSettings(); loadMailConfig(); try{ refreshBoardPanel(); }catch(_){} openSettings(''); }
   window.scrollTo(0,0);
   try{ boardReportCur(); }catch(_){} // V89：切页时上报当前页面，平板可显示“主手机在X页”
   try{ reportBoardToday(); }catch(_){} // V93：切页时同步今日已拍数给副屏
@@ -1353,6 +1696,11 @@ async function renderStats(){
   setT('ovDone', done); setT('ovTotal', total); setT('ovRate', rate+'%');
   setT('ovPhoto', photoTotal); setT('ovItem', itemTotal); setT('ovToday', todayN);
   const bar=document.getElementById('ovBar'); if(bar) bar.style.width=rate+'%';
+  const hring=document.getElementById('heroRingFg');
+  if(hring){
+    hring.setAttribute('stroke-dasharray', (rate/100*314.16).toFixed(1)+' 314.16');
+    hring.setAttribute('stroke', rate>=100 ? '#86efac' : '#a5f3fc');
+  }
   renderCharts(done, total, rate, photoTotal, todayN);
 }
 
@@ -1407,7 +1755,7 @@ function renderCharts(done, total, rate, photoTotal, todayN){
   // 各套装完成横条图
   const box=document.getElementById('chartSets');
   if(box){
-    if(!sets.length){ box.innerHTML='<div class="muted" style="padding:8px 0;">还没有数据，请先在「导入」页上传清单。</div>'; }
+    if(!sets.length){ box.innerHTML='<div class="muted" style="padding:8px 0;">还没有数据，请先在 设置 → 数据管理 → 导入清单 上传清单。</div>'; }
     else{
       // 已完成的排前面，其余按列表顺序
       const list=[...sets].sort((a,b)=>(setState(b)==='done')-(setState(a)==='done'));
@@ -1448,15 +1796,16 @@ async function renderSetList(){
   if(listPage>=pages)listPage=pages-1;
   const start=listPage*PAGE, part=list.slice(start,start+PAGE);
   const box=$('setList'); box.innerHTML='';
-  $('listHint').textContent = total? `共 ${total} 个套装${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在底部「导入」页上传清单，或加载示例数据。');
+  $('listHint').textContent = total? `共 ${total} 个套装${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在 设置 → 数据管理 → 导入清单 上传清单，或加载示例数据。');
   if($('curExpHint')){ const pc=list.reduce((a,s)=>a+setPhotoCount(s),0); $('curExpHint').textContent=`当前共 ${total} 个套装、${pc} 张照片，可一键导出下方数据。`; }
   for(const s of part){
     const pc=partCount(s), oc=overallCount(s), totalC=oc+pc, pct= setDone(s)?100: Math.round(totalC/Math.max(1,2*((s.items||[]).length+1))*100);
     const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
     const n = (s.items||[]).length;
     const div=document.createElement('div'); div.className='set-item';
-    div.innerHTML=`<div class="idx">${s.order!=null?s.order+1:'·'}</div>
-      <div class="info"><div class="as">${escHtml(s.asNo)}</div><div class="name">${escHtml(s.name)||'—'}</div>
+    const thumbText=escHtml(String(s.asNo||s.name||'?').replace(/^AS[-\s]*/i,'').slice(0,2).toUpperCase()||'?');
+    div.innerHTML=`<div class="set-thumb"><span>${thumbText}</span><i>${s.order!=null?s.order+1:'·'}</i></div>
+      <div class="info"><div class="as">${escHtml(s.asNo)} <span class="grad-tag">${n} 单品</span></div><div class="name">${escHtml(s.name)||'未命名套装'}</div>
       <div class="sub">整体 ${oc}/${MAX_ANGLES} · 单品 ${n} 个 · 已拍面 ${totalC}</div>
       <div class="progress"><i style="width:${pct}%"></i></div></div>
       <div class="set-right">
@@ -3309,6 +3658,7 @@ async function migratePhotos(){
 
 /* ================= 初始化 ================= */
 // 拍摄面的“拍/重拍/删除”按钮已改为套装/单品角度位内联 onclick（shootAngle / deleteAngle），无需统一绑定
+startSplash(); // V96：欢迎页与数据初始化并行，不阻塞相机/IndexedDB 等后续流程
 
 (async function init(){
   try{ await openDB(); }catch(e){ toast('无法打开本地存储：'+e.message); }
@@ -3325,7 +3675,8 @@ async function migratePhotos(){
   setTimeout(()=>{ ensureTess().catch(()=>{}); }, 2000);
   // 切后台自动释放摄像头：避免页面切到后台时相机被长期占用，切回后黑屏/NotReadableError
   document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ releaseAllCameras(); } else { if(autoSyncEnabled && LOCAL_APP) syncToFolder(true).catch(()=>{}); checkSyncGuard(); queueMailCache(); } });
-  window.addEventListener('pagehide', ()=> releaseAllCameras());
+  // 冷启动（切后台被回收 / 重新打开）清除会话标记，保证每次打开软件都能看到欢迎页
+  window.addEventListener('pagehide', ()=>{ releaseAllCameras(); splashReset(); });
 })();
 </script>
 </body>
