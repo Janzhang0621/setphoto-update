@@ -21,23 +21,12 @@
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
     font-size:12px; line-height:1.45;
     padding-bottom:calc(70px + env(safe-area-inset-bottom));
+    /* V97：去掉顶部 header 后，沉浸式全屏的安全区顶部留白改由 body 承担（44px 兜底与原 header 一致，兼容不回报 env() 的安卓 WebView） */
+    padding-top:max(env(safe-area-inset-top), 44px);
   }
   .hidden{display:none !important;}
-  .only-android{display:none;} /* 仅安卓 APK 可见，网页版隐藏 */
+  .only-android{display:none;} /* 仅安卓 APK 可见，网页版隐藏（V97 顶部同步按钮已移除，暂时无使用处，保留以备后续） */
   h1,h2,h3{margin:0;}
-
-  header{
-    position:sticky; top:0; z-index:30; background:var(--bg2);
-    border-bottom:1px solid var(--line); padding:10px 11px; padding-top:calc(10px + max(env(safe-area-inset-top), 44px));
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-  }
-  .brand{display:flex; align-items:center; gap:9px; min-width:0;}
-  .logo-mark{width:34px; height:34px; flex-shrink:0; border-radius:9px; background:linear-gradient(180deg,#00a651,#00893D); color:#fff; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.45); font-family:Arial,"Helvetica Neue",sans-serif; letter-spacing:0;}
-  .brand-text{min-width:0;}
-  .brand-eyebrow{font-size:13px; letter-spacing:2px; color:#00a651; font-weight:800; line-height:1.1;}
-  .brand-name{font-size:12px; font-weight:700; letter-spacing:.3px; line-height:1.15; color:var(--text);}
-  .brand-sub{font-size:10px; color:var(--muted); margin-top:1px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .header-actions{display:flex; gap:6px; flex-shrink:0;}
   .btn{
     border:1px solid var(--line); background:var(--card); color:var(--text);
     padding:7px 10px; border-radius:12px; font-size:12px; cursor:pointer;
@@ -65,6 +54,8 @@
   main{padding:10px;}
   .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
   .search{flex:1; min-width:140px;}
+  /* V97：工作台清单选择器——与搜索框同排，宽度自适应不挤占搜索框 */
+  .list-sel{flex:0 1 auto; width:auto; max-width:46%; min-width:120px; text-overflow:ellipsis;}
 
   input[type=text],input[type=number],select,textarea{
     background:var(--bg2); border:1px solid var(--line); color:var(--text);
@@ -356,10 +347,6 @@
       var(--bg);
     background-attachment:fixed;
   }
-  header{
-    background:linear-gradient(135deg,rgba(30,41,59,.96),rgba(17,27,46,.96));
-    backdrop-filter:blur(10px);
-  }
   .hero-card{
     position:relative; overflow:hidden; margin:4px 0 12px; padding:17px 16px 14px;
     border-radius:22px; color:#fff;
@@ -388,19 +375,6 @@
   .hero-bar > i{display:block; height:100%; width:0; border-radius:999px;
     background:linear-gradient(90deg,#a5f3fc,#ffffff); transition:width .45s ease;}
   .hero-foot{display:flex; justify-content:space-between; margin-top:7px; font-size:10px; color:rgba(226,248,255,.85);}
-  .board-entry{
-    display:flex; align-items:center; gap:11px; margin:0 0 12px; padding:12px 13px; cursor:pointer;
-    border-radius:16px; border:1px solid rgba(167,139,250,.28);
-    background:linear-gradient(120deg,rgba(56,189,248,.14),rgba(167,139,250,.16));
-    box-shadow:0 6px 18px rgba(2,8,23,.22);
-  }
-  .board-entry:active{transform:scale(.99);}
-  .board-entry .be-ic{width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center;
-    font-size:19px; background:linear-gradient(135deg,#38bdf8,#818cf8); color:#06172b;}
-  .board-entry .be-txt{flex:1; min-width:0; display:flex; flex-direction:column;}
-  .board-entry .be-txt b{font-size:13px; color:#e8f4ff;}
-  .board-entry .be-txt span{font-size:10px; color:var(--muted);}
-  .board-entry .be-arrow{font-size:20px; color:#7dd3fc;}
   .stats{
     border-radius:16px; padding:9px 9px 6px;
     background:linear-gradient(135deg,rgba(30,41,59,.85),rgba(30,41,59,.55));
@@ -414,15 +388,13 @@
     box-shadow:0 8px 22px rgba(2,8,23,.28);
   }
   .set-item:active{transform:scale(.995);}
+  /* V97：套装卡片缩略图改为「套装整体正面照」；未拍正面照时为浅灰蓝纯色空白占位（不显示任何字母/序号） */
   .set-item .set-thumb{
     position:relative; width:52px; height:52px; flex-shrink:0; border-radius:13px; overflow:hidden;
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(145deg,#38bdf8,#6366f1); color:#fff; font-weight:800; font-size:15px; letter-spacing:-.5px;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+    background:linear-gradient(145deg,#334155,#3b4a63);
+    box-shadow:inset 0 0 0 1px rgba(148,163,184,.22);
   }
-  .set-thumb::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 60%);}
-  .set-thumb i{position:absolute; right:2px; bottom:2px; z-index:1; font-style:normal; font-size:9px;
-    padding:1px 4px; border-radius:6px; background:rgba(2,8,23,.55); color:#e2f5ff;}
+  .set-thumb img{display:block; width:100%; height:100%; object-fit:cover;}
   .set-item .as{font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
   .set-item .name{color:#dbe6f3;}
   .grad-tag{font-size:9px; font-weight:700; padding:1px 7px; border-radius:999px; color:#eaf6ff;
@@ -488,21 +460,9 @@
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <div class="logo-mark">S</div>
-    <div class="brand-text">
-      <div class="brand-eyebrow">SCHAEFFLER</div>
-      <div class="brand-name">产品拍摄套件</div>
-      <div class="brand-sub" id="headerSub">未载入数据</div>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button class="btn sm" onclick="forceReload()" title="强制刷新到最新版本">↻</button>
-    <button class="btn sm only-android" id="btnSyncTop" onclick="syncToFolder()" title="把已拍照片增量同步到手机文件夹（每天收工点一次）">⤓ 同步</button>
-  </div>
-</header>
-  <div id="syncGuard" class="sync-guard hidden">
+<!-- V97：按用户要求移除顶部 header（品牌栏 + ↻ 强刷 + ⤓ 同步）；安全区顶部留白已移至 body。
+     强刷入口 → 设置→在线更新「强制刷新到最新版」；同步入口 → 设置→数据管理「同步照片」及下方 #syncGuard 提示条 -->
+<div id="syncGuard" class="sync-guard hidden">
     <div class="sg-ico">⚠️</div>
     <div class="sg-txt">今日还有 <b id="sgCount">新</b> 照片未同步到本地文件夹，建议立即同步以防丢失。</div>
     <button class="btn sm primary" onclick="syncToFolder();checkSyncGuard();">立即同步</button>
@@ -515,7 +475,7 @@
     <div class="hero-card">
       <div class="hero-eyebrow">SHOOTING OVERVIEW</div>
       <div class="hero-title">拍摄进度总览</div>
-      <div class="hero-sub">每一套都清晰在握 · 进度实时同步</div>
+      <div class="hero-sub">每一套都清晰在握 · 进度实时同步<span id="heroListTag"></span></div>
       <div class="hero-main">
         <div class="hero-ring">
           <svg viewBox="0 0 118 118">
@@ -535,11 +495,6 @@
       <div class="hero-bar"><i id="ovBar"></i></div>
       <div class="hero-foot"><span>今日新增 <b id="ovToday">0</b> 张</span><span>已完成 / 全部套装</span></div>
     </div>
-    <div class="board-entry" onclick="go('board')">
-      <div class="be-ic">📺</div>
-      <div class="be-txt"><b>副屏看板 · 快速进入</b><span>平板扫码选面 · 大字提示 · 遥控拍照</span></div>
-      <div class="be-arrow">›</div>
-    </div>
     <div class="stats" id="statsBar" style="padding:0 0 4px;">
       <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
       <div class="stat" data-f="done" onclick="setFilter('done')"><div class="num c-ok" id="stDone">0</div><div class="lbl">已完成</div></div>
@@ -547,6 +502,7 @@
       <div class="stat info"><div class="num c-purple" id="stPhoto">0</div><div class="lbl">已拍照片</div></div>
     </div>
     <div class="toolbar">
+      <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选套装"><option value="">全部清单（共 0 套）</option></select>
       <input type="text" class="search" id="searchInput" placeholder="搜索 套装 AS 号…" oninput="renderSetList()" />
       <button class="btn" onclick="startLiveScan()" title="打开摄像头，识别框内 AS 号并填入搜索框"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px;"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/><line x1="3.5" y1="12" x2="20.5" y2="12"/></svg>扫一扫</button>
       <button class="btn" onclick="resetSearch()">清空</button>
@@ -606,7 +562,6 @@
         <div class="sas" id="setAs">AS-0001</div>
         <div class="sname" id="setName"></div>
       </div>
-      <button class="btn sm" onclick="go('home')">✕ 返回</button>
     </div>
     <div class="muted" id="setProgress" style="margin-top:8px;"></div>
     <div class="toolbar" style="margin-top:10px;">
@@ -642,7 +597,6 @@
         <div class="sas" id="galAs">AS-0001</div>
         <div class="sname" id="galName"></div>
       </div>
-      <button class="btn sm" onclick="go('home')">✕ 返回</button>
     </div>
     <div class="toolbar" style="margin-top:10px;">
       <button class="btn ok block" onclick="startShootSet(getCurSet()?getCurSet().id:null)">📷 拍摄 / 继续拍摄本套装</button>
@@ -736,6 +690,7 @@
 
     <div class="panel hidden" id="mappingPanel">
       <h3>② 确认列对应关系</h3>
+      <div class="field"><label>清单名称（同名清单会自动补充到同一清单）</label><input type="text" id="importListName" placeholder="默认取文件名，可修改" /></div>
       <div class="field"><label>套装 AS 号所在列</label><select id="colSetAs" onchange="renderPreview()"></select></div>
       <div class="field"><label>单品 AS 号所在列</label><select id="colItemAs" onchange="renderPreview()"></select></div>
       <div class="field"><label>套装名称所在列（可选）</label><select id="colSetName" onchange="renderPreview()"></select></div>
@@ -744,7 +699,8 @@
       <div id="previewResult" style="margin:8px 0; padding:10px; background:var(--bg2); border:1px solid var(--line); border-radius:10px; font-size:13px; line-height:1.7;"></div>
       <div class="hint">原始表格前 5 行：</div>
       <div style="max-height:160px;overflow:auto;background:var(--bg2);border-radius:10px;padding:8px;" id="previewBox"></div>
-      <div class="field"><label>导入方式</label><select id="importMode"><option value="replace">替换现有清单（推荐 · 会尽量保留已拍照片）</option><option value="append">追加到现有清单后面</option></select></div>
+      <div class="field"><label>导入方式</label><select id="importMode" onchange="updImportModeHint()"><option value="append">追加到现有清单后面（推荐 · 用于补充新清单）</option><option value="replace">替换现有清单（会尽量保留已拍照片）</option></select>
+        <div class="hint" id="importModeHint" style="display:none;">⚠ 「替换」会清空手机里的全部套装和全部清单索引（仅尽量保留已拍照片），请确认后再使用。</div></div>
       <div class="toolbar">
         <button class="btn primary" id="btnDoImport" onclick="doImport()">确认导入</button>
         <button class="btn" onclick="cancelImport()">取消</button>
@@ -998,6 +954,7 @@
         <button class="btn" onclick="updSaveUrl()">💾 保存地址</button>
         <button class="btn primary" onclick="updCheck()">🔄 检查更新</button>
         <button class="btn" onclick="updReset()">↩️ 恢复内置版</button>
+        <button class="btn" onclick="forceReload()" title="忽略缓存重新加载页面，强制刷新到最新版">🔄 强制刷新到最新版</button>
       </div>
       <div class="hint" id="updStatus" style="margin:10px 0 0;line-height:1.7;">—</div>
     </div>
@@ -1164,7 +1121,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261216-96';
+const BUILD = '20261216-98'; // V98：副屏看板实时预览已拍照片 + QA 修复(新建套装清单归属/切换清单标签/详情页删除/缩略图点击与FIFO淘汰)
 function verShort(){ return 'V'+((BUILD.split('-').pop()||BUILD).replace(/^v/i,'')); }
 
 /* ================= V94 在线热更新 ================= */
@@ -1210,7 +1167,7 @@ window.onAppUpdated=function(b){
 // 照片数量不限；套装整体与每个单品最多 2 个面：a1=正面(打字面,-1) / a2=反面(无字面,-2)
 const ANGLES = [ {k:'a1', label:'正面（打字面）', sfx:'-1'}, {k:'a2', label:'反面（无字面）', sfx:'-2'} ];
 const MAX_ANGLES = 2;
-let sets=[];             // [{id, asNo, name, order, items:[{id, asNo, name, order}]}]
+let sets=[];             // [{id, asNo, name, order, items:[{id, asNo, name, order}], listId, listName}]
 let photos={};           // id -> {id, blob, ts, type:'overall'|'part', setId, itemId?}
 let settings={ maxSize:0, quality:1, antiShake:true, enhance:false, autoFit:false, fitRatio:0.75, capGuide:true }; // V91：恢复相机原图直出——关闭自动居中(平移)与增强，输出 takePhoto 原始像素、原始位置，便于后期抠图；4:3 统一比例不变
 let cur={ setId:null, view:null };  // 拍摄以套装为单位
@@ -1218,6 +1175,66 @@ let autoSyncEnabled=false; // 防呆开关：用户首次手动同步/创建文�
 let listPage=0; const PAGE=50;
 let filterMode='all';   // all | done | todo(未完成)
 let pendingImport=null;
+let importFileName='';   // V97：本次导入的文件名，用作清单名称默认值
+/* ================= V97 清单索引 =================
+   每个套装带 listId / listName；meta 表 key='lists' 存索引 [{id,name,ts,count}]。
+   老数据没有清单字段 → 启动时归入「默认清单」(list_default)。IndexedDB 结构不变。 */
+const DEFAULT_LIST_ID='list_default', DEFAULT_LIST_NAME='默认清单';
+let lists=[];            // 清单索引（内存副本，与 meta.lists 同步）
+async function loadLists(){ const r=await getMeta('lists'); return Array.isArray(r&&r.v)?r.v:[]; }
+function listNameOf(id){ const l=(lists||[]).find(x=>x.id===id); return l?l.name:(id===DEFAULT_LIST_ID?DEFAULT_LIST_NAME:''); }
+function selectedListId(){ const el=$('listSel'); return el?el.value:''; }
+/* 当前清单范围内的套装：选了具体清单则只取该清单，否则全部 */
+function scopedSets(){ const id=selectedListId(); return id ? sets.filter(s=>s.listId===id) : sets; }
+function selectList(id){
+  const el=$('listSel'); if(!el) return;
+  el.value=(id && lists.some(l=>l.id===id)) ? id : '';
+  const tag=$('heroListTag'); if(tag) tag.textContent = el.value ? ' · 当前：'+listNameOf(el.value) : '';
+}
+/* 刷新清单选择器选项：全部清单(共 N 套) + 每份清单 清单名(N 套)；数量按当前 sets 实时计算，保持已有选中项 */
+function renderListSel(){
+  const el=$('listSel'); if(!el) return;
+  const prev=el.value;
+  const cnt={}; for(const s of sets){ const id=s.listId||DEFAULT_LIST_ID; cnt[id]=(cnt[id]||0)+1; }
+  let html=`<option value="">全部清单（共 ${sets.length} 套）</option>`;
+  for(const l of lists){ const n=cnt[l.id]||0; if(!n) continue; html+=`<option value="${escHtml(l.id)}">${escHtml(l.name||DEFAULT_LIST_NAME)}（${n} 套）</option>`; }
+  el.innerHTML=html;
+  selectList(prev);
+}
+/* QA 修复(V98)：切换清单后同步刷新顶部「当前：XX」标签（selectList 负责更新 #heroListTag），
+   重置分页，并按新范围重算统计条与副屏队列。 */
+function onListSelChange(){
+  listPage=0;
+  selectList(selectedListId());
+  renderSetList(); renderStats(); pushBoardQueue();
+}
+/* 老数据兼容 + 索引对账：给无 listId 的套装补「默认清单」；按实际套装数重建索引条目与 count；
+   索引里有但已无套装的清单移除；有套装但索引缺失的清单补建。有变化才持久化一次。 */
+async function reconcileLists(){
+  let dirty=false; const changed=[];
+  for(const s of sets){
+    if(!s.listId){ s.listId=DEFAULT_LIST_ID; s.listName=DEFAULT_LIST_NAME; changed.push(s); }
+    else if(!s.listName){ s.listName=listNameOf(s.listId)||DEFAULT_LIST_NAME; changed.push(s); }
+  }
+  if(changed.length){ await putSets(changed); dirty=true; }
+  const cnt={}; for(const s of sets) cnt[s.listId]=(cnt[s.listId]||0)+1;
+  const out=[];
+  for(const l of (Array.isArray(lists)?lists:[])){
+    if(!l||!l.id) continue;
+    if(cnt[l.id]){
+      out.push({ id:l.id, name:l.name||DEFAULT_LIST_NAME, ts:l.ts||Date.now(), count:cnt[l.id] });
+      if(l.count!==cnt[l.id]||!l.name) dirty=true;
+      delete cnt[l.id];
+    }else dirty=true; // 该清单已无套装 → 从索引移除
+  }
+  for(const id in cnt){
+    const nm=(sets.find(s=>s.listId===id)||{}).listName||DEFAULT_LIST_NAME;
+    out.push({ id, name:nm, ts:Date.now(), count:cnt[id] }); dirty=true;
+  }
+  lists=out;
+  if(dirty){ try{ await setMeta('lists',lists); }catch(e){ console.error(e); } }
+  renderListSel();
+}
 let lbId=null;
 let lbScale=1, lbX=0, lbY=0, lbPanX=0, lbPanY=0, lbPinchDist=0, lbPinchScale=1; const lbPointers=new Map();
 let liveUrls=[];         // 当前预览用 objectURL，渲染前回收
@@ -1372,7 +1389,7 @@ function openMailBattery(){
 let boardQueue=[];
 function buildBoardQueue(){
   const q=[];
-  (sets||[]).forEach(s=>{
+  (scopedSets()).forEach(s=>{ // V97：跟随工作台清单选择器，选了某清单时只推该清单的面
     // 套装整体：正面 -1 / 反面 -2
     ANGLES.forEach(a=>{
       const pid=s.id+'#ov_'+a.k;
@@ -1397,12 +1414,27 @@ function pushBoardQueue(){
   boardQueue=buildBoardQueue();
   try{ window.Android.boardSetQueue(JSON.stringify(boardQueue)); }catch(_){}
   reportBoardToday(); // V93：同步今日已拍数
+  pushBoardThumbs();  // V98：队列里已拍项的缩略图推给副屏（只推新增/变化的）
 }
 /* V93 按当前 photos 重算队列每项的 done 并重推看板——修复扫码选面后拍完照副屏一直显示“待拍”的问题。
    不重建队列(保留扫码选的顺序/范围)，只更新 done 字段；无论 boardCustomQueue 与否都可安全调用。 */
 function syncBoardDone(){
   if(!boardQueue || !boardQueue.length) return;
   let changed=false;
+  // QA 修复(V98)：扫码自定义队列下删除了套装/单品时，过滤掉已不存在的项，避免副屏仍保留该项
+  const setById={}; (sets||[]).forEach(s=>{ setById[s.id]=s; });
+  const alive=q=>{
+    if(!q || !q.kind || !q.ownerId || !q.angle) return false;
+    const s=setById[q.setId]; if(!s) return false;
+    if(q.kind==='overall') return q.ownerId===s.id;
+    return (s.items||[]).some(it=>it.id===q.ownerId);
+  };
+  const kept=boardQueue.filter(alive);
+  if(kept.length!==boardQueue.length){
+    const curGone = boardCurIndex>=0 && boardCurIndex<boardQueue.length && !alive(boardQueue[boardCurIndex]);
+    boardQueue=kept; changed=true;
+    if(curGone || boardCurIndex>=boardQueue.length) boardCurIndex = boardQueue.length?0:-1;
+  }
   boardQueue.forEach(q=>{
     if(!q || !q.kind || !q.ownerId || !q.angle) return;
     const pid=anglePid(q.kind, q.ownerId, q.angle);
@@ -1412,6 +1444,101 @@ function syncBoardDone(){
   if(!(window.Android && typeof window.Android.boardSetQueue==='function')) return;
   try{ window.Android.boardSetQueue(JSON.stringify(boardQueue)); }catch(_){}
   reportBoardToday();
+  pushBoardThumbs(); // V98：新拍的照片缩略图推给副屏
+}
+/* ================= V98 副屏实时预览已拍照片 =================
+   主手机把已拍照片的缩略图(最长边≤400px JPEG q0.7, base64)经 JSBridge boardThumb 推给 BoardServer，
+   副屏看板轮询 /api/state 拿到每个 pid 的缩略图时间戳(thumbTs)，再用 <img src="/api/thumb?id=pid&t=ts"> 拉图。
+   - 只推新增/变化的照片：boardThumbSent 记录已推 pid→照片 ts；重拍后 ts 变化会重新推送。
+   - 照片删除时 boardThumbDel(pid) 通知副屏清掉旧图。
+   - 单次最多推 12 张，当前套装优先；其余留给下一次触发(切页/拍照/同步)。 */
+const boardThumbSent = new Map();      // pid → 已推送的照片 ts
+const boardThumbEvicted = new Map();   // pid → 被 FIFO 淘汰时的照片 ts(未变化前不再重推，避免每次触发反复淘汰/重推)
+let boardThumbCurSetId = '';           // 上次推送时的当前套装 id；套装切换时清空淘汰记录，让被淘汰的当前套装能重新推送
+const BOARD_THUMB_MAX = 40;            // 与 BoardServer 缩略图容量一致(FIFO)
+const BOARD_THUMB_BATCH = 12;          // 单次触发最多推送张数
+let boardThumbBusy=false, boardThumbAgain=false;
+function boardThumbDel(pid){
+  if(!pid) return;
+  boardThumbSent.delete(pid);
+  boardThumbEvicted.delete(pid);
+  if(window.Android && typeof window.Android.boardThumbDel==='function'){
+    try{ window.Android.boardThumbDel(pid); }catch(_){}
+  }
+}
+/* 把缩略图 blob 压到最长边≤400px 的 JPEG，返回纯 base64(不含 data: 前缀) */
+function thumbToB64(blob){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(blob);
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        let w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        const m=Math.max(w,h)||1;
+        if(m>400){ const k=400/m; w=Math.max(1,Math.round(w*k)); h=Math.max(1,Math.round(h*k)); }
+        const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,w,h); cx.drawImage(img,0,0,w,h);
+        res(cv.toDataURL('image/jpeg',0.7).split(',')[1]);
+      }catch(e){ rej(e); }
+      finally{ URL.revokeObjectURL(u); }
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('thumb load fail')); };
+    img.src=u;
+  });
+}
+/* 推送缩略图(增量)。触发点：boardReportCur(切页/开关相机)、syncBoardDone、pushBoardQueue。
+   忙碌中再次触发只置“再跑一次”标记，保证刚拍的照片不会漏推。 */
+function pushBoardThumbs(){
+  if(!(window.Android && typeof window.Android.boardThumb==='function')) return;
+  if(boardThumbBusy){ boardThumbAgain=true; return; }
+  boardThumbBusy=true;
+  (async()=>{
+    try{
+      do{ boardThumbAgain=false; await pushBoardThumbsOnce(); }while(boardThumbAgain);
+    }catch(_){}
+    finally{ boardThumbBusy=false; }
+  })();
+}
+async function pushBoardThumbsOnce(){
+  const A=window.Android;
+  const curIdx = boardCurIndex>=0 ? boardCurIndex : findBoardIndex(capKind, capId, capAngle);
+  const curSetId = (boardQueue[curIdx]||{}).setId || cur.setId || '';
+  // QA 修复(V98)：切换到另一套装时清空淘汰记录，被淘汰的当前套装缩略图会重新推送(当前套装排序在最前)
+  if(curSetId!==boardThumbCurSetId){ boardThumbCurSetId=curSetId; boardThumbEvicted.clear(); }
+  // 候选 pid：仅队列各项（QA 修复：不再补推不在队列中的当前套装，避免副屏不显示却占用缩略图名额）
+  const items=(boardQueue||[]).map(q=>({ pid:anglePid(q.kind,q.ownerId,q.angle), setId:q.setId||'' }));
+  if(!items.length) return;
+  // 稳定排序：当前套装优先，其余保持队列顺序
+  items.forEach((it,i)=>{ it.order=i; });
+  items.sort((a,b)=>((a.setId===curSetId?0:1)-(b.setId===curSetId?0:1)) || (a.order-b.order));
+  let n=0;
+  for(const it of items){
+    const p=photos[it.pid];
+    if(!p || (!p.thumb && !p.blob)) continue;
+    // QA 修复(V98)：仅当已推记录已满(服务端必然淘汰了该图)时才跳过淘汰项；未满则允许回填
+    if(boardThumbSent.get(it.pid)===p.ts) continue;   // 已推过且未变化
+    if(boardThumbEvicted.get(it.pid)===p.ts && boardThumbSent.size>=BOARD_THUMB_MAX) continue;
+    // QA 修复(V98)：缩略图生成失败不再中断整批——依次尝试 p.thumb → p.blob，仍失败则跳过该张继续
+    let b64='';
+    const cands=[p.thumb, p.blob].filter(Boolean);
+    for(let ci=0; ci<cands.length && !b64; ci++){
+      try{ b64=await thumbToB64(cands[ci]); }
+      catch(_){ b64=''; }
+    }
+    if(!b64){ boardThumbSent.delete(it.pid); boardThumbEvicted.set(it.pid, p.ts); continue; }
+    try{ A.boardThumb(JSON.stringify([{ id:it.pid, b64 }])); }
+    catch(_){ continue; }                              // 桥接失败：不计入已推，留待下次触发
+    boardThumbSent.delete(it.pid);                     // 与服务端一致：同 id 重推拿掉旧记录后插到队尾
+    boardThumbEvicted.delete(it.pid);
+    boardThumbSent.set(it.pid, p.ts); n++;
+    if(n>=BOARD_THUMB_BATCH) break;
+  }
+  // 已推记录超容量：按插入顺序 FIFO 淘汰，与 BoardServer.putThumb 的淘汰顺序一致
+  for(const k of boardThumbSent.keys()){
+    if(boardThumbSent.size<=BOARD_THUMB_MAX) break;
+    boardThumbEvicted.set(k, boardThumbSent.get(k));
+    boardThumbSent.delete(k);
+  }
 }
 /* V93 上报今日已拍数给副屏（供“今日已拍 X 张”显示） */
 function reportBoardToday(){
@@ -1452,6 +1579,7 @@ function findBoardIndex(kind,ownerId,angle){
   return -1;
 }
 function boardReportCur(){
+  try{ pushBoardThumbs(); }catch(_){} // V98：每次切页/开关相机都补推一次缩略图(增量，只推新增/变化的)
   if(!(window.Android && typeof window.Android.boardReport==='function')) return;
   const ov=document.getElementById('captureOverlay');
   const shooting=!!(ov && !ov.classList.contains('hidden'));
@@ -1676,22 +1804,31 @@ function forceReload(){ const u=new URL(location.href); u.searchParams.set('_', 
 
 /* ================= 统计与工作台 ================= */
 async function renderStats(){
+  // V97：选中具体清单时，hero 卡与统计条按该清单范围计算；选「全部清单」时按全部计算（进度页图表仍按全部）
+  const sc=scopedSets(), scoped=(sc!==sets);
   let done=0,doing=0;
-  for(const s of sets){ const st=setState(s); if(st==='done')done++; else if(st==='doing')doing++; }
-  const todo=sets.length-done; // 未完成 = 非已完成
-  $('stTotal').textContent=sets.length; $('stDone').textContent=done; $('stTodo').textContent=todo;
-  $('stPhoto').textContent=await countPhotos();
-  /* V86：应用户要求去掉首页 Logo 下的统计行（共 X 套 + X 件独立单品…），版本信息移至 设置→关于版本 */
-  const hs=document.getElementById('headerSub'); if(hs){ hs.textContent=''; hs.style.display='none'; }
+  for(const s of sc){ const st=setState(s); if(st==='done')done++; else if(st==='doing')doing++; }
+  const todo=sc.length-done; // 未完成 = 非已完成
+  $('stTotal').textContent=sc.length; $('stDone').textContent=done; $('stTodo').textContent=todo;
+  // V97：顶部 header 已移除，不再操作 #headerSub（统计口径见下方进度概览）
   // 进度概览：口径与进度页环形图一致 = (已完成套装+已完成单品)/(总套装+总单品)，
   // 由于每个物料非套装即单品，等价于 已完成物料数 / 全部物料数。
-  const total=sets.length;
+  const total=sc.length;
   const rate= total? Math.round(done/total*100):0;
-  let itemTotal=0; for(const s of sets) itemTotal += (s.items||[]).length;
-  const photoTotal=await countPhotos();
+  let itemTotal=0; for(const s of sc) itemTotal += (s.items||[]).length;
+  let photoTotal=0;
   // 今日新增照片（按照片 ts 计算）
   const t0=new Date(); t0.setHours(0,0,0,0); const t0ms=t0.getTime();
-  let todayN=0; for(const k in photos){ if(photos[k] && photos[k].ts && photos[k].ts>=t0ms) todayN++; }
+  let todayN=0;
+  if(scoped){
+    // 清单范围内的照片：按照片 id 归属（套装 id 或其单品 id）匹配，不依赖 photo.setId 字段
+    const owners=new Set(); for(const s of sc){ owners.add(s.id); for(const it of (s.items||[])) owners.add(it.id); }
+    for(const k in photos){ const p=photos[k]; if(!p||!owners.has(String(k).split('#')[0])) continue; photoTotal++; if(p.ts&&p.ts>=t0ms) todayN++; }
+  }else{
+    photoTotal=await countPhotos();
+    for(const k in photos){ if(photos[k] && photos[k].ts && photos[k].ts>=t0ms) todayN++; }
+  }
+  $('stPhoto').textContent=photoTotal;
   const setT=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
   setT('ovDone', done); setT('ovTotal', total); setT('ovRate', rate+'%');
   setT('ovPhoto', photoTotal); setT('ovItem', itemTotal); setT('ovToday', todayN);
@@ -1701,7 +1838,10 @@ async function renderStats(){
     hring.setAttribute('stroke-dasharray', (rate/100*314.16).toFixed(1)+' 314.16');
     hring.setAttribute('stroke', rate>=100 ? '#86efac' : '#a5f3fc');
   }
-  renderCharts(done, total, rate, photoTotal, todayN);
+  // 进度页图表始终按全部数据计算
+  let gPhoto=photoTotal, gToday=todayN;
+  if(scoped){ gPhoto=await countPhotos(); gToday=0; for(const k in photos){ if(photos[k] && photos[k].ts && photos[k].ts>=t0ms) gToday++; } }
+  renderCharts(done, total, rate, gPhoto, gToday);
 }
 
 /* ================= 进度页图表 ================= */
@@ -1774,11 +1914,11 @@ function renderCharts(done, total, rate, photoTotal, todayN){
   }
 }
 
-// 当前工作台可见列表（搜索 + 完成状态筛选）
+// 当前工作台可见列表（清单 + 搜索 + 完成状态筛选）
 function currentList(){
   const q=$('searchInput').value.trim().toLowerCase();
-  let list=sets;
-  if(q) list=sets.filter(s=> (s.asNo||'').toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q));
+  let list=scopedSets();
+  if(q) list=list.filter(s=> (s.asNo||'').toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q));
   if(filterMode==='done') list=list.filter(s=>setState(s)==='done');
   else if(filterMode==='todo') list=list.filter(s=>setState(s)!=='done');
   return list;
@@ -1789,22 +1929,27 @@ function setFilter(f){
   renderSetList();
 }
 async function renderSetList(){
+  // V97：列表缩略图改用套装整体正面照（objectURL），渲染前回收上一批 URL，避免反复刷新泄漏
+  revokeLive();
   const q=$('searchInput').value.trim();
   const list=currentList();
+  const lname=listNameOf(selectedListId()); // V97：提示里带上当前清单名
   const total=list.length;
   const pages=Math.max(1,Math.ceil(total/PAGE));
   if(listPage>=pages)listPage=pages-1;
   const start=listPage*PAGE, part=list.slice(start,start+PAGE);
   const box=$('setList'); box.innerHTML='';
-  $('listHint').textContent = total? `共 ${total} 个套装${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在 设置 → 数据管理 → 导入清单 上传清单，或加载示例数据。');
+  $('listHint').textContent = total? `共 ${total} 个套装${lname?'（清单：'+lname+'）':''}${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在 设置 → 数据管理 → 导入清单 上传清单，或加载示例数据。');
   if($('curExpHint')){ const pc=list.reduce((a,s)=>a+setPhotoCount(s),0); $('curExpHint').textContent=`当前共 ${total} 个套装、${pc} 张照片，可一键导出下方数据。`; }
   for(const s of part){
     const pc=partCount(s), oc=overallCount(s), totalC=oc+pc, pct= setDone(s)?100: Math.round(totalC/Math.max(1,2*((s.items||[]).length+1))*100);
     const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
     const n = (s.items||[]).length;
     const div=document.createElement('div'); div.className='set-item';
-    const thumbText=escHtml(String(s.asNo||s.name||'?').replace(/^AS[-\s]*/i,'').slice(0,2).toUpperCase()||'?');
-    div.innerHTML=`<div class="set-thumb"><span>${thumbText}</span><i>${s.order!=null?s.order+1:'·'}</i></div>
+    // V97：缩略图 = 套装整体正面照（#ov_a1，优先轻量 thumb）；未拍过正面照则留空白占位，不再显示字母/序号；加载失败 onerror 移除 img 退回占位
+    const ov=photos[s.id+'#ov_a1'];
+    const thumbHtml = ov ? `<img src="${urlOf(ov.thumb||ov.blob)}" alt="" onerror="this.onerror=null;this.remove();" />` : '';
+    div.innerHTML=`<div class="set-thumb">${thumbHtml}</div>
       <div class="info"><div class="as">${escHtml(s.asNo)} <span class="grad-tag">${n} 单品</span></div><div class="name">${escHtml(s.name)||'未命名套装'}</div>
       <div class="sub">整体 ${oc}/${MAX_ANGLES} · 单品 ${n} 个 · 已拍面 ${totalC}</div>
       <div class="progress"><i style="width:${pct}%"></i></div></div>
@@ -2232,11 +2377,14 @@ async function deleteSet(setId){
   const ids=[];
   for(const a of ANGLES) ids.push(setId+'#ov_'+a.k);
   for(const it of (s.items||[])) for(const a of ANGLES) ids.push(it.id+'#'+a.k);
-  for(const id of ids){ if(photos[id]){ await delPhoto(id); delete photos[id]; } }
+  for(const id of ids){ if(photos[id]){ await delPhoto(id); delete photos[id]; try{ boardThumbDel(id); }catch(_){} } } // V98：同步清掉副屏缩略图
   await delSet(setId);
   if(cur.setId===setId) cur.setId=null;
   sets=await loadSets();
-  renderSetList(); renderStats();
+  await reconcileLists(); // V97：删除套装后同步清单数量
+  if(cur.view==='set'){ go('home'); } // QA 修复(V98)：在详情页删除后不再停留在已失效的详情页
+  else{ renderSetList(); renderStats(); }
+  pushBoardQueue(); // QA 修复(V98)：删除套装后重推看板队列，避免副屏保留已删套装项
   toast('已删除套装 '+s.asNo);
 }
 
@@ -2306,7 +2454,7 @@ async function deleteItem(setId, itemId){
   if(!confirm('删除该部件？其照片也会一并删除，且不可恢复。')) return;
   const s=sets.find(x=>x.id===setId); if(!s)return;
   s.items=s.items.filter(x=>x.id!==itemId);
-  for(const a of ANGLES){ const pid=itemId+'#'+a.k; if(photos[pid]){ await delPhoto(pid); delete photos[pid]; } }
+  for(const a of ANGLES){ const pid=itemId+'#'+a.k; if(photos[pid]){ await delPhoto(pid); delete photos[pid]; try{ boardThumbDel(pid); }catch(_){} } } // V98：同步清掉副屏缩略图
   await putSet(s); sets=await loadSets();
   renderSetDetail(); renderSetList(); renderStats();
   toast('已删除部件');
@@ -2315,9 +2463,16 @@ async function manualAddSet(){
   const asNo=$('mAs').value.trim();
   if(!asNo){ toast('请填写套装 AS 号'); return; }
   const name=$('mName').value.trim();
-  const s={ id:'set_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), asNo, name, order:sets.length, items:[] };
+  // QA 修复(V98)：新建套装必须带 listId/listName，否则在工作台清单筛选下不可见。
+  // 选了具体清单 → 归入该清单（用户在哪个清单下新建就落在哪）；未选 → 默认清单。
+  const selId=selectedListId();
+  const listId=(selId && lists.some(l=>l.id===selId)) ? selId : DEFAULT_LIST_ID;
+  const s={ id:'set_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), asNo, name, order:sets.length, items:[],
+            listId, listName:listNameOf(listId)||DEFAULT_LIST_NAME };
   await putSet(s); sets=await loadSets();
   $('mAs').value=$('mName').value='';
+  await reconcileLists();   // 补清单索引/数量，并刷新清单选择器(含当前筛选)
+  renderStats(); pushBoardQueue();
   toast('已添加套装，请在套装详情里添加单品'); openSet(s.id);
 }
 
@@ -2367,7 +2522,7 @@ function angleSlotHtml(kind, ownerId, a, p){
     <div class="aslot-actions">${actions}</div>
   </div>`;
 }
-async function deleteAngle(kind, ownerId, ak){ const pid=anglePid(kind,ownerId,ak); if(photos[pid]){ await delPhoto(pid); delete photos[pid]; } refreshCur(); try{ syncBoardDone(); }catch(_){} } // V93：删除后同步副屏 done 状态
+async function deleteAngle(kind, ownerId, ak){ const pid=anglePid(kind,ownerId,ak); if(photos[pid]){ await delPhoto(pid); delete photos[pid]; try{ boardThumbDel(pid); }catch(_){} } refreshCur(); try{ syncBoardDone(); }catch(_){} } // V93：删除后同步副屏 done 状态；V98：同时清掉副屏缩略图
 
 async function shootAngle(kind, ownerId, ak){
   const s=getCurSet(); if(!s)return;
@@ -3028,12 +3183,14 @@ function lbPointerUp(e){ lbPanX=e.clientX; lbPanY=e.clientY; lbPointers.delete(e
 async function delLightbox(){
   if(!lbId) return;
   const id=lbId; lbId=null; $('lightbox').classList.add('hidden');
-  if(photos[id]){ await delPhoto(id); delete photos[id]; refreshCur(); }
+  if(photos[id]){ await delPhoto(id); delete photos[id]; try{ boardThumbDel(id); }catch(_){} refreshCur(); try{ syncBoardDone(); }catch(_){} } // V98：删除后清掉副屏缩略图并刷新 done
 }
 
 /* ================= 导入（套装AS / 单品AS / 套装名称 / 单品名称） ================= */
 async function onFilePicked(input){
   const f=input.files&&input.files[0]; if(!f)return;
+  importFileName=f.name||'';                                   // V97：清单名称默认取文件名（去扩展名）
+  const ln=$('importListName'); if(ln) ln.value=importFileName.replace(/\.[^.]+$/,'');
   try{ await ensureXLSX(); }catch(e){ toast('表格组件加载失败，请检查网络后重试'); return; }
   try{
     const buf=await f.arrayBuffer();
@@ -3123,10 +3280,11 @@ function parseRows(rows){
   const headers=rows[hdrIdx].map(String);
   const data=rows.slice(hdrIdx+1).filter(r=>r.some(c=>String(c).trim()!=''));
   const g=guessColumns(headers,data);
-  pendingImport={ rows:data, headers, ...g };
+  pendingImport={ rows:data, headers, fileName:importFileName, ...g };
   const fill=(sel,def,allowNone)=>{ sel.innerHTML=''; if(allowNone){ const o=document.createElement('option'); o.value=-1; o.textContent='无（不导入）'; o.selected=(def<0); sel.appendChild(o); } headers.forEach((h,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=(h||('列'+(i+1)))+' (第'+i+'列)'; o.selected=(i===def); sel.appendChild(o); }); };
   fill($('colSetAs'),g.colSetAs); fill($('colItemAs'),g.colItemAs,true); fill($('colSetName'),g.colSetName,true); fill($('colItemName'),g.colItemName,true);
-  const mode=$('importMode'); if(mode) mode.value='replace';
+  const mode=$('importMode'); if(mode) mode.value='append'; // V97：补充清单是常态，默认改为「追加」
+  updImportModeHint();
   $('mappingPanel').classList.remove('hidden');
   $('previewHint').textContent=`共读取 ${data.length} 行数据；表头：${headers.join(' / ')}`;
   renderPreview();
@@ -3201,12 +3359,19 @@ async function doImport(){
   const setsOut=buildSetsFromRows(rows,cSA,cIA,cSN,cIN);
   if(!setsOut.length){ toast('没有解析到任何套装，请检查列对应关系'); return; }
   const itemN=setsOut.reduce((a,s)=>a+s.items.length,0);
-  const modeEl=$('importMode'); const replace=(modeEl?modeEl.value:'replace')==='replace';
+  const modeEl=$('importMode'); const replace=(modeEl?modeEl.value:'append')==='replace';
+  // V97：清单名称 → 同名清单复用其 id（实现「补充到同一清单」）；替换模式会清空索引，故总是新 id
+  const nameEl=$('importListName');
+  const listName=((nameEl&&nameEl.value)||'').trim() || String((pendingImport&&pendingImport.fileName)||'').replace(/\.[^.]+$/,'').trim() || '未命名清单';
+  let listIdx=replace?[]:(await loadLists());
+  let li=listIdx.find(l=>l&&l.name===listName);
+  const listId=li?li.id:('list_'+Date.now());
+  if(!li){ li={ id:listId, name:listName, ts:Date.now(), count:0 }; listIdx.push(li); }
   const existing=await loadSets();
   let photoMap={};
   if(replace && existing.length) photoMap=snapshotPhotoMap(existing);
   const base=replace?0:(existing.length?Math.max(...existing.map(s=>s.order))+1:0);
-  setsOut.forEach((st,i)=>{ st.id='set_'+Date.now()+'_'+i+'_'+Math.random().toString(36).slice(2,6); st.order=base+i; if(!st.asNo) st.asNo='AS-'+pad(i+1); st.items.forEach((it,j)=>{ it.id=st.id+'_i'+j; it.order=j; if(!it.asNo) it.asNo=st.asNo+'-'+(j+1); }); });
+  setsOut.forEach((st,i)=>{ st.id='set_'+Date.now()+'_'+i+'_'+Math.random().toString(36).slice(2,6); st.order=base+i; st.listId=listId; st.listName=listName; if(!st.asNo) st.asNo='AS-'+pad(i+1); st.items.forEach((it,j)=>{ it.id=st.id+'_i'+j; it.order=j; if(!it.asNo) it.asNo=st.asNo+'-'+(j+1); }); });
   let kept=0;
   if(replace && existing.length){
     await new Promise((res,rej)=>{ const rq=tx('sets','readwrite').clear(); rq.onsuccess=()=>res(); rq.onerror=()=>rej(rq.error); });
@@ -3215,14 +3380,19 @@ async function doImport(){
   }else{
     await putSets(setsOut);
   }
+  if(replace){ lists=[]; try{ await setMeta('lists',[]); }catch(_){} } // 替换：清单索引一并清空（下面只重建本次清单）
+  lists=listIdx;
   sets=await loadSets(); photos={}; const all=await allPhotos(); for(const p of all) photos[p.id]=p;
-  renderStats();
-  toast((replace&&existing.length?'已替换导入 ':'成功导入 ')+setsOut.length+' 个套装、'+itemN+' 件单品'+((replace&&kept)?'（保留 '+kept+' 张已拍照片）':''));
+  await reconcileLists();     // 写入/更新清单索引条目与数量，并刷新选择器
+  selectList(listId);         // 自动切到本次导入的清单，便于直接查看
   pendingImport=null; $('mappingPanel').classList.add('hidden'); $('fileInput').value='';
-  go('home'); renderSetList();
+  go('home'); renderSetList(); pushBoardQueue();
+  renderStats();
+  toast((replace&&existing.length?'已替换导入 ':'成功导入 ')+setsOut.length+' 个套装、'+itemN+' 件单品（清单：'+listName+'）'+((replace&&kept)?'（保留 '+kept+' 张已拍照片）':''));
   checkSyncGuard();
   if(autoSyncEnabled && LOCAL_APP){ syncToFolder(true).catch(()=>{}); }
 }
+function updImportModeHint(){ const m=$('importMode'), h=$('importModeHint'); if(h) h.style.display=(m&&m.value==='replace')?'':'none'; }
 function cancelImport(){ pendingImport=null; $('mappingPanel').classList.add('hidden'); $('fileInput').value=''; }
 
 async function loadSample(){
@@ -3231,9 +3401,9 @@ async function loadSample(){
   const itemNames=[['充电器','数据线','说明书'],['音箱','电源','支架'],['摄像头','电源','支架','网线'],['支架','底座','螺丝包'],['收纳盒','隔板','标签'],['鼠标','垫','接收器']];
   for(let i=1;i<=n;i++){
     const items=itemNames[i-1].map((nm,j)=>({ id:'it_s'+i+'_'+j, asNo:'AS-'+pad(i)+'-'+j, name:nm, order:j }));
-    out.push({ id:'sample_set_'+i, asNo:'AS-'+pad(i), name:names[i-1], order:i-1, items });
+    out.push({ id:'sample_set_'+i, asNo:'AS-'+pad(i), name:names[i-1], order:i-1, items, listId:DEFAULT_LIST_ID, listName:DEFAULT_LIST_NAME });
   }
-  await putSets(out); sets=await loadSets();
+  await putSets(out); sets=await loadSets(); await reconcileLists();
   toast('已生成 '+n+' 个示例套装（含单品）'); renderSetList();
   checkSyncGuard();
   if(autoSyncEnabled && LOCAL_APP){ syncToFolder(true).catch(()=>{}); }
@@ -3598,6 +3768,7 @@ async function onBackupPicked(input){
       const data=JSON.parse(await dj.async('string'));
       if(first){ // 仅第一卷清空并导入清单，后续卷只追加照片，避免互相清空
         await clearSets();
+        await setMeta('lists',[]); lists=[]; // V97：恢复备份时清单索引随套装一起重置，随后由 reconcileLists 按备份数据重建
         const all=await allPhotos(); for(const p of all) await delPhoto(p.id);
         for(const s of (data.sets||[])) if(!s.items) s.items=[];
         await putSets(data.sets||[]); setCnt=(data.sets||[]).length;
@@ -3639,11 +3810,12 @@ async function clearAll(){
   }
   __clearArmed=false;
   await clearSets();
+  await setMeta('lists',[]); lists=[]; // V97：清空清单索引
   const all=await allPhotos(); for(const p of all) await delPhoto(p.id);
   await refreshData();
   toast('已清空全部数据');
 }
-async function refreshData(){ await migratePhotos(); sets=await loadSets(); photos={}; const all=await allPhotos(); for(const p of all) photos[p.id]=p; renderSetList(); renderStats(); pushBoardQueue(); refreshBoardPanel(); }
+async function refreshData(){ await migratePhotos(); sets=await loadSets(); photos={}; const all=await allPhotos(); for(const p of all) photos[p.id]=p; await reconcileLists(); renderSetList(); renderStats(); pushBoardQueue(); refreshBoardPanel(); }
 // 旧版数据迁移：将 #overall → #ov_a1（整体正面）、#part → #a1（单品正面），避免改版后旧照片丢失
 async function migratePhotos(){
   const flag=await getMeta('mig_v63'); if(flag&&flag.v) return;
