@@ -719,10 +719,10 @@
     </div>
     <div class="panel">
       <h3>⬆️ 在线更新（免重装 APK）</h3>
-      <div class="hint" style="margin:0 0 12px;line-height:1.7;">填入更新地址后，App 每次启动会自动检查；<b>只有网页功能更新时才走这里，免下载安装</b>。涉及相机/副屏等原生功能的新版本仍需覆盖安装 APK。</div>
+      <div class="hint" style="margin:0 0 12px;line-height:1.7;">✅ 已配置默认更新地址，App 每次启动会<b>自动检查并更新网页</b>，无需手动操作、免下载安装 APK。<b>只有网页功能更新才走这里</b>；涉及相机/副屏等原生功能的新版本仍需覆盖安装。</div>
       <div class="field"><label>当前生效版本</label><input type="text" id="updCur" readonly value="加载中…" style="font-weight:700;color:#0a8f3c;" /></div>
-      <div class="field"><label>更新来源 URL（index.html 直链）</label>
-        <input type="text" id="updUrl" placeholder="https://.../index.html" style="font-size:13px;" />
+      <div class="field"><label>更新来源 URL（留空即用内置默认地址）</label>
+        <input type="text" id="updUrl" placeholder="留空使用内置默认地址" style="font-size:13px;" />
       </div>
       <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
         <button class="btn" onclick="updSaveUrl()">💾 保存地址</button>
@@ -879,7 +879,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261216-94';
+const BUILD = '20261216-95';
 function verShort(){ return 'V'+((BUILD.split('-').pop()||BUILD).replace(/^v/i,'')); }
 
 /* ================= V94 在线热更新 ================= */
@@ -889,7 +889,8 @@ function updLoadInfo(){
   try{
     const info=JSON.parse(window.Android.getUpdateInfo()||'{}');
     if($('updCur')) $('updCur').value=verShort()+'（构建 '+BUILD+'）'+(info.cached?' · 在线版':' · 内置版');
-    if($('updUrl') && info.url) $('updUrl').value=info.url;
+    if($('updUrl')) $('updUrl').value = info.custom ? (info.url||'') : ''; // 默认地址不占用输入框，留空即表示用默认
+    if($('updStatus') && !info.custom) $('updStatus').innerHTML='当前使用<b>内置默认地址</b>（已配置好，无需填写）：<br/><span style="color:#7dd3fc;font-size:11px;word-break:break-all;">'+escHtml(info.url||'')+'</span>';
   }catch(_){}
 }
 function updSaveUrl(){
