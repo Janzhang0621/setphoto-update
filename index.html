@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>产品拍摄套件</title>
+<style>
+  :root{
+    --bg:#0f172a; --bg2:#1e293b; --card:#1e293b; --line:#334155;
+    --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#0ea5e9;
+    --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --purple:#a78bfa;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12px; line-height:1.45;
+    padding-bottom:calc(70px + env(safe-area-inset-bottom));
+  }
+  .hidden{display:none !important;}
+  .only-android{display:none;} /* 仅安卓 APK 可见，网页版隐藏 */
+  h1,h2,h3{margin:0;}
+
+  header{
+    position:sticky; top:0; z-index:30; background:var(--bg2);
+    border-bottom:1px solid var(--line); padding:10px 11px; padding-top:calc(10px + max(env(safe-area-inset-top), 44px));
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0;}
+  .logo-mark{width:34px; height:34px; flex-shrink:0; border-radius:9px; background:linear-gradient(180deg,#00a651,#00893D); color:#fff; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.45); font-family:Arial,"Helvetica Neue",sans-serif; letter-spacing:0;}
+  .brand-text{min-width:0;}
+  .brand-eyebrow{font-size:13px; letter-spacing:2px; color:#00a651; font-weight:800; line-height:1.1;}
+  .brand-name{font-size:12px; font-weight:700; letter-spacing:.3px; line-height:1.15; color:var(--text);}
+  .brand-sub{font-size:10px; color:var(--muted); margin-top:1px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .header-actions{display:flex; gap:6px; flex-shrink:0;}
+  .btn{
+    border:1px solid var(--line); background:var(--card); color:var(--text);
+    padding:7px 10px; border-radius:12px; font-size:12px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.primary{background:var(--accent2); border-color:var(--accent2); color:#04121f; font-weight:700;}
+  .btn.ok{background:var(--ok); border-color:var(--ok); color:#04210e; font-weight:700;}
+  .btn.warn{background:var(--warn); border-color:var(--warn); color:#2a1a00; font-weight:700;}
+  .btn.danger{background:var(--err); border-color:var(--err); color:#fff; font-weight:700;}
+  .btn.sm{padding:6px 9px; font-size:11px; border-radius:10px;}
+  .btn.block{width:100%;}
+  .btn:disabled{opacity:.5;}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:12px 12px 4px;}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 6px; text-align:center; transition:.15s;}
+  .stat[data-f]{cursor:pointer;}
+  .stat[data-f]:active{transform:scale(.96);}
+  .stat.on{border-color:var(--accent); background:rgba(56,189,248,.14); box-shadow:0 0 0 1px var(--accent) inset;}
+  .stat .num{font-size:15px; font-weight:800; line-height:1.2;}
+  .stat .lbl{font-size:10px; color:var(--muted); margin-top:2px;}
+  .stat .num.c-ok{color:var(--ok);} .stat .num.c-warn{color:var(--warn);}
+  .stat .num.c-accent{color:var(--accent);} .stat .num.c-purple{color:var(--purple);}
+
+  main{padding:10px;}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
+  .search{flex:1; min-width:140px;}
+
+  input[type=text],input[type=number],select,textarea{
+    background:var(--bg2); border:1px solid var(--line); color:var(--text);
+    border-radius:12px; padding:9px 10px; font-size:13px; width:100%;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+
+  .set-list{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+  .set-item{
+    position:relative;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; padding-right:34px;
+    box-shadow:0 1px 3px rgba(0,0,0,.35);
+    display:flex; align-items:center; gap:10px;
+  }
+  .set-item .idx{width:30px;height:30px;border-radius:10px;background:var(--bg2);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);flex-shrink:0;}
+  .set-item .info{flex:1; min-width:0;}
+  .set-item .as{font-weight:700; font-size:13px;}
+  .set-item .name{font-size:12px; color:#cbd5e1; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .set-item .sub{font-size:11px; color:var(--muted); margin-top:2px;}
+  .set-item.edit{align-items:flex-start;}
+  .set-item.edit .info{display:flex; flex-direction:column; gap:6px;}
+  .set-item.edit .mini{width:100%; padding:8px 10px; font-size:14px; border-radius:9px;}
+  .set-item .btn.danger{background:rgba(239,68,68,.15); border-color:rgba(239,68,68,.4); color:#fca5a5; flex-shrink:0;}
+  .set-item .btn.danger:active{background:rgba(239,68,68,.3);}
+  /* 右上角隐形式删除（×），降低误触 */
+  .set-right{display:flex; align-items:center; gap:6px; flex-shrink:0;}
+  .set-del{
+    position:absolute; top:5px; right:5px;
+    width:24px; height:24px; border-radius:50%; border:none;
+    background:transparent; color:var(--muted); opacity:.3;
+    font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .set-del:active{opacity:1; color:#fff; background:var(--err);}
+  .badge{font-size:11px; padding:2px 8px; border-radius:999px; font-weight:700; white-space:nowrap;}
+  .badge.done{background:rgba(34,197,94,.15); color:var(--ok);}
+  .badge.doing{background:rgba(245,158,11,.15); color:var(--warn);}
+  .badge.todo{background:rgba(148,163,184,.15); color:var(--muted);}
+  .progress{height:5px; background:var(--bg2); border-radius:999px; margin-top:6px; overflow:hidden;}
+  .progress > i{display:block; height:100%; background:var(--ok); border-radius:999px;}
+
+  /* 套装详情 */
+  .set-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-top:4px;}
+  .set-head .sas{font-size:15px; font-weight:800; color:var(--accent);}
+  .set-head .sname{font-size:13px; color:#cbd5e1; margin-top:2px;}
+
+  /* 拍摄（套装级：整体 + 部件） */
+  .shoot-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-top:4px;}
+  .shoot-id{font-size:14px; font-weight:800; color:var(--accent);}
+  .shoot-id .sname{font-size:13px; color:#cbd5e1; font-weight:600; margin-top:2px;}
+  .sec-title{font-weight:700; font-size:13px; margin-bottom:10px;}
+  .cam-wrap{background:var(--bg2); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin-top:6px;}
+  .cam-stage{position:relative; background:#0b1220; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .cam-preview{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; cursor:pointer;}
+  .cam-placeholder{color:var(--muted); text-align:center; padding:22px; font-size:13px; line-height:1.9;}
+  .cam-placeholder .big{font-size:42px; display:block; margin-bottom:6px;}
+  .shutter-row{display:flex; flex-direction:column; align-items:center; gap:8px; margin:16px 0 4px;}
+  .shutter{width:76px; height:76px; border-radius:50%; background:#fff; border:5px solid #94a3b8; box-shadow:0 4px 16px rgba(0,0,0,.45); color:#0f172a; font-size:30px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .shutter:active{transform:scale(.93);}
+  .shutter-cap{font-size:13px; color:var(--muted); text-align:center;}
+  .part-list{display:flex; flex-direction:column; gap:8px;}
+  .part-item{display:flex; align-items:center; gap:10px; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:10px;}
+  .part-item .pinfo{flex:1; min-width:0;}
+  .part-item .pas{font-weight:700; font-size:14px;}
+  .part-item .pname{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .part-item .pthumb{width:46px;height:46px;border-radius:10px;overflow:hidden;background:#000;flex-shrink:0;}
+  .part-item .pthumb img{width:100%;height:100%;object-fit:cover;cursor:pointer;}
+  /* 多面拍摄位（整体 / 单品，每个目标最多 2 个面：-1 正面 · -2 反面） */
+  .angle-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;}
+  .part-card{background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:8px;}
+  .part-card-head{display:flex; align-items:baseline; gap:8px; margin-bottom:8px;}
+  .part-card-head .pas{font-weight:700; font-size:14px;}
+  .part-card-head .pname{font-size:12px; color:var(--muted);}
+  .angle-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .aslot{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:6px;}
+  .aslot.has{border-color:#0a8f3c66;}
+  .aslot-label{font-size:12px; color:var(--muted);}
+  .aslot-label b{color:#38bdf8;}
+  .aslot-ph{position:relative; width:100%; aspect-ratio:4/3; background:#000; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--muted); overflow:hidden; cursor:pointer;}
+  .aslot-ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .aslot-ph .big{font-size:34px; display:block;}
+  .aslot-ph .aslot-add{font-size:12px; margin-top:2px;}
+  .aslot-actions{display:flex; gap:4px; flex-wrap:wrap; justify-content:center;}
+  .aslot-actions .btn{flex:1; min-width:0; padding:6px 4px; font-size:12px;}
+
+  .shoot-actions{display:flex; gap:10px; margin-top:12px;}
+  .shoot-actions .btn{flex:1;}
+
+  /* 图片预览画廊 */
+  .gal-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px;}
+  .gal-cell{background:var(--bg2); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer;}
+  .gal-img{width:100%; aspect-ratio:4/3; background-size:cover; background-position:center; background-color:#000;}
+  .gal-cap{font-size:12px; padding:6px 8px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+  nav{
+    position:fixed; bottom:0; left:0; right:0; z-index:40;
+    background:var(--bg2); border-top:1px solid var(--line);
+    display:flex; padding:5px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  nav .tab{flex:1; text-align:center; padding:6px 2px; border-radius:12px; cursor:pointer; color:var(--muted); font-size:10px;}
+  nav .tab .ic{font-size:16px; display:block; line-height:1;}
+  nav .tab.on{color:var(--accent); font-weight:700; background:rgba(56,189,248,.08);}
+
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-top:10px;}
+  .panel h3{font-size:14px; margin-bottom:10px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .hint{font-size:11px; color:var(--muted); margin-top:4px; line-height:1.7;}
+  .row{display:flex; gap:8px; align-items:center;}
+  .muted{color:var(--muted); font-size:13px;}
+  .toast{
+    position:fixed; left:50%; bottom:84px; transform:translateX(-50%); z-index:100;
+    background:#0b1220; border:1px solid var(--line); color:var(--text);
+    padding:10px 16px; border-radius:12px; font-size:13px; max-width:86%;
+    box-shadow:0 10px 30px rgba(0,0,0,.5); opacity:0; transition:opacity .2s; pointer-events:none;
+  }
+  .toast.show{opacity:1;}
+  table{width:100%; border-collapse:collapse; font-size:12px;}
+  th,td{padding:7px 5px; border-bottom:1px solid var(--line); text-align:left;}
+  th{color:var(--muted); font-weight:600;}
+  .spin{display:inline-block; width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite; vertical-align:-3px;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+
+  .lightbox{position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; flex-direction:column;}
+  .lb-stage{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; touch-action:none; cursor:zoom-in;}
+  .lb-stage.zoomed{cursor:grab;}
+  #lightboxImg{max-width:96%; max-height:82%; border-radius:12px; transform-origin:center; will-change:transform;}
+  .lightbox .acts{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:2;}
+  .lightbox .acts .btn{min-width:44px;}
+  .cap-ashake.active{background:#0a8f3c; color:#fff; border-color:#0a8f3c;}
+  /* 扫一扫识别 AS 号 */
+  .modal-mask{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:60; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .modal{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; width:100%; max-width:420px;}
+  /* 扫一扫：全屏取景 + 框内识别 */
+  #scanLive{position:fixed; inset:0; z-index:70; background:#000; overflow:hidden; --live-zoom:0.4;}
+  /* 缩放舞台：取景画面整体等比缩小(数字拉远)，减弱放大感与手抖影响；不影响 OCR(OCR 取视频原始分辨率) */
+  .live-stage{position:absolute; inset:0; transform:scale(var(--live-zoom)); transform-origin:center; z-index:1;}
+  #scanLive video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; -webkit-playsinline:true; playsinline;}
+  .live-frame{position:absolute; left:24.8%; right:24.8%; top:46.5%; height:7%; border:2px solid var(--accent); border-radius:12px; box-shadow:0 0 0 9999px rgba(0,0,0,.5); pointer-events:none; z-index:2; overflow:hidden;}
+  .live-frame::before{content:""; position:absolute; inset:0; background:linear-gradient(transparent, rgba(56,189,248,.12), transparent);}
+  .live-scanline{position:absolute; left:0; right:0; height:3px; background:var(--accent); box-shadow:0 0 10px 2px var(--accent); animation:scanmove 1.8s ease-in-out infinite;}
+  @keyframes scanmove{0%{top:4%;}50%{top:92%;}100%{top:4%;}}
+  .live-bar{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:16px calc(16px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, rgba(0,0,0,.78)); display:flex; flex-direction:column; gap:10px;}
+  .live-status{color:#fff; font-size:14px; text-align:center; min-height:20px; word-break:break-all;}
+  .live-actions{display:flex; gap:10px; justify-content:center;}
+  /* 工作台筛选段 */
+  .seg{display:flex; gap:6px; margin:2px 0 2px;}
+  .seg-btn{flex:1; padding:8px 6px; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:10px; font-size:13px; cursor:pointer;}
+  .seg-btn.on{background:var(--accent); border-color:var(--accent); color:#0b1220; font-weight:700;}
+  /* 拍摄进度概览卡片 */
+  #overviewPanel{margin-top:12px;}
+  .ov-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 12px;}
+  .ov-cell{background:rgba(56,189,248,.08); border:1px solid var(--line); border-radius:10px; padding:10px 6px; text-align:center;}
+  .ov-num{font-size:22px; font-weight:800; color:var(--accent); line-height:1.1;}
+  .ov-lbl{font-size:11px; color:var(--muted); margin-top:3px;}
+  .ov-bar{height:12px; border-radius:8px; background:var(--line); overflow:hidden;}
+  .ov-bar > i{display:block; height:100%; background:linear-gradient(90deg,#38bdf8,#0ea5e9); transition:width .4s ease;}
+  /* 进度页图表 */
+  .ring-wrap{display:flex; align-items:center; gap:18px; margin:8px 0 4px;}
+  .ring-side{flex:1; min-width:0;}
+  .ring-side .rline{display:flex; justify-content:space-between; font-size:13px; padding:5px 0; border-bottom:1px dashed var(--line);}
+  .ring-side .rline b{color:var(--accent);}
+  .cd-legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin:2px 0 8px;}
+  .cd-legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:4px; vertical-align:middle;}
+  .chart-days{display:flex; align-items:flex-end; gap:8px; height:170px; padding:10px 2px 0;}
+  .cd-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%;}
+  .cd-trio{flex:1; display:flex; align-items:flex-end; justify-content:center; gap:2px; width:100%; min-height:0;}
+  .cd-sub{flex:1; max-width:16px; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;}
+  .cd-val{font-size:10px; color:var(--muted); font-weight:700; height:13px; line-height:13px;}
+  .cd-bar{width:100%; border-radius:4px 4px 1px 1px; min-height:2px; transition:height .4s ease;}
+  .cd-bar.cp{background:linear-gradient(180deg,#38bdf8,#0369a1);}
+  .cd-bar.cs{background:linear-gradient(180deg,#4ade80,#15803d);}
+  .cd-bar.ci{background:linear-gradient(180deg,#fbbf24,#b45309);}
+  .cd-lbl{font-size:10px; color:var(--muted); white-space:nowrap;}
+  .cd-today .cd-lbl{color:#4ade80; font-weight:700;}
+  .cd-today .cd-val{color:#e2e8f0;}
+  .cs-row{display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line);}
+  .cs-row:last-child{border-bottom:none;}
+  .cs-info{flex:1; min-width:0;}
+  .cs-as{font-size:13px; font-weight:700; color:#e2e8f0;}
+  .cs-name{font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .cs-bar{flex:2.2; height:10px; border-radius:6px; background:var(--line); overflow:hidden;}
+  .cs-bar > i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#38bdf8,#0ea5e9); transition:width .4s ease;}
+  .cs-bar > i.full{background:linear-gradient(90deg,#4ade80,#16a34a);}
+  .cs-pct{min-width:52px; text-align:right; font-size:12px; color:var(--muted);}
+  .cs-pct.full{color:#4ade80; font-weight:700;}
+  /* 拍摄相机浮层（App 内相机，取最高分辨率） */
+  #captureOverlay{position:fixed; inset:0; background:#000; z-index:60; display:flex; flex-direction:column;}
+  #captureOverlay.hidden{display:none;}
+  /* V92 取景框与成片同画幅(4:3)：预览不再按屏幕裁切中间部分，所见即所得 */
+  .cap-viewport{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(100vw,133.333vh); aspect-ratio:4/3; background:#000; overflow:hidden; z-index:0;}
+  #captureVideo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000;}
+  .cap-head{position:absolute; top:0; left:0; right:0; z-index:5; display:flex; flex-direction:column; gap:6px; padding:calc(10px + max(env(safe-area-inset-top), 44px)) 12px 10px; background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);}
+  .cap-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .cap-top .muted{color:#fff; font-size:14px; text-shadow:0 1px 3px rgba(0,0,0,.8);}
+  .cap-top .btn{background:rgba(0,0,0,.45); color:#fff; border:1.5px solid rgba(255,255,255,.85); border-radius:9px; padding:5px 10px; font-size:12px; font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.4);}
+  .cap-bar{position:absolute; bottom:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:20px 26px calc(24px + env(safe-area-inset-bottom)); z-index:5; background:linear-gradient(0deg,rgba(0,0,0,.65),transparent);}
+  .cap-bar .shutter{width:78px; height:78px; border-radius:50%; background:#fff; border:5px solid #94a3b8; box-shadow:0 4px 16px rgba(0,0,0,.5); color:#0f172a; font-size:32px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin:0 auto; transition:transform .12s ease, opacity .12s ease;}
+  .cap-bar .shutter:active{transform:scale(.92);}
+  .cap-bar .shutter[disabled]{opacity:.5; cursor:default;}
+  .cap-bar .btn{background:rgba(0,0,0,.45); color:#fff; border:2px solid rgba(255,255,255,.9); border-radius:12px; padding:11px 16px; font-size:16px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.5);}
+  .cap-loading{position:absolute; inset:0; z-index:6; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.4); color:#fff; font-size:17px; font-weight:600; letter-spacing:1px;}
+  .cap-loading.hidden{display:none;}
+  /* V91 取景辅助线（恢复旧版）：仅九宫格三分线 + 中心准星 + 中心参考框，纯 CSS 常驻。
+     青色 + 暗色描边（drop-shadow），白底/暗底都清晰；不做实时检测、不显示状态条。 */
+  .cap-guide{position:absolute;inset:0;z-index:2;pointer-events:none;}
+  .cap-guide.hidden{display:none;}
+  .cg-grid{position:absolute;inset:0;filter:drop-shadow(0 0 1px rgba(0,0,0,.9));
+    background-image:
+      linear-gradient(to right, transparent calc(33.333% - .75px), rgba(0,229,255,.65) 33.333%, transparent calc(33.333% + .75px)),
+      linear-gradient(to right, transparent calc(66.667% - .75px), rgba(0,229,255,.65) 66.667%, transparent calc(66.667% + .75px)),
+      linear-gradient(to bottom, transparent calc(33.333% - .75px), rgba(0,229,255,.65) 33.333%, transparent calc(33.333% + .75px)),
+      linear-gradient(to bottom, transparent calc(66.667% - .75px), rgba(0,229,255,.65) 66.667%, transparent calc(66.667% + .75px));}
+  .cg-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70%;height:70%;border:2px dashed rgba(0,229,255,.9);border-radius:6px;filter:drop-shadow(0 0 2px rgba(0,0,0,.85));}
+  .cg-center{position:absolute;left:50%;top:50%;width:0;height:0;}
+  .cg-center::before,.cg-center::after{content:"";position:absolute;left:0;top:0;background:rgba(0,229,255,.98);box-shadow:0 0 3px rgba(0,0,0,.95);}
+  .cg-center::before{width:44px;height:2px;transform:translate(-50%,-50%);}
+  .cg-center::after{width:2px;height:44px;transform:translate(-50%,-50%);}
+  .cg-dot{position:absolute;left:0;top:0;width:12px;height:12px;border:2px solid rgba(0,229,255,.98);border-radius:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.3);box-shadow:0 0 3px rgba(0,0,0,.95);}
+  .cap-loading .spin{width:30px; height:30px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:capspin .8s linear infinite; margin-right:12px;}
+  @keyframes capspin{to{transform:rotate(360deg);}}
+  /* 顶部变焦/亮度控制条 */
+  .cap-ctrl{display:flex; flex-direction:column; gap:6px; pointer-events:none;}
+  .ctrl-row{display:flex; align-items:center; gap:7px; background:rgba(0,0,0,.4); border-radius:9px; padding:4px 9px; pointer-events:auto;}
+  .ctrl-ico{font-size:13px; width:18px; text-align:center; flex-shrink:0;}
+  .ctrl-row input[type=range]{flex:1; -webkit-appearance:none; appearance:none; height:3px; border-radius:3px; background:rgba(255,255,255,.4); outline:none;}
+  .ctrl-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:15px; height:15px; border-radius:50%; background:#38bdf8; box-shadow:0 1px 3px rgba(0,0,0,.6); cursor:pointer;}
+  .ctrl-row input[type=range]::-moz-range-thumb{width:15px; height:15px; border:none; border-radius:50%; background:#38bdf8; cursor:pointer;}
+  .ctrl-val{color:#fff; font-size:11px; font-weight:700; min-width:30px; text-align:right; flex-shrink:0; text-shadow:0 1px 2px rgba(0,0,0,.8);}
+  .ctrl-row.hidden{display:none;}
+  /* 点击对焦框 */
+  .cap-focus{position:absolute; width:72px; height:72px; border:3px solid #38bdf8; border-radius:50%; z-index:4; transform:translate(-50%,-50%); display:none; pointer-events:none; box-shadow:0 0 10px rgba(56,189,248,.9);}
+  .cap-focus.show{display:block; animation:focusPulse .45s ease;}
+  @keyframes focusPulse{0%{opacity:0; transform:translate(-50%,-50%) scale(1.5);}60%{opacity:1;}100%{opacity:1; transform:translate(-50%,-50%) scale(1);}}
+  .sync-guard{display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding:10px 12px;background:linear-gradient(90deg,rgba(255,179,0,.16),rgba(255,179,0,.06));border:1px solid rgba(255,179,0,.4);border-radius:12px;font-size:13px;}
+  .sync-guard.hidden{display:none;}
+  .sync-guard .sg-ico{font-size:18px;line-height:1;}
+  .sync-guard .sg-txt{flex:1;color:#7a5a00;}
+  .sync-guard .sg-txt b{color:#a47000;}
+  .seg{display:inline-flex; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; flex:1; min-width:0;}
+  .seg-btn{ flex:1 1 0; border:0; background:transparent; color:var(--muted); font-size:13px; padding:9px 6px; cursor:pointer; white-space:nowrap;}
+  .seg-btn.active{ background:var(--accent); color:#fff; font-weight:600;}
+  .sync-guard .btn.ghost{background:transparent;border-color:rgba(255,179,0,.5);color:#a47000;}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo-mark">S</div>
+    <div class="brand-text">
+      <div class="brand-eyebrow">SCHAEFFLER</div>
+      <div class="brand-name">产品拍摄套件</div>
+      <div class="brand-sub" id="headerSub">未载入数据</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn sm" onclick="forceReload()" title="强制刷新到最新版本">↻</button>
+    <button class="btn sm only-android" id="btnSyncTop" onclick="syncToFolder()" title="把已拍照片增量同步到手机文件夹（每天收工点一次）">⤓ 同步</button>
+  </div>
+</header>
+  <div id="syncGuard" class="sync-guard hidden">
+    <div class="sg-ico">⚠️</div>
+    <div class="sg-txt">今日还有 <b id="sgCount">新</b> 照片未同步到本地文件夹，建议立即同步以防丢失。</div>
+    <button class="btn sm primary" onclick="syncToFolder();checkSyncGuard();">立即同步</button>
+    <button class="btn sm ghost" onclick="document.getElementById('syncGuard').classList.add('hidden')">稍后</button>
+  </div>
+
+<main>
+  <!-- 工作台 -->
+  <section id="view-home">
+    <div class="stats" id="statsBar" style="padding:0 0 4px;">
+      <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
+      <div class="stat" data-f="done" onclick="setFilter('done')"><div class="num c-ok" id="stDone">0</div><div class="lbl">已完成</div></div>
+      <div class="stat" data-f="todo" onclick="setFilter('todo')"><div class="num c-warn" id="stTodo">0</div><div class="lbl">未完成</div></div>
+      <div class="stat info"><div class="num c-purple" id="stPhoto">0</div><div class="lbl">已拍照片</div></div>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="search" id="searchInput" placeholder="搜索 套装 AS 号…" oninput="renderSetList()" />
+      <button class="btn" onclick="startLiveScan()" title="打开摄像头，识别框内 AS 号并填入搜索框"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px;"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/><line x1="3.5" y1="12" x2="20.5" y2="12"/></svg>扫一扫</button>
+      <button class="btn" onclick="resetSearch()">清空</button>
+    </div>
+    <div class="muted" id="listHint" style="margin-top:4px;"></div>
+    <div class="set-list" id="setList"></div>
+    <div class="toolbar" id="pager"></div>
+    <div class="panel" style="margin-top:14px;">
+      <h3>导出当前列表</h3>
+      <div class="hint" id="curExpHint"></div>
+      <div class="toolbar">
+        <button class="btn block" onclick="exportZip(currentList())">⬇ 导出照片 (ZIP)</button>
+        <button class="btn block" onclick="exportCsv(currentList())">⬇ 导出清单 (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 套装详情 -->
+  <section id="view-set" class="hidden">
+    <div class="set-head">
+      <div>
+        <div class="sas" id="setAs">AS-0001</div>
+        <div class="sname" id="setName"></div>
+      </div>
+      <button class="btn sm" onclick="go('home')">✕ 返回</button>
+    </div>
+    <div class="muted" id="setProgress" style="margin-top:8px;"></div>
+    <div class="toolbar" style="margin-top:10px;">
+      <button class="btn ok block" onclick="startShootSet(getCurSet()?getCurSet().id:null)">📷 拍摄 / 继续拍摄本套装</button>
+    </div>
+
+    <div class="panel">
+      <h3>单品清单（部件）</h3>
+      <div class="set-list" id="itemList" style="margin-top:0;"></div>
+      <div class="hint" id="itemHint"></div>
+    </div>
+
+    <div class="panel">
+      <h3>＋ 添加单品（部件）</h3>
+      <div class="row">
+        <input type="text" id="addItemAs" placeholder="单品 AS 号" />
+        <input type="text" id="addItemName" placeholder="单品名称" />
+        <button class="btn primary" onclick="addItemManual()">加</button>
+      </div>
+      <div class="hint">每个单品有自己的 AS 号与名称，对应套装里的一个部件。</div>
+    </div>
+
+    <div class="shoot-actions">
+      <button class="btn" onclick="go('home')">◀ 工作台</button>
+      <button class="btn danger" onclick="deleteSet(getCurSet()?getCurSet().id:null)">🗑 删除本套装</button>
+    </div>
+  </section>
+
+  <!-- 图片预览画廊 -->
+  <section id="view-gallery" class="hidden">
+    <div class="set-head">
+      <div>
+        <div class="sas" id="galAs">AS-0001</div>
+        <div class="sname" id="galName"></div>
+      </div>
+      <button class="btn sm" onclick="go('home')">✕ 返回</button>
+    </div>
+    <div class="toolbar" style="margin-top:10px;">
+      <button class="btn ok block" onclick="startShootSet(getCurSet()?getCurSet().id:null)">📷 拍摄 / 继续拍摄本套装</button>
+    </div>
+    <div class="muted" id="galHint" style="margin-top:6px;"></div>
+    <div class="gal-grid" id="galGrid"></div>
+    <div class="shoot-actions">
+      <button class="btn" onclick="openSet(getCurSet()?getCurSet().id:null)">✎ 套装详情 / 编辑单品</button>
+      <button class="btn" onclick="go('home')">◀ 工作台</button>
+    </div>
+  </section>
+
+  <!-- 拍摄（套装级：整体 + 单品，每个目标最多 2 个面：-1 正面/打字面 · -2 反面） -->
+  <section id="view-shoot" class="hidden">
+    <div class="shoot-head">
+      <div class="shoot-id">
+        <div id="shootSet">套装 AS-0001</div>
+        <div class="sname" id="shootSetName"></div>
+      </div>
+      <button class="btn sm" onclick="exitShoot()">✕ 返回</button>
+    </div>
+
+    <div class="panel">
+      <div class="sec-title">📦 套装整体（最多 2 个面：正面/打字面 -1 · 反面/无字面 -2）</div>
+      <div class="angle-grid" id="overallAngles"></div>
+      <div class="muted" id="ovTip"></div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-title">🔩 单品照片（每个单品最多 2 个面：-1 打字面 / -2 反面）</div>
+      <div class="part-list" id="partList"></div>
+      <div class="hint" id="partHint"></div>
+    </div>
+
+    <div class="muted" id="shootTip" style="text-align:center;margin-top:4px;"></div>
+
+    <div class="shoot-actions">
+      <button class="btn" onclick="go('home')">◀ 工作台</button>
+      <button class="btn ok" onclick="finishSetAndExit()">完成本套装 ▸</button>
+    </div>
+  </section>
+
+  <!-- 拍摄进度（图表页） -->
+  <section id="view-stats" class="hidden">
+    <div class="panel">
+      <h3>总体进度</h3>
+      <div class="ring-wrap">
+        <svg width="118" height="118" viewBox="0 0 118 118" style="flex:none;">
+          <circle cx="59" cy="59" r="50" fill="none" stroke="#1e293b" stroke-width="12"/>
+          <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="#38bdf8" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="0 314.16" transform="rotate(-90 59 59)"/>
+          <text id="ringText" x="59" y="66" text-anchor="middle" fill="#e2e8f0" font-size="21" font-weight="700">0%</text>
+        </svg>
+        <div class="ring-side">
+          <div class="rline"><span>已完成套装</span><b id="sgDone">0</b></div>
+          <div class="rline"><span>总套装</span><b id="sgTotal">0</b></div>
+          <div class="rline"><span>已完成单品</span><b id="sgItemDone">0</b></div>
+          <div class="rline"><span>总单品</span><b id="sgItemTotal">0</b></div>
+          <div class="rline"><span>照片总数</span><b id="sgPhoto">0</b></div>
+        </div>
+      </div>
+      <div class="hint" style="margin-top:2px;">分类规则：挂了子件或名称含「套装」的算【套装】，无子件的独立物料算【单品】。<b>进度条按「总套装 + 总单品」计算</b>：分子为已完成套装 + 已完成独立单品，分母为两者总数。每日完成数见下方柱状图。</div>
+    </div>
+    <div class="panel">
+      <h3>近 7 天拍摄动态</h3>
+      <div class="cd-legend">
+        <span><i style="background:#38bdf8;"></i>新增照片</span>
+        <span><i style="background:#4ade80;"></i>完成套装</span>
+        <span><i style="background:#fbbf24;"></i>完成单品</span>
+      </div>
+      <div class="chart-days" id="chartDays"></div>
+    </div>
+    <div class="panel">
+      <h3>各套装完成情况</h3>
+      <div id="chartSets"></div>
+      <div class="hint" id="chartSetsHint"></div>
+    </div>
+  </section>
+
+  <!-- 导入 -->
+  <section id="view-import" class="hidden">
+    <div class="panel">
+      <h3>① 上传 Excel / CSV</h3>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" onchange="onFilePicked(this)" />
+      <div class="hint">列顺序：<b>① 套装 AS 号　② 单品 AS 号　③ 套装中文名称（可选）　④ 单品中文名称（可选）</b>。每个套装先一行，套装下的每个单品各开一行（第一列重复写套装号、第二列写单品 AS 号）。相同套装号的行自动归为一套。</div>
+    </div>
+
+    <div class="panel hidden" id="mappingPanel">
+      <h3>② 确认列对应关系</h3>
+      <div class="field"><label>套装 AS 号所在列</label><select id="colSetAs" onchange="renderPreview()"></select></div>
+      <div class="field"><label>单品 AS 号所在列</label><select id="colItemAs" onchange="renderPreview()"></select></div>
+      <div class="field"><label>套装名称所在列（可选）</label><select id="colSetName" onchange="renderPreview()"></select></div>
+      <div class="field"><label>单品名称所在列（可选）</label><select id="colItemName" onchange="renderPreview()"></select></div>
+      <div class="hint" id="previewHint"></div>
+      <div id="previewResult" style="margin:8px 0; padding:10px; background:var(--bg2); border:1px solid var(--line); border-radius:10px; font-size:13px; line-height:1.7;"></div>
+      <div class="hint">原始表格前 5 行：</div>
+      <div style="max-height:160px;overflow:auto;background:var(--bg2);border-radius:10px;padding:8px;" id="previewBox"></div>
+      <div class="field"><label>导入方式</label><select id="importMode"><option value="replace">替换现有清单（推荐 · 会尽量保留已拍照片）</option><option value="append">追加到现有清单后面</option></select></div>
+      <div class="toolbar">
+        <button class="btn primary" id="btnDoImport" onclick="doImport()">确认导入</button>
+        <button class="btn" onclick="cancelImport()">取消</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>手动添加单个套装</h3>
+      <div class="field"><label>套装 AS 号</label><input type="text" id="mAs" placeholder="例如 AS-1701" /></div>
+      <div class="field"><label>套装名称（可选）</label><input type="text" id="mName" placeholder="例如 充电套装" /></div>
+      <button class="btn primary block" onclick="manualAddSet()">添加套装（添加后进入再加单品）</button>
+      <button class="btn block" onclick="loadSample()">加载示例数据（体验 / 测试用）</button>
+    </div>
+  </section>
+
+  <!-- 导出 -->
+  <section id="view-export" class="hidden">
+    <div class="muted" style="margin:0 4px 10px;">把已拍照片交给电脑或同事，两种方式任选：① 打包成 ZIP 下载，或 ② 直接在安卓手机里同步到文件夹。</div>
+    <div class="panel">
+      <h3>① 打包下载照片（ZIP）</h3>
+      <div class="field">
+        <label>导出范围（套装序号，从 1 开始；留空 = 全部）</label>
+        <div class="row">
+          <input type="number" id="expFrom" placeholder="起始" />
+          <span class="muted">—</span>
+          <input type="number" id="expTo" placeholder="结束" />
+        </div>
+      </div>
+      <button class="btn primary block" id="btnExport" onclick="exportZip()">⬇ 打包下载照片 (ZIP)</button>
+      <div class="hint">目录结构：<b>套装AS / 套装AS-1.jpg(整体正面) 套装AS-2.jpg(整体反面) + 单品AS-1.jpg 单品AS-2.jpg</b>。建议每拍完一批就导出。</div>
+      <div class="hint" id="exportInfo"></div>
+      <div class="hint" id="expPathHint"></div>
+    </div>
+    <div class="panel" id="syncPanel">
+      <h3>② 同步到手机文件夹（仅安卓 App）</h3>
+      <div class="hint">先「创建文件夹」建好工作目录，之后每天收工点一次「同步照片」，已拍的照片会自动更新到该文件夹里。</div>
+      <div class="field" style="margin-top:10px;">
+        <label>工作文件夹名称（不同任务可用不同名）</label>
+        <input type="text" id="syncFolderName" value="产品拍摄套件归档" />
+      </div>
+      <button class="btn primary block" onclick="createFolder()">📁 创建文件夹</button>
+      <button class="btn block" style="margin-top:12px;" onclick="syncToFolder()">⬇ 同步照片（自动更新）</button>
+      <button class="btn block" style="margin-top:12px;" onclick="openFolder()">📂 打开此文件夹（在手机文件管理器查看）</button>
+      <button class="btn" style="margin-top:12px;" onclick="resetSync()">↺ 重置同步（重新写入全部照片）</button>
+      <div class="hint" id="syncPathHint"></div>
+      <div class="hint" style="margin-top:6px;">说明：重置同步只是清空「已同步」的临时记录，<b>不会删除任何照片</b>；之后同步会把所有照片重新写一遍（文件夹被误删或换设备时用）。</div>
+    </div>
+    <div class="panel">
+      <h3>③ 拍摄进度报表 (CSV)</h3>
+      <button class="btn block" onclick="exportCsv()">⬇ 下载进度报表</button>
+      <div class="hint">按套装：序号, 套装AS, 套装名称, 整体已拍面, 单品数, 单品已拍面, 总照片数, 状态。</div>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section id="view-settings" class="hidden">
+    <!-- V76 每周五进度周报邮件 -->
+    <div class="panel" id="mailPanel">
+      <h3>📧 每周五进度周报邮件</h3>
+      <div class="hint" style="margin:0 0 12px;">
+        每周五定时把<b>拍摄进度报表（CSV 附件）</b>与正文进度摘要发到你的邮箱。只填收件邮箱也能用（周五自动带好收件人与附件、拉起邮件 App，点一下发送）；配置发件邮箱后则<b>全自动静默发送</b>，一次都不用点。
+      </div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="mailEnabled" style="width:18px;height:18px;accent-color:#0a8f3c;">
+        启用每周五自动发送
+      </label></div>
+      <div class="field"><label>收件邮箱（多个用逗号分隔）</label>
+        <input type="text" id="mailTo" placeholder="例如：boss@company.com, me@qq.com" />
+      </div>
+      <div class="field"><label>发送时间（固定每周五）</label>
+        <input type="time" id="mailTime" value="18:00" />
+      </div>
+      <div class="hint" id="mailNextHint" style="margin:0 0 10px;">每周五 18:00 触发，一周仅发送一次。</div>
+
+      <details style="margin:10px 0;">
+        <summary style="cursor:pointer;font-weight:600;padding:6px 0;">⚙️ SMTP 高级设置（填了才全自动静默发送）</summary>
+        <div class="hint" style="margin:6px 0 10px;">
+          不填也能用：周五会收到通知，点开自动带好收件人与附件，你在邮件 App 里点「发送」即可。<br/>
+          如需<b>一次都不用点</b>，填发件邮箱与 <b>SMTP 授权码</b>（不是登录密码，在邮箱网页版「设置 → 账户 / POP3-SMTP」里生成）。凭据只保存在本机。
+        </div>
+        <div class="field"><label>快速选择邮箱服务商</label>
+          <select id="mailPreset" onchange="fillMailPreset(this.value)">
+            <option value="">— 手动填写 —</option>
+            <option value="qq">QQ 邮箱</option>
+            <option value="163">163 / 126 邮箱</option>
+            <option value="gmail">Gmail</option>
+            <option value="exmail">腾讯企业邮</option>
+            <option value="outlook">Outlook / Hotmail</option>
+          </select>
+        </div>
+        <div class="field"><label>SMTP 主机</label><input type="text" id="smtpHost" placeholder="smtp.qq.com" /></div>
+        <div class="field"><label>端口</label><input type="number" id="smtpPort" value="465" /></div>
+        <div class="field"><label>加密方式</label>
+          <select id="smtpSec">
+            <option value="1" selected>SSL / TLS（465，推荐）</option>
+            <option value="2">STARTTLS（587）</option>
+            <option value="0">不加密（25）</option>
+          </select>
+        </div>
+        <div class="field"><label>发件邮箱（登录账号）</label><input type="text" id="smtpUser" placeholder="you@qq.com" /></div>
+        <div class="field"><label>SMTP 授权码 / 应用专用密码</label><input type="password" id="smtpPass" placeholder="邮箱生成的授权码" /></div>
+        <div class="field"><label>发件地址（一般同上，可留空）</label><input type="text" id="smtpFrom" placeholder="留空则同登录账号" /></div>
+        <div class="field"><label>发件人显示名</label><input type="text" id="smtpName" value="产品拍摄流水线" /></div>
+      </details>
+
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
+        <button class="btn primary" onclick="saveMailConfig()">保存邮件设置</button>
+        <button class="btn" onclick="mailSendNow('')">立即发送一次</button>
+        <button class="btn" onclick="mailSendNow('test')">发送测试邮件</button>
+        <button class="btn" onclick="exportCsv()">📎 导出报表到手机</button>
+        <button class="btn" onclick="openMailBattery()">后台权限设置</button>
+      </div>
+      <div class="hint" style="margin-top:8px;">
+        💡 若个别邮件 App 打开后<b>没有显示附件</b>，点「📎 导出报表到手机」把 CSV 存到「下载 / 套装拍照流水线」，再在邮件里手动添加该附件；或配置下方 SMTP 高级设置，附件由程序直接写进邮件，100% 带上。
+      </div>
+      <div class="hint" id="mailStatus" style="margin-top:10px;">—</div>
+      <div class="hint" style="margin-top:8px;">
+        ⚠️ 固定时间后台发送需允许应用后台运行：华为/荣耀 → 设置 → 应用 → 应用启动管理 → 找到本应用 → 关闭「自动管理」，手动勾选<b>自启动 / 关联启动 / 后台活动</b>；电池优化里设为「不允许」。否则系统可能延迟或拦截定时任务。<br/>
+        定时发送按自然周去重（一周一次）；「发送测试邮件」「立即发送一次」<b>不占用本周名额</b>，周五仍会正常自动发送。
+      </div>
+    </div>
+    <div class="panel">
+      <h3>照片压缩</h3>
+      <div class="hint" style="margin:0 0 12px;">📐 照片统一输出 <b>4:3</b> 格式（居中裁切），默认 <b>原始尺寸 + JPEG 100%</b> 最高清输出，方便后期抠图；分辨率越大越清晰、越占存储空间。</div>
+      <div class="field"><label>最长边像素（越大越清晰、越占空间）</label>
+        <select id="photoSize">
+          <option value="1024">1024 px（省空间）</option>
+          <option value="1600">1600 px</option>
+          <option value="1920">1920 px（高清）</option>
+          <option value="2560">2560 px（超清）</option>
+          <option value="3840">3840 px（4K 超清）</option>
+          <option value="0" selected>原始尺寸（不缩放，最大 · 推荐抠图）</option>
+        </select>
+      </div>
+      <div class="field"><label>JPEG 质量</label>
+        <select id="photoQuality">
+          <option value="0.75">75%</option>
+          <option value="0.9">90%（高质量）</option>
+          <option value="0.95">95%（超高质量）</option>
+          <option value="1" selected>100%（最高质量 · 推荐抠图）</option>
+        </select>
+      </div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="antiShake" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
+        防抖连拍选优（连拍多张，自动挑最清晰的一张保存）
+      </label></div>
+      <div class="hint" style="margin:0 0 12px;">🤳 手抖或按下瞬间模糊时建议开启：每次快门连拍 2 张，按清晰度择优保存，类似“实况选最佳帧”。拍稳时可在拍摄界面右上角一键「防抖 关」，改为单张快拍，更快。</div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="enhance" style="width:18px;height:18px;accent-color:#0a8f3c;">
+        照片增强（提亮·通透·方便抠图）— 默认关闭，保留相机原色
+      </label></div>
+      <div class="hint" style="margin:0 0 12px;">✨ 默认关闭，照片按相机输出原样保存（原色原图）。如需自动白平衡（纠正偏红/偏黄）、提亮增强对比，可开启。</div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="autoFit" style="width:18px;height:18px;accent-color:#0a8f3c;">
+        自动居中（默认关闭：产品保持在取景位置，输出相机原图）
+      </label></div>
+      <div class="field" style="display:none;"><label>产品占画面比例（旧版放大用，已停用）</label>
+        <select id="fitRatio">
+          <option value="60">60%</option><option value="65">65%</option><option value="70">70%</option>
+          <option value="75" selected>75%</option><option value="80">80%</option><option value="85">85%</option>
+        </select>
+      </div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="capGuide" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
+        取景辅助线（九宫格·中心准星）
+      </label></div>
+      <div class="hint" style="margin:0 0 12px;">📐 拍照时把手机抬高、用九宫格和中心准星对齐构图，确保产品完整落在画面内即可。<b>照片按取景位置原样保存</b>——<b>不平移、不放大、不拉伸、不裁切，像素即相机输出原图</b>，方便后期抠图；不改变相机焦距。青色辅助线在白底/暗底都清晰可见。</div>
+      <button class="btn primary block" onclick="saveSettings()">保存设置</button>
+    </div>
+    <div class="panel">
+      <h3>使用说明</h3>
+      <div class="muted" style="line-height:1.8;">
+        1. 「导入」上传 Excel 清单（列：套装AS / 单品AS / 套装名称 / 单品名称）。<br/>
+        2. 工作台点「继续拍摄」，定位到第一个未完成的套装。<br/>
+        3. 进入套装拍摄页：套装整体拍 <b>-1（正面/打字面）</b> 与 <b>-2（反面/无字面）</b> 两个面；每个单品同样各拍 -1 / -2 两个面（照片数量不限）。<br/>
+        4. 拍完点「完成本套装 ▸」，自动回到工作台；<b>只要拍了至少 1 张照片即视为该套装完成</b>。<br/>
+        5. 导出 ZIP：<b>套装文件夹 / 套装AS-1.jpg(整体正面) 套装AS-2.jpg(整体反面) + 单品AS-1.jpg 单品AS-2.jpg</b> 归档。照片存手机浏览器本地，建议勤导出。<br/>照片按相机原图原位置保存，方便后期抠图。<br/>
+        6. <b>焦距不对（被放大）？</b>拍照界面顶部「镜头 X/Y」显示当前第几号镜头、是否已锁定。点「🔄 镜头」逐个切换，看到视野正确的镜头后点「🔒 锁定」——锁定后退出重进、重启手机都会继续用这个镜头。再点一次「🔒 锁定」可解除。<br/>
+        7. <b>取景辅助线</b>：九宫格 + 正中心准星帮你对齐构图，把产品放在画面合适位置、完整入镜即可，照片按取景位置原样保存。
+      </div>
+    </div>
+    <div class="panel">
+      <h3>数据管理（备份 / 恢复 / 清空）</h3>
+      <button class="btn warn block" onclick="exportBackup()">⬇ 备份全部数据 (含照片)</button>
+      <div class="hint">备份到「下载 / 套装拍照流水线」。照片多时会自动分成多个小 ZIP（每卷约 40MB），<b>请全部保留</b>，恢复时一次选中所有卷即可。内存占用恒定，不会再闪退。</div>
+      <div class="hint" id="backupProgress" style="color:var(--accent,#2a7);font-weight:600;min-height:18px;"></div>
+      <button class="btn block" onclick="importBackup()">⬆ 导入备份文件</button>
+      <div class="hint">支持一次多选多个分卷 ZIP 合并恢复；单卷备份也照常可用。</div>
+      <input type="file" id="backupInput" accept=".zip" multiple class="hidden" onchange="onBackupPicked(this)" />
+      <button class="btn danger block" style="margin-top:8px;" onclick="clearAll()">清空全部数据</button>
+      <div class="hint">清空会删除所有套装与照片，且无法恢复，请谨慎操作。</div>
+    </div>
+    <div class="panel">
+      <h3>📺 副屏看板（平板遥控拍摄）</h3>
+      <div class="hint" style="margin:0 0 12px;">主手机开热点 → 平板连这个 WiFi → 平板浏览器打开下面地址。用法：点「📷 扫标签拍照」对准套装标签拍照 → 主手机识别出套装后，平板列出所有可拍面，<b>勾选本次要拍的面（不拍的不选）</b> → 点「按所选开始拍摄」，主手机只按勾选的面依次定位。<b>不必按清单顺序</b>，随手拿哪个扫哪个。摆好产品后点「遥控拍照」即可。</div>
+      <div class="field"><label>平板浏览器访问地址（需在同一 WiFi / 热点）</label>
+        <input type="text" id="boardUrl" readonly value="获取中…" style="font-weight:700;color:#0a8f3c;font-size:15px;" />
+      </div>
+      <div class="hint" id="boardInfo" style="margin:4px 0 12px;">—</div>
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
+        <button class="btn" onclick="refreshBoardPanel()">🔄 刷新地址</button>
+        <button class="btn" onclick="pushBoardQueue();refreshBoardPanel()">🔄 刷新看板数据</button>
+        <button class="btn primary" onclick="boardNextLocal()">▶ 拍下一个未拍项</button>
+      </div>
+      <div id="boardCands" class="hint" style="margin-top:8px;"></div>
+      <div class="hint" style="margin-top:10px;line-height:1.7;">
+        ⚠️ 打不开请依次排查：<br/>
+        ① 主手机<b>先开热点</b>，平板连的是这个热点（不是别的 WiFi）；<br/>
+        ② 打开热点后回到本页点「🔄 刷新地址」（IP 会变）；<br/>
+        ③ 主手机 App <b>保持在前台</b>、屏幕别熄屏；<br/>
+        ④ 若上面列了多个地址，<b>逐个复制到平板浏览器试</b>，能打开的那个就是对的；<br/>
+        ⑤ 仍打不开多为手机热点的「AP 隔离」限制（个别机型），可换用两台设备连同一个普通路由器 WiFi。
+      </div>
+    </div>
+    <div class="panel">
+      <h3>⬆️ 在线更新（免重装 APK）</h3>
+      <div class="hint" style="margin:0 0 12px;line-height:1.7;">填入更新地址后，App 每次启动会自动检查；<b>只有网页功能更新时才走这里，免下载安装</b>。涉及相机/副屏等原生功能的新版本仍需覆盖安装 APK。</div>
+      <div class="field"><label>当前生效版本</label><input type="text" id="updCur" readonly value="加载中…" style="font-weight:700;color:#0a8f3c;" /></div>
+      <div class="field"><label>更新来源 URL（index.html 直链）</label>
+        <input type="text" id="updUrl" placeholder="https://.../index.html" style="font-size:13px;" />
+      </div>
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
+        <button class="btn" onclick="updSaveUrl()">💾 保存地址</button>
+        <button class="btn primary" onclick="updCheck()">🔄 检查更新</button>
+        <button class="btn" onclick="updReset()">↩️ 恢复内置版</button>
+      </div>
+      <div class="hint" id="updStatus" style="margin:10px 0 0;line-height:1.7;">—</div>
+    </div>
+    <div class="panel">
+      <h3>关于版本</h3>
+      <div class="field"><label>当前版本</label><input type="text" id="aboutVer" readonly value="加载中…" style="font-weight:700;color:#0a8f3c;" /></div>
+      <div class="hint" style="margin:0 0 10px;">覆盖安装新版本不会丢失任何已拍数据；版本号可在本页随时查看。纯网页功能更新可用上方「在线更新」免重装。</div>
+      <div class="muted" style="line-height:1.9;" id="aboutFeatures">
+        <b>主要功能一览：</b><br/>
+        📷 <b>拍摄</b>：套装整体与每个单品各拍正/反两面（AS号-1 / AS号-2 命名）；防抖连拍自动挑最清晰一张；曝光补偿记忆上次值；多镜头切换与一键锁定（重启后仍生效）。<br/>
+        🎯 <b>原图直出</b>：照片按取景位置原样保存——不平移、不放大、不拉伸、不裁切，像素即相机输出原图，方便后期抠图。<br/>
+        🖼 <b>画质</b>：默认原始尺寸 + JPEG 100% 最高清输出，统一 4:3；可选照片增强（白平衡去偏红、提亮），默认关闭保留原色。<br/>
+        📐 <b>取景辅助线</b>：青色九宫格 + 中心准星 + 中心参考框（白底下也清晰可见）；取景框按成片 4:3 完整显示，所见即所得，不再只截中间。<br/>
+        🔭 <b>广角</b>：拍照页点「广角」，设备支持时轻微拉远视野、把产品拍更全（自动验证，不支持则保持原视野，不会放大）。<br/>
+        📺 <b>副屏看板</b>：主手机开热点、平板连热点打开指定地址。可「扫标签拍照」识别套装→勾选本次要拍的面（不拍的可不选）→按所选定位主屏，只拍勾选的面；大字显示当前拍哪个号/哪面，双向校验避免错位，支持遥控拍照，无需按清单顺序。<br/>
+        📊 <b>进度</b>：总进度 = 总套装数 + 总单品数；套装/独立单品分类统计；近 7 天拍摄量三色柱状图。<br/>
+        📧 <b>周报</b>：每周五自动把拍摄进度 CSV 报表发到指定邮箱（支持系统邮件 App 与 SMTP 直发）。<br/>
+        💾 <b>数据安全</b>：照片存本机，支持分卷备份/恢复（大容量不闪退）、Excel 导入（含预览与列识别）、ZIP 导出（套装/单品文件夹归档）。
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 拍摄相机浮层（App 内相机，预览 1080p，拍照取摄像头最高分辨率原图） -->
+<div id="captureOverlay" class="hidden">
+  <div class="cap-viewport">
+    <video id="captureVideo" playsinline webkit-playsinline muted autoplay></video>
+    <div class="cap-guide hidden" id="capGuide">
+      <div class="cg-grid"></div>
+      <div class="cg-frame" id="cgFrame"></div>
+      <div class="cg-center"><span class="cg-dot"></span></div>
+    </div>
+  </div>
+  <div class="cap-focus" id="capFocus"></div>
+  <div class="cap-head">
+    <div class="cap-ctrl">
+      <div class="ctrl-row" id="brightRow">
+        <span class="ctrl-ico">☀️</span>
+        <input type="range" id="brightSlider" min="-2" max="2" step="0.1" value="0" oninput="applyCapBright(this.value)" />
+        <span class="ctrl-val" id="brightVal">0</span>
+      </div>
+    </div>
+    <div class="cap-top">
+      <button class="btn" onclick="closeCapture()">✕ 取消</button>
+      <button class="btn sm" onclick="cycleCapLens()">🔄 镜头</button>
+      <button class="btn sm cap-ashake" id="capWideBtn" onclick="toggleWide()">🔭 广角</button>
+      <button class="btn sm" onclick="toggleLockLens()">🔒 锁定</button>
+      <span id="capLensTag" style="background:rgba(0,0,0,.5);color:#7dd3fc;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;">镜头 ?/?</span>
+      <button class="btn sm cap-ashake" id="capAntiShakeBtn" onclick="toggleCapAntiShake()">🛡 防抖 开</button>
+    </div>
+  </div>
+  <div class="cap-bar">
+    <div style="width:64px;"></div>
+    <button class="shutter" id="btnCaptureShoot" onclick="captureShot()">📷</button>
+    <div style="width:64px;"></div>
+  </div>
+  <div class="cap-loading hidden" id="capLoading"><span class="spin"></span>拍摄中…</div>
+</div>
+
+<nav>
+  <div class="tab on" data-t="home" onclick="go('home')"><span class="ic">🏠</span>工作台</div>
+  <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic">📊</span>进度</div>
+  <div class="tab" data-t="import" onclick="go('import')"><span class="ic">📥</span>导入</div>
+  <div class="tab" data-t="export" onclick="go('export')"><span class="ic">📤</span>导出</div>
+  <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic">⚙️</span>设置</div>
+</nav>
+
+<div class="modal-mask hidden" id="scanModal" onclick="if(event.target===this)closeScanModal()">
+  <div class="modal">
+    <div style="font-weight:700; margin-bottom:10px;">识别到多个数字，请点选 AS 号</div>
+    <div id="scanCands" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+    <div style="margin-top:14px; text-align:right;"><button class="btn sm" onclick="closeScanModal()">取消</button></div>
+  </div>
+</div>
+<div class="hidden" id="scanLive">
+  <div class="live-stage">
+    <video id="liveVideo" playsinline webkit-playsinline muted autoplay></video>
+    <div class="live-frame"><div class="live-scanline"></div></div>
+  </div>
+  <div class="live-bar">
+    <div class="live-status" id="liveStatus">将标签 AS 号对准框内，自动识别中…</div>
+    <div class="row" id="zoomRow" style="align-items:center; gap:10px;">
+      <span style="color:#e2e8f0; font-size:12px; white-space:nowrap;">焦距</span>
+      <input type="range" id="zoomSlider" min="0.3" max="1.5" step="0.05" value="0.8" oninput="applyZoom(parseFloat(this.value))" style="flex:1; accent-color:#38bdf8; height:22px;" />
+      <span id="zoomVal" style="color:#38bdf8; font-size:12px; min-width:36px; text-align:right;">80%</span>
+    </div>
+    <div class="live-actions">
+      <button class="btn" onclick="liveSnap()">用这张</button>
+      <button class="btn" onclick="stopLiveScan()">✕ 关闭</button>
+    </div>
+  </div>
+</div>
+<div class="modal-mask hidden" id="scanFallback" onclick="if(event.target===this)closeScanFallback()">
+  <div class="modal">
+    <h3 style="margin-bottom:8px;">无法使用实时扫码</h3>
+    <p class="muted" id="scanFallbackMsg" style="line-height:1.6;"></p>
+    <div class="toolbar" style="margin-top:6px;">
+      <button class="btn primary block" onclick="closeScanFallback();scanAS()">改用拍照识别</button>
+      <button class="btn block" onclick="closeScanFallback()">取消</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="lightbox hidden" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <div class="lb-stage" id="lbStage" onpointerdown="lbPointerDown(event)" onpointermove="lbPointerMove(event)" onpointerup="lbPointerUp(event)" onpointercancel="lbPointerUp(event)" onwheel="lbWheel(event)" ondblclick="lbDbl(event)">
+    <img id="lightboxImg" src="" />
+  </div>
+  <div class="acts">
+    <button class="btn sm" onclick="event.stopPropagation();lbZoomBtn(0.8)">－</button>
+    <button class="btn sm" id="lbZoomLabel" onclick="event.stopPropagation();lbReset()">1.0×</button>
+    <button class="btn sm" onclick="event.stopPropagation();lbZoomBtn(1.25)">＋</button>
+    <button class="btn sm danger" id="lbDel" onclick="event.stopPropagation();delLightbox()">删除这张</button>
+    <button class="btn sm" onclick="event.stopPropagation();closeLightbox()">关闭</button>
+  </div>
+</div>
+
+<script>
+/* ================= 基础 ================= */
+const $ = id => document.getElementById(id);
+let toastTimer = null;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'), 2200); }
+function esc(s){ return String(s==null?'':s).replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,''); }
+function fmtSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; if(b<1073741824)return (b/1048576).toFixed(1)+' MB'; return (b/1073741824).toFixed(2)+' GB'; }
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// 文件命名：优先用名称，名称为空则回落到 AS 编号（用户要求“文件夹以套装命名、图片以单品名命名”）
+function nameLabel(o, fb){ const n=String((o&&o.name)||'').trim(); if(n) return n; return String((o&&o[fb])||'').trim()||'未命名'; }
+// 导出/同步文件名专用：一律以 AS 号命名（如 AS12345-1.jpg），中文名仅作空 AS 号时的兜底
+function asBase(o){ return String((o&&o.asNo)||'').trim() || String((o&&o.name)||'').trim() || '未命名'; }
+function todayStr(){ const d=new Date(), p=n=>(n<10?'0':'')+n; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function escAttr(s){ return String(s==null?'':s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+/* ================= 数据层 (IndexedDB) ================= */
+const DB_NAME='shootpipeline', DB_VER=1;
+let db=null;
+function openDB(){ return new Promise((res,rej)=>{ const r=indexedDB.open(DB_NAME,DB_VER); r.onupgradeneeded=e=>{ const d=e.target.result; if(!d.objectStoreNames.contains('sets')) d.createObjectStore('sets',{keyPath:'id'}); if(!d.objectStoreNames.contains('photos')) d.createObjectStore('photos',{keyPath:'id'}); if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta',{keyPath:'k'}); }; r.onsuccess=e=>{db=e.target.result;res();}; r.onerror=e=>rej(e); }); }
+function tx(store,mode='readonly'){ return db.transaction(store,mode).objectStore(store); }
+function reqAsPromise(r){ return new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function loadSets(){ const all=[]; await new Promise((res,rej)=>{ const r=tx('sets').openCursor(); r.onsuccess=e=>{ const c=e.target.result; if(c){all.push(c.value);c.continue();} else res(); }; r.onerror=()=>rej(r.error); }); all.forEach(s=>{ if(!s.items) s.items=[]; }); all.sort((a,b)=>(a.order??0)-(b.order??0)); return all; }
+async function putSets(list){ const s=tx('sets','readwrite'); for(const it of list) s.put(it); await new Promise(r=>{db.transaction('sets').oncomplete=r;}); }
+async function clearSets(){ await reqAsPromise(tx('sets','readwrite').clear()); }
+async function putSet(s){ await reqAsPromise(tx('sets','readwrite').put(s)); }
+async function delSet(id){ await reqAsPromise(tx('sets','readwrite').delete(id)); }
+async function putPhoto(p){ await reqAsPromise(tx('photos','readwrite').put(p)); }
+async function getPhoto(id){ return await reqAsPromise(tx('photos').get(id)); }
+async function delPhoto(id){ await reqAsPromise(tx('photos','readwrite').delete(id)); }
+async function allPhotos(){ const all=[]; await new Promise((res,rej)=>{ const r=tx('photos').openCursor(); r.onsuccess=e=>{ const c=e.target.result; if(c){all.push(c.value);c.continue();} else res(); }; r.onerror=()=>rej(r.error); }); return all; }
+async function countPhotos(){ return await reqAsPromise(tx('photos').count()); }
+async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
+async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
+
+/* ================= 全局状态 ================= */
+const BUILD = '20261216-94';
+function verShort(){ return 'V'+((BUILD.split('-').pop()||BUILD).replace(/^v/i,'')); }
+
+/* ================= V94 在线热更新 ================= */
+function updHasBridge(){ return !!(window.Android && typeof window.Android.getUpdateInfo==='function'); }
+function updLoadInfo(){
+  if(!updHasBridge()){ if($('updCur')) $('updCur').value='当前环境不支持在线更新'; return; }
+  try{
+    const info=JSON.parse(window.Android.getUpdateInfo()||'{}');
+    if($('updCur')) $('updCur').value=verShort()+'（构建 '+BUILD+'）'+(info.cached?' · 在线版':' · 内置版');
+    if($('updUrl') && info.url) $('updUrl').value=info.url;
+  }catch(_){}
+}
+function updSaveUrl(){
+  if(!updHasBridge()){ toast('当前环境不支持在线更新'); return; }
+  const url=($('updUrl').value||'').trim();
+  window.Android.setUpdateUrl(url);
+  toast(url?('更新地址已保存'):('已清空更新地址'));
+}
+function updCheck(){
+  if(!updHasBridge()){ toast('当前环境不支持在线更新'); return; }
+  const st=$('updStatus'); if(st){ st.textContent='正在检查更新…'; }
+  try{ window.Android.checkUpdateNow(); }catch(e){ if(st) st.textContent='检查失败：'+e.message; }
+}
+function updReset(){
+  if(!updHasBridge()){ toast('当前环境不支持在线更新'); return; }
+  if(!confirm('恢复到 APK 内置版本？将丢弃在线下载的版本。')) return;
+  window.Android.resetUpdate();
+}
+/* 原生回调：检查结果（msg 用 base64 传，避免引号注入） */
+window.onUpdateResult=function(code, remote, local, b64msg){
+  let msg=''; try{ msg=decodeURIComponent(escape(atob(b64msg))); }catch(_){ try{ msg=atob(b64msg); }catch(__){} }
+  const st=$('updStatus');
+  if(code===1){ if(st) st.innerHTML='<b style="color:#22c55e;">✅ '+escHtml(msg)+'</b> · 页面即将刷新'; }
+  else if(code===0){ if(st) st.textContent='✅ '+msg+'（'+escHtml(remote||'')+'）'; }
+  else if(code===2){ if(st) st.innerHTML='⚠️ '+escHtml(msg)+'。请在上方填入 index.html 直链并保存。'; }
+  else { if(st) st.innerHTML='<span style="color:#fbbf24;">❌ '+escHtml(msg)+'</span> · 已保留当前版本'; }
+};
+/* 启动时后台发现并应用了新版：提示（原生随后会自动 reload） */
+window.onAppUpdated=function(b){
+  toast('已在线更新到 '+b);
+};
+// 照片数量不限；套装整体与每个单品最多 2 个面：a1=正面(打字面,-1) / a2=反面(无字面,-2)
+const ANGLES = [ {k:'a1', label:'正面（打字面）', sfx:'-1'}, {k:'a2', label:'反面（无字面）', sfx:'-2'} ];
+const MAX_ANGLES = 2;
+let sets=[];             // [{id, asNo, name, order, items:[{id, asNo, name, order}]}]
+let photos={};           // id -> {id, blob, ts, type:'overall'|'part', setId, itemId?}
+let settings={ maxSize:0, quality:1, antiShake:true, enhance:false, autoFit:false, fitRatio:0.75, capGuide:true }; // V91：恢复相机原图直出——关闭自动居中(平移)与增强，输出 takePhoto 原始像素、原始位置，便于后期抠图；4:3 统一比例不变
+let cur={ setId:null, view:null };  // 拍摄以套装为单位
+let autoSyncEnabled=false; // 防呆开关：用户首次手动同步/创建文件夹后置 true，之后拍完自动静默同步
+let listPage=0; const PAGE=50;
+let filterMode='all';   // all | done | todo(未完成)
+let pendingImport=null;
+let lbId=null;
+let lbScale=1, lbX=0, lbY=0, lbPanX=0, lbPanY=0, lbPinchDist=0, lbPinchScale=1; const lbPointers=new Map();
+let liveUrls=[];         // 当前预览用 objectURL，渲染前回收
+
+function revokeLive(){ liveUrls.forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} }); liveUrls=[]; }
+function urlOf(blob){ const u=URL.createObjectURL(blob); liveUrls.push(u); return u; }
+
+/* ================= 照片 / 状态 判定 ================= */
+// 套装整体最多 2 个面：键 setId+'#ov_'+ak；单品最多 2 个面：键 itemId+'#'+ak（ak∈ a1/a2）
+function anglePid(kind, ownerId, ak){ return kind==='overall' ? ownerId+'#ov_'+ak : ownerId+'#'+ak; }
+function overallCount(s){ let n=0; for(const a of ANGLES) if(photos[s.id+'#ov_'+a.k]) n++; return n; }
+function overallPhoto(setId){ for(const a of ANGLES){ const p=photos[setId+'#ov_'+a.k]; if(p) return p; } return null; } // 返回首个已拍整体面（用于列表/统计概览）
+function itemCount(itId){ let n=0; for(const a of ANGLES) if(photos[itId+'#'+a.k]) n++; return n; }
+function itemPhoto(itId, ak){ return photos[itId+'#'+ak] || null; }
+function partCount(s){ let n=0; for(const it of (s.items||[])) n+=itemCount(it.id); return n; } // 所有单品已拍面总数
+function setPhotoCount(s){ return overallCount(s) + partCount(s); }
+function setDone(s){ return setPhotoCount(s) >= 1; }   // 至少 1 张照片即视为完成（单品套装仅拍整体也可）
+function setState(s){ const c=setPhotoCount(s); if(c===0)return 'todo'; if(setDone(s))return 'done'; return 'doing'; }
+/* V75 物料分类：挂了子件(items≥1) 或名称含「套装/套件/SET/KIT」→ 套装；无子件且名称不含 → 独立单品 */
+function isRealSet(s){ return (s.items||[]).length>=1 || /套装|套件|SET|KIT/i.test(String(s.name||'')); }
+function isStandaloneItem(s){ return !isRealSet(s); }
+/* 该物料所有照片中最晚的时间，近似「拍摄完成时刻」；无照片返回 0 */
+function completionTs(s){
+  let mx=0; const ids=[];
+  for(const a of ANGLES) ids.push(s.id+'#ov_'+a.k);
+  for(const it of (s.items||[])) for(const a of ANGLES) ids.push(it.id+'#'+a.k);
+  for(const id of ids){ const p=photos[id]; if(p && p.ts && p.ts>mx) mx=p.ts; }
+  return mx;
+}
+function getCurSet(){ return sets.find(s=>s.id===cur.setId); }
+function pad(n){ return String(n).padStart(3,'0'); }
+
+/* ================= 设置 ================= */
+async function loadSettings(){ const s=await getMeta('settings'); if(s&&s.v) settings=Object.assign(settings,s.v);
+  // V80 一次性迁移：老设置的 3840px/95% 升级为「原始尺寸/100%」最高清输出（抠图需要）；用户之后可自行改回
+  try{
+    let dirty=false;
+    if(settings.maxSize===3840){ settings.maxSize=0; dirty=true; }
+    if(settings.quality===0.95){ settings.quality=1; dirty=true; }
+    if(dirty && !localStorage.getItem('sp_hqMigrated')){ await setMeta('settings',settings); localStorage.setItem('sp_hqMigrated','1'); }
+  }catch(_){}
+  // V91 一次性迁移：老版本默认开启的「自动居中/照片增强」会平移并改变相机原图，用户要求恢复原图 → 强制关闭一次（之后用户可自行重新开启）
+  try{
+    if(!localStorage.getItem('sp_origMigrated91')){ settings.autoFit=false; settings.enhance=false; await setMeta('settings',settings); localStorage.setItem('sp_origMigrated91','1'); }
+  }catch(_){}
+  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuide')) $('capGuide').checked = (settings.capGuide!==false); if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
+}
+async function saveSettings(){
+  const ms=parseInt($('photoSize').value,10); settings.maxSize=isNaN(ms)?3840:ms; // 0=原始尺寸（不缩放），合法保留，不再误转 1280 导致选项变空格
+  const q=parseFloat($('photoQuality').value); settings.quality=isNaN(q)?0.95:q;
+  if($('antiShake')) settings.antiShake=$('antiShake').checked;
+  if($('enhance')) settings.enhance=$('enhance').checked;
+  if($('autoFit')) settings.autoFit=$('autoFit').checked;
+  if($('fitRatio')){ const fr=parseInt($('fitRatio').value,10); settings.fitRatio=isNaN(fr)?0.75:fr/100; }
+  if($('capGuide')) settings.capGuide=$('capGuide').checked;
+  await setMeta('settings',settings);
+  toast(settings.maxSize===0 ? '设置已保存（原图直出，不缩放）' : ('设置已保存（最长边 '+settings.maxSize+'px · 质量 '+Math.round(settings.quality*100)+'%）'+(settings.antiShake?' · 防抖开':'')+(settings.enhance?' · 增强开':'原色原图')+(settings.autoFit?' · 自动居中开':'· 保持原位置')));
+}
+
+/* ================= V76 每周五邮件设置 ================= */
+const MAIL_PRESETS={
+  qq:{host:'smtp.qq.com',port:465,sec:1},
+  '163':{host:'smtp.163.com',port:465,sec:1},
+  gmail:{host:'smtp.gmail.com',port:587,sec:2},
+  exmail:{host:'smtp.exmail.qq.com',port:465,sec:1},
+  outlook:{host:'smtp.office365.com',port:587,sec:2}
+};
+function fillMailPreset(k){
+  const p=MAIL_PRESETS[k]; if(!p) return;
+  $('smtpHost').value=p.host; $('smtpPort').value=String(p.port); $('smtpSec').value=String(p.sec);
+  toast('已填入 '+p.host+'，请继续填写发件邮箱与授权码');
+}
+function readMailConfigNative(){
+  try{ return JSON.parse(window.Android.getMailConfig()||'{}'); }catch(_){ return {}; }
+}
+function loadMailConfig(){
+  if(!mailBridge()){
+    const st=$('mailStatus');
+    if(st) st.textContent='⚠️ 此功能仅安卓 APK 可用；当前为网页版，请安装安卓应用或在「导出」页手动下载报表。';
+    const p=$('mailPanel'); if(p) p.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
+    return;
+  }
+  const c=readMailConfigNative();
+  $('mailEnabled').checked=!!c.enabled;
+  $('mailTo').value=c.to||'';
+  $('mailTime').value=p2(c.hour==null?18:c.hour)+':'+p2(c.minute==null?0:c.minute);
+  $('smtpHost').value=c.smtpHost||''; $('smtpPort').value=String(c.smtpPort||465);
+  $('smtpSec').value=String(c.smtpSec==null?1:c.smtpSec);
+  $('smtpUser').value=c.smtpUser||''; $('smtpPass').value=c.smtpPass||'';
+  $('smtpFrom').value=c.smtpFrom||''; $('smtpName').value=c.smtpName||'产品拍摄流水线';
+  refreshMailStatus();
+}
+function refreshMailStatus(){
+  if(!mailBridge()) return;
+  let s={}; try{ s=JSON.parse(window.Android.getMailStatus()||'{}'); }catch(_){}
+  const mode=s.hasSmtp?'全自动静默发送（SMTP）':'提醒 + 系统邮件 App（无需授权码）';
+  const txt={ok:'✅ 已发送',compose:'📤 已调起邮件 App',compose_pending:'⏳ 等待点通知发送',fail:'❌ 失败'};
+  const last=s.lastTime? (fmtTs(s.lastTime)+' · '+(txt[s.lastResult]||s.lastResult||'—')) : '尚未发送过';
+  const next=s.nextTime? fmtTs(s.nextTime) : '未启用';
+  const cache=s.cached?'报表缓存 ✅':'报表缓存 ⚠️ 未生成';
+  const el=$('mailStatus');
+  if(el) el.innerHTML='当前模式：<b>'+escHtml(mode)+'</b><br/>上次：'+escHtml(last)
+    +(s.lastError?'（'+escHtml(s.lastError)+'）':'')+'<br/>下次定时：<b>'+escHtml(next)+'</b> · '+cache;
+  const c=readMailConfigNative();
+  const h=$('mailNextHint');
+  if(h) h.textContent='每周五 '+p2(c.hour==null?18:c.hour)+':'+p2(c.minute==null?0:c.minute)+' 触发，一周仅发送一次。';
+}
+async function saveMailConfig(){
+  if(!mailBridge()){ toast('仅安卓 APK 支持'); return; }
+  const t=($('mailTime').value||'18:00').split(':');
+  const cfg={
+    enabled:$('mailEnabled').checked,
+    to:$('mailTo').value.trim(),
+    hour:parseInt(t[0],10)||18, minute:parseInt(t[1],10)||0,
+    smtpHost:$('smtpHost').value.trim(), smtpPort:parseInt($('smtpPort').value,10)||465,
+    smtpSec:parseInt($('smtpSec').value,10),
+    smtpUser:$('smtpUser').value.trim(), smtpPass:$('smtpPass').value,
+    smtpFrom:$('smtpFrom').value.trim(), smtpName:$('smtpName').value.trim()||'产品拍摄流水线'
+  };
+  if(cfg.enabled && !cfg.to){ toast('启用前请先填写收件邮箱'); return; }
+  const r=window.Android.setMailConfig(JSON.stringify(cfg));
+  if(r!=='ok'){ toast('保存失败：'+r); return; }
+  await refreshMailCache(); // 立即生成首份缓存，保证首次定时前就有数据
+  const full=cfg.smtpHost&&cfg.smtpUser&&cfg.smtpPass;
+  toast('✅ 已保存：每周五 '+p2(cfg.hour)+':'+p2(cfg.minute)+(full?' 全自动静默发送':' 推送提醒，点开邮件 App 发送'));
+  refreshMailStatus();
+}
+async function mailSendNow(tag){
+  if(!mailBridge()){ toast('仅安卓 APK 支持'); return; }
+  const c=readMailConfigNative();
+  if(!c.to){ toast('请先填写并保存收件邮箱'); return; }
+  toast('正在生成最新报表…');
+  await refreshMailCache();
+  const full=!!(c.smtpHost&&c.smtpUser&&c.smtpPass);
+  if(full){
+    window.Android.sendMailNow(tag||'');
+    toast(tag==='test'?'正在发送测试邮件，结果见通知栏':'正在后台发送，结果见通知栏');
+  }else{
+    window.Android.composeMailNow();
+    toast('已调起邮件 App，收件人与附件已备好，请点「发送」');
+  }
+  setTimeout(refreshMailStatus,1500);
+}
+function openMailBattery(){
+  if(window.Android&&typeof window.Android.openBatterySettings==='function') window.Android.openBatterySettings();
+  else toast('仅安卓 APK 支持');
+}
+
+/* ================= V87 副屏看板：清单队列 + 跨设备遥控 =================
+   主手机开热点→平板连同一 WiFi→浏览器打开 http://<IP>:8081/ 看大字看板。
+   队列按导入清单顺序生成：套装整体正/反 + 每个单品正/反；拍完自动推进。 */
+let boardQueue=[];
+function buildBoardQueue(){
+  const q=[];
+  (sets||[]).forEach(s=>{
+    // 套装整体：正面 -1 / 反面 -2
+    ANGLES.forEach(a=>{
+      const pid=s.id+'#ov_'+a.k;
+      q.push({ as:asBase(s), name:(s.name||'')+'（整体）', side:a.label, angle:a.k,
+               kind:'overall', ownerId:s.id, setId:s.id, done:!!photos[pid] });
+    });
+    // 各单品：正面 -1 / 反面 -2（按导入顺序）
+    (s.items||[]).forEach(it=>{
+      ANGLES.forEach(a=>{
+        const pid=it.id+'#'+a.k;
+        q.push({ as:asBase(it), name:(it.name||''), side:a.label, angle:a.k,
+                 kind:'angle', ownerId:it.id, setId:s.id, done:!!photos[pid] });
+      });
+    });
+  });
+  return q;
+}
+let boardCustomQueue=false; // V90：扫码选面建立的自定义队列，避免被全量重建覆盖
+function pushBoardQueue(){
+  if(boardCustomQueue){ syncBoardDone(); return; } // V93：自定义队列(扫码选面)期间不按清单重建，但仍要刷新已拍状态
+  if(!(window.Android && typeof window.Android.boardSetQueue==='function')) return;
+  boardQueue=buildBoardQueue();
+  try{ window.Android.boardSetQueue(JSON.stringify(boardQueue)); }catch(_){}
+  reportBoardToday(); // V93：同步今日已拍数
+}
+/* V93 按当前 photos 重算队列每项的 done 并重推看板——修复扫码选面后拍完照副屏一直显示“待拍”的问题。
+   不重建队列(保留扫码选的顺序/范围)，只更新 done 字段；无论 boardCustomQueue 与否都可安全调用。 */
+function syncBoardDone(){
+  if(!boardQueue || !boardQueue.length) return;
+  let changed=false;
+  boardQueue.forEach(q=>{
+    if(!q || !q.kind || !q.ownerId || !q.angle) return;
+    const pid=anglePid(q.kind, q.ownerId, q.angle);
+    const d=!!photos[pid];
+    if(q.done!==d){ q.done=d; changed=true; }
+  });
+  if(!(window.Android && typeof window.Android.boardSetQueue==='function')) return;
+  try{ window.Android.boardSetQueue(JSON.stringify(boardQueue)); }catch(_){}
+  reportBoardToday();
+}
+/* V93 上报今日已拍数给副屏（供“今日已拍 X 张”显示） */
+function reportBoardToday(){
+  if(!(window.Android && typeof window.Android.boardReportToday==='function')) return;
+  try{
+    const t0=new Date(); t0.setHours(0,0,0,0); const t0ms=t0.getTime();
+    let n=0; for(const k in photos){ if(photos[k] && photos[k].ts && photos[k].ts>=t0ms) n++; }
+    window.Android.boardReportToday(n);
+  }catch(_){}
+}
+/* 原生（副屏点下一项）回调：打开队列中第 i 项的拍摄界面 */
+window.boardGoto=function(i){
+  const it=boardQueue[i]; if(!it){ toast('该项无对应物料'); return; }
+  const s=sets.find(x=>x.id===it.setId); if(!s){ toast('物料已不存在'); return; }
+  boardCurIndex=i; // V89：记住副屏指令项，上报时用精确索引
+  cur.setId=it.setId;
+  go('shoot'); // 切到拍摄页并渲染，确保 getCurSet() 正确
+  if(it.done){ toast('此面已拍，重拍将覆盖'); }
+  openCapture(it.kind, it.ownerId, it.angle);
+};
+/* 原生（副屏点遥控拍照）回调 */
+window.boardShoot=function(){ if(!$('captureOverlay').classList.contains('hidden')) captureShot(); };
+/* V93 副屏点“完成拍摄/返回”：主手机退出拍摄页、回到工作台，并同步一次今日计数 */
+window.boardFinish=function(){
+  try{ if(!$('captureOverlay').classList.contains('hidden')) closeCapture(); }catch(_){}
+  reportBoardToday();
+  go('home');
+  toast('副屏：本轮拍摄已结束，已返回工作台');
+};
+/* V89 双向校验：主手机把“实际在拍第几项/哪个页面”上报给平板。
+   boardQueueIndex 由 boardGoto 设定（副屏遥控时精确）；手动进拍摄页时按 kind+owner+angle 反查队列。 */
+let boardCurIndex=-1;
+function findBoardIndex(kind,ownerId,angle){
+  for(let i=0;i<boardQueue.length;i++){
+    const q=boardQueue[i];
+    if(q.kind===kind && q.ownerId===ownerId && q.angle===angle) return i;
+  }
+  return -1;
+}
+function boardReportCur(){
+  if(!(window.Android && typeof window.Android.boardReport==='function')) return;
+  const ov=document.getElementById('captureOverlay');
+  const shooting=!!(ov && !ov.classList.contains('hidden'));
+  let idx=-1, as='', side='';
+  if(shooting){
+    idx = boardCurIndex>=0 ? boardCurIndex : findBoardIndex(capKind, capId, capAngle);
+    const q=boardQueue[idx];
+    if(q){ as=q.as; side=q.side; }
+    else { // 队列里没有（手动进的），尽力上报当前集信息
+      const s=getCurSet(); if(s){ as=asBase(s); }
+      side=(capAngle==='a2'?'反面（无字面）-2':'正面（打字面）-1');
+    }
+  }
+  try{ window.Android.boardReport(idx, cur.view||'', as, side); }catch(_){}
+}
+
+/* ===== V90 副屏扫码选面：平板拍照 → 主手机识别 → 回传套装各面 → 平板勾选 → 定位主屏 ===== */
+const BOARD_FACE_LABEL={ a1:'正面（打字面）-1', a2:'反面（无字面）-2' };
+/* 生成某套装的全部可拍面（整体正/反 + 各单品正/反），带已拍状态 */
+function buildSetFaces(s){
+  const faces=[];
+  ANGLES.forEach(a=>{
+    const pid=anglePid('overall', s.id, a.k);
+    faces.push({ kind:'overall', ownerId:s.id, setId:s.id, angle:a.k, sfx:a.sfx,
+                 label:(s.name||asBase(s))+' 整体', as:asBase(s), side:BOARD_FACE_LABEL[a.k], done:!!photos[pid] });
+  });
+  (s.items||[]).forEach(it=>{
+    ANGLES.forEach(a=>{
+      const pid=anglePid('angle', it.id, a.k);
+      faces.push({ kind:'angle', ownerId:it.id, setId:s.id, angle:a.k, sfx:a.sfx,
+                   label:it.name||asBase(it), as:asBase(it), side:BOARD_FACE_LABEL[a.k], done:!!photos[pid] });
+    });
+  });
+  return faces;
+}
+function reportScanFail(msg){
+  try{ window.Android.boardReportScan(JSON.stringify({err:msg||'识别失败'})); }catch(_){}
+}
+/* 识别平板上传的标签图片（base64），匹配套装后写回各面列表 */
+window.boardScanImage=function(b64){
+  (async function(){
+    try{
+      const w=await ensureTess();
+      const img=await new Promise((res,rej)=>{
+        const i=new Image();
+        i.onload=()=>res(i); i.onerror=()=>rej(new Error('图片读取失败'));
+        i.src='data:image/jpeg;base64,'+b64;
+      });
+      let sw=img.width,sh=img.height; const m=Math.max(sw,sh);
+      if(m>1600){ const k=1600/m; sw=Math.round(sw*k); sh=Math.round(sh*k); }
+      const cv=document.createElement('canvas'); cv.width=sw; cv.height=sh;
+      const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,sw,sh); grayTo(ctx,cv);
+      const out=await w.recognize(cv);
+      const cands=[...new Set(((out&&out.data&&out.data.text)||'').match(/\d{6,}/g)||[])];
+      if(!cands.length){ reportScanFail('未识别到 AS 号数字，请对准标签重拍'); return; }
+      // 匹配：整体 AS → 单品 AS 所属套装
+      let hit=sets.find(s=>(s.asNo||'')===cands[0]);
+      if(!hit){ hit=sets.find(s=>(s.items||[]).some(it=>cands.indexOf(it.asNo)>=0)); }
+      if(!hit){ reportScanFail('识别到 '+cands[0]+'，但清单里无此套装'); return; }
+      const faces=buildSetFaces(hit);
+      const result={ as:asBase(hit), name:hit.name||'', setId:hit.id,
+                     total:faces.length, doneCount:faces.filter(f=>f.done).length, faces:faces };
+      boardCustomQueue=false; // 新扫一个套装：允许后续重建
+      try{ window.Android.boardReportScan(JSON.stringify(result)); }catch(_){}
+    }catch(e){ reportScanFail((e&&e.message)||'识别失败'); }
+  })();
+};
+/* 平板勾选要拍的面后：重建拍摄队列为所选面，并定位主屏到第一个 */
+window.boardSetSelection=function(sel){
+  try{
+    if(!Array.isArray(sel) || !sel.length){ toast('未选择任何拍摄面'); return; }
+    const q=[];
+    sel.forEach(f=>{
+      if(!f || !f.kind || !f.ownerId || !f.angle) return;
+      const qitem={ as:f.as||'', name:f.label||'', side:f.side||BOARD_FACE_LABEL[f.angle], angle:f.angle,
+                    kind:f.kind, ownerId:f.ownerId, setId:f.setId, done:!!f.done };
+      q.push(qitem);
+    });
+    if(!q.length){ toast('所选面无效'); return; }
+    boardQueue=q;
+    boardCurIndex=0;
+    boardCustomQueue=true; // 锁定自定义队列，避免被全量重建覆盖
+    if(window.Android && typeof window.Android.boardSetQueue==='function'){
+      try{ window.Android.boardSetQueue(JSON.stringify(boardQueue)); }catch(_){}
+    }
+    toast('已按所选 '+q.length+' 个面建立拍摄队列');
+    window.boardGoto(0);
+  }catch(e){ toast('应用所选失败：'+((e&&e.message)||'')); }
+};
+
+function refreshBoardPanel(){
+  const hasAndroid=!!(window.Android&&typeof window.Android.boardGetIp==='function');
+  const url=hasAndroid?window.Android.boardGetIp():'（仅安卓 APK 可用）';
+  // 关键修复：input 元素必须用 value 赋值，textContent 不会显示
+  const u=$('boardUrl'); if(u){ u.value=url; u.title=url; }
+  let ready=true;
+  if(hasAndroid && typeof window.Android.boardReady==='function'){
+    try{ ready=!!window.Android.boardReady(); }catch(_){}
+  }
+  const st=$('boardInfo'); if(st){
+    const done=boardQueue.filter(x=>x.done).length;
+    st.textContent=(hasAndroid?(ready?'✅ 看板服务已启动':'⚠️ 看板服务未启动（请重启 App）')+' · ':'')
+      +'清单共 '+boardQueue.length+' 个拍摄位 · 已拍 '+done+' · 待拍 '+(boardQueue.length-done);
+  }
+  // 列出所有候选地址，用户可逐个复制到平板试
+  const box=$('boardCands');
+  if(box && hasAndroid && window.Android.boardGetIps){
+    try{
+      const ips=JSON.parse(window.Android.boardGetIps()||'[]');
+      if(ips.length>1){
+        const port=(String(url).match(/:(\d+)\//)||[])[1]||'8081';
+        box.innerHTML='<b>候选地址</b>（第一个是推荐；打不开就换下一个复制到平板）：<br/>'
+          + ips.map((ip,i)=>'<span style="display:inline-block;background:#0f2a1c;border:1px solid #1e5c3a;color:#7ff0ae;padding:4px 9px;border-radius:8px;margin:3px 5px 0 0;font-family:monospace;cursor:pointer;" onclick="copyBoardUrl(\'http://'+ip+':'+port+'/\')">'
+            +(i===0?'★ ':'')+ip+'</span>').join('');
+      }else{ box.innerHTML=''; }
+    }catch(_){ box.innerHTML=''; }
+  }
+}
+function copyBoardUrl(url){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url); toast('已复制：'+url); }
+    else{ const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); toast('已复制：'+url); }
+  }catch(_){ toast(url); }
+}
+async function boardNextLocal(){
+  pushBoardQueue();
+  if(!boardQueue.length){ toast('请先导入清单'); return; }
+  // 找第一个未拍的项，本地也支持直接推进（无副屏时可用）
+  let i=boardQueue.findIndex(x=>!x.done); if(i<0)i=0;
+  window.boardGoto(i);
+}
+
+/* ================= 导航 ================= */
+function go(v){
+  cur.view=v;
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  $('view-'+v).classList.remove('hidden');
+  document.querySelectorAll('nav .tab').forEach(t=>t.classList.toggle('on', t.dataset.t===v));
+  if(v==='shoot'){ renderShoot(); }
+  else if(v==='set'){ renderSetDetail(); }
+  else if(v==='gallery'){ renderGallery(); }
+  else if(v==='home'){ renderSetList(); }
+  else if(v==='stats'){ renderCharts(); }
+  else if(v==='export'){ renderExport(); }
+  else if(v==='settings'){ pushBoardQueue(); loadSettings(); loadMailConfig(); try{ refreshBoardPanel(); }catch(_){} }
+  window.scrollTo(0,0);
+  try{ boardReportCur(); }catch(_){} // V89：切页时上报当前页面，平板可显示“主手机在X页”
+  try{ reportBoardToday(); }catch(_){} // V93：切页时同步今日已拍数给副屏
+  queueMailCache(); // V76：切页时刷新报表缓存，保证后台定时任务拿到的是最新进度
+}
+/* 删除照片后即时刷新当前所在页面（避免“删了还显示，要返回再进才消失”） */
+function refreshCur(){
+  renderStats();
+  const v=cur.view;
+  if(v==='shoot') renderShoot();
+  else if(v==='set') renderSetDetail();
+  else if(v==='gallery') renderGallery();
+  else if(v==='home') renderSetList();
+  else if(v==='stats') renderCharts();
+  queueMailCache(); // V76：拍照/删除后刷新报表缓存
+}
+function exitShoot(){ if(cur.setId){ go('set'); } else { go('home'); } }
+function forceReload(){ const u=new URL(location.href); u.searchParams.set('_', Date.now()); location.href=u.toString(); }
+
+/* ================= 统计与工作台 ================= */
+async function renderStats(){
+  let done=0,doing=0;
+  for(const s of sets){ const st=setState(s); if(st==='done')done++; else if(st==='doing')doing++; }
+  const todo=sets.length-done; // 未完成 = 非已完成
+  $('stTotal').textContent=sets.length; $('stDone').textContent=done; $('stTodo').textContent=todo;
+  $('stPhoto').textContent=await countPhotos();
+  /* V86：应用户要求去掉首页 Logo 下的统计行（共 X 套 + X 件独立单品…），版本信息移至 设置→关于版本 */
+  const hs=document.getElementById('headerSub'); if(hs){ hs.textContent=''; hs.style.display='none'; }
+  // 进度概览：口径与进度页环形图一致 = (已完成套装+已完成单品)/(总套装+总单品)，
+  // 由于每个物料非套装即单品，等价于 已完成物料数 / 全部物料数。
+  const total=sets.length;
+  const rate= total? Math.round(done/total*100):0;
+  let itemTotal=0; for(const s of sets) itemTotal += (s.items||[]).length;
+  const photoTotal=await countPhotos();
+  // 今日新增照片（按照片 ts 计算）
+  const t0=new Date(); t0.setHours(0,0,0,0); const t0ms=t0.getTime();
+  let todayN=0; for(const k in photos){ if(photos[k] && photos[k].ts && photos[k].ts>=t0ms) todayN++; }
+  const setT=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  setT('ovDone', done); setT('ovTotal', total); setT('ovRate', rate+'%');
+  setT('ovPhoto', photoTotal); setT('ovItem', itemTotal); setT('ovToday', todayN);
+  const bar=document.getElementById('ovBar'); if(bar) bar.style.width=rate+'%';
+  renderCharts(done, total, rate, photoTotal, todayN);
+}
+
+/* ================= 进度页图表 ================= */
+function renderCharts(done, total, rate, photoTotal, todayN){
+  const setT=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  if(photoTotal==null) photoTotal=Object.keys(photos).length;
+  const t0=new Date(); t0.setHours(0,0,0,0); const t0ms=t0.getTime();
+  if(todayN==null){ todayN=0; for(const k in photos){ if(photos[k] && photos[k].ts && photos[k].ts>=t0ms) todayN++; } }
+  /* V75：按新分类重算——套装 = isRealSet；独立单品 = isStandaloneItem。
+     总单品只数独立单品，套装内子件单独一行；今日完成按 completionTs 归属当天。 */
+  const realSets=sets.filter(isRealSet), aloneItems=sets.filter(isStandaloneItem);
+  total=realSets.length;
+  done=realSets.filter(s=>setState(s)==='done').length;
+  const itemTotal=aloneItems.length;
+  const itemDone=aloneItems.filter(s=>setState(s)==='done').length;
+  /* V77：进度条按「总套装 + 总单品」算，分子 = 已完成套装 + 已完成独立单品。
+     右侧明细仍分类别分别显示，避免把完成数误看成总数。 */
+  const progressTotal=total+itemTotal, progressDone=done+itemDone;
+  rate= progressTotal? Math.round(progressDone/progressTotal*100):0;
+  const doneT=s=>setState(s)==='done' && completionTs(s)>0;
+  setT('sgDone', done); setT('sgTotal', total); setT('sgPhoto', photoTotal);
+  setT('sgItemDone', itemDone); setT('sgItemTotal', itemTotal);
+  // 环形图（周长 2π×50 ≈ 314.16）
+  const fg=document.getElementById('ringFg');
+  if(fg){ fg.setAttribute('stroke-dasharray', (rate/100*314.16).toFixed(1)+' 314.16');
+    fg.setAttribute('stroke', rate>=100 ? '#4ade80' : '#38bdf8'); }
+  const rt=document.getElementById('ringText');
+  if(rt){ rt.textContent=rate+'%'; rt.setAttribute('fill', rate>=100 ? '#4ade80' : '#e2e8f0'); }
+  // V79：近 7 天三色柱状图——每天一组：新增照片(蓝) / 完成套装(绿) / 完成单品(橙)
+  const days=document.getElementById('chartDays');
+  if(days){
+    const buckets=[];
+    for(let i=6;i>=0;i--){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i);
+      buckets.push({start:d.getTime(), photo:0, set:0, item:0}); }
+    const inBucket=ts=>{ for(let i=buckets.length-1;i>=0;i--){ const b=buckets[i]; if(ts>=b.start && ts<b.start+86400000) return b; } return null; };
+    for(const k in photos){ const p=photos[k]; if(!p||!p.ts) continue; const b=inBucket(p.ts); if(b) b.photo++; }
+    for(const s of realSets){ if(!doneT(s)) continue; const b=inBucket(completionTs(s)); if(b) b.set++; }
+    for(const s of aloneItems){ if(!doneT(s)) continue; const b=inBucket(completionTs(s)); if(b) b.item++; }
+    const maxP=Math.max(1, ...buckets.map(b=>b.photo));
+    const maxS=Math.max(1, ...buckets.map(b=>b.set));
+    const maxI=Math.max(1, ...buckets.map(b=>b.item));
+    const wd=['日','一','二','三','四','五','六'];
+    const sub=(val,max,cls)=>`<div class="cd-sub"><div class="cd-val">${val||''}</div><div class="cd-bar ${cls}" style="height:${val?Math.max(4,Math.round(val/max*100)):2}%"></div></div>`;
+    days.innerHTML=buckets.map((b,i)=>{
+      const d=new Date(b.start); const isToday=(i===6);
+      return `<div class="cd-col${isToday?' cd-today':''}">
+        <div class="cd-trio">${sub(b.photo,maxP,'cp')}${sub(b.set,maxS,'cs')}${sub(b.item,maxI,'ci')}</div>
+        <div class="cd-lbl">${isToday?'今天':'周'+wd[d.getDay()]}</div>
+      </div>`; }).join('');
+  }
+  // 各套装完成横条图
+  const box=document.getElementById('chartSets');
+  if(box){
+    if(!sets.length){ box.innerHTML='<div class="muted" style="padding:8px 0;">还没有数据，请先在「导入」页上传清单。</div>'; }
+    else{
+      // 已完成的排前面，其余按列表顺序
+      const list=[...sets].sort((a,b)=>(setState(b)==='done')-(setState(a)==='done'));
+      box.innerHTML=list.slice(0,50).map(s=>{
+        const oc=overallCount(s), pc=partCount(s), n=(s.items||[]).length;
+        const full=setDone(s), pct= full?100: Math.min(100, Math.round((oc+pc)/Math.max(1,2*(n+1))*100));
+        const name=escHtml(s.name)||'—';
+        return `<div class="cs-row">
+          <div class="cs-info"><div class="cs-as">${escHtml(s.asNo)}</div><div class="cs-name">${name} · ${oc+pc} 张 / 单品 ${n} 个</div></div>
+          <div class="cs-bar"><i class="${full?'full':''}" style="width:${pct}%"></i></div>
+          <div class="cs-pct${full?' full':''}">${full?'✅ 完成':pct+'%'}</div>
+        </div>`; }).join('');
+      const hint=$('chartSetsHint');
+      if(hint) hint.textContent = sets.length>50 ? `共 ${sets.length} 个套装，当前显示前 50 个（已完成的排最前）。` : '';
+    }
+  }
+}
+
+// 当前工作台可见列表（搜索 + 完成状态筛选）
+function currentList(){
+  const q=$('searchInput').value.trim().toLowerCase();
+  let list=sets;
+  if(q) list=sets.filter(s=> (s.asNo||'').toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q));
+  if(filterMode==='done') list=list.filter(s=>setState(s)==='done');
+  else if(filterMode==='todo') list=list.filter(s=>setState(s)!=='done');
+  return list;
+}
+function setFilter(f){
+  filterMode=f; listPage=0;
+  document.querySelectorAll('#statsBar .stat[data-f]').forEach(b=>b.classList.toggle('on', b.dataset.f===f));
+  renderSetList();
+}
+async function renderSetList(){
+  const q=$('searchInput').value.trim();
+  const list=currentList();
+  const total=list.length;
+  const pages=Math.max(1,Math.ceil(total/PAGE));
+  if(listPage>=pages)listPage=pages-1;
+  const start=listPage*PAGE, part=list.slice(start,start+PAGE);
+  const box=$('setList'); box.innerHTML='';
+  $('listHint').textContent = total? `共 ${total} 个套装${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在底部「导入」页上传清单，或加载示例数据。');
+  if($('curExpHint')){ const pc=list.reduce((a,s)=>a+setPhotoCount(s),0); $('curExpHint').textContent=`当前共 ${total} 个套装、${pc} 张照片，可一键导出下方数据。`; }
+  for(const s of part){
+    const pc=partCount(s), oc=overallCount(s), totalC=oc+pc, pct= setDone(s)?100: Math.round(totalC/Math.max(1,2*((s.items||[]).length+1))*100);
+    const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
+    const n = (s.items||[]).length;
+    const div=document.createElement('div'); div.className='set-item';
+    div.innerHTML=`<div class="idx">${s.order!=null?s.order+1:'·'}</div>
+      <div class="info"><div class="as">${escHtml(s.asNo)}</div><div class="name">${escHtml(s.name)||'—'}</div>
+      <div class="sub">整体 ${oc}/${MAX_ANGLES} · 单品 ${n} 个 · 已拍面 ${totalC}</div>
+      <div class="progress"><i style="width:${pct}%"></i></div></div>
+      <div class="set-right">
+        ${badge}
+        <button class="btn sm" data-act="open">查看</button>
+      </div>
+      <button class="set-del" data-act="clearFilter" title="清空搜索与筛选">×</button>`;
+    div.querySelector('[data-act=open]').onclick=()=>openGallery(s.id);
+    // V80：列表卡片右上角 × 改为「清空当前筛选」，不再删除套装；删除套装移到详情页与删除单品放一起
+    div.querySelector('[data-act=clearFilter]').onclick=e=>{ e.stopPropagation(); resetSearch(); setFilter('all'); toast('已清空搜索与筛选'); };
+    div.onclick=e=>{ if(e.target.tagName!=='BUTTON') openGallery(s.id); };
+    box.appendChild(div);
+  }
+  const pg=$('pager'); pg.innerHTML='';
+  if(pages>1){ pg.innerHTML=`<button class="btn sm" ${listPage<=0?'disabled':''} onclick="listPage--;renderSetList()">上一页</button><span class="muted" style="margin:0 6px;">${listPage+1}/${pages}</span><button class="btn sm" ${listPage>=pages-1?'disabled':''} onclick="listPage++;renderSetList()">下一页</button>`; }
+  renderStats();
+}
+function resetSearch(){ $('searchInput').value=''; listPage=0; renderSetList(); }
+
+/* ================= 扫一扫识别 AS 号 ================= */
+let tessWorker=null;
+/* 是否运行在本地资源服务器（APK 内嵌 / 本地开发）：是则全部走本地 /lib，彻底离线、不依赖网络 */
+const LOCAL_APP = (location.hostname==='127.0.0.1'||location.hostname==='localhost'||location.hostname==='::1');
+/* 国内镜像优先 + jsdelivr 兜底，避免中国大陆访问 jsdelivr 被阻断导致页面卡死/白屏 */
+const CDN_XLSX=[
+  'https://registry.npmmirror.com/xlsx/0.18.5/files/dist/xlsx.full.min.js',
+  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+];
+const CDN_JSZIP=[
+  'https://registry.npmmirror.com/jszip/3.10.1/files/dist/jszip.min.js',
+  'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
+];
+const CDN_TESS='https://registry.npmmirror.com/tesseract.js/5.1.1/files/dist/tesseract.min.js';
+const CDN_TESS_WORKER='https://registry.npmmirror.com/tesseract.js/5.1.1/files/dist/worker.min.js';
+const CDN_TESS_CORE='https://registry.npmmirror.com/tesseract.js-core/5.1.0/files/';
+const CDN_TESS_LANG='https://tessdata.projectnaptha.com/4.0.0_fast';
+function loadScriptOnce(src){
+  const urls=Array.isArray(src)?src:[src];
+  return (async()=>{
+    for(const u of urls){
+      if([...document.scripts].some(s=>s.src===u)) return u;
+      try{
+        await new Promise((res,rej)=>{
+          const s=document.createElement('script'); s.src=u; s.onload=res;
+          s.onerror=()=>rej(new Error('load fail '+u)); document.head.appendChild(s);
+        });
+        return u;
+      }catch(e){ console.warn('CDN 失败，尝试下一个：',u); }
+    }
+    throw new Error('所有 CDN 均加载失败，请检查网络');
+  })();
+}
+// 离线 /lib 优先，失败再走 CDN（网页版部署带上 lib 目录即可完全离线，对本地工程也无副作用）
+async function ensureXLSX(){ if(typeof XLSX!=='undefined') return; toast('正在加载表格组件…'); await loadScriptOnce(['/lib/xlsx.full.min.js', ...CDN_XLSX]); }
+async function ensureJSZip(){ if(typeof JSZip!=='undefined') return; toast('正在加载压缩组件…'); await loadScriptOnce(['/lib/jszip.min.js', ...CDN_JSZIP]); }
+function grayTo(ctx,cv){ const img=ctx.getImageData(0,0,cv.width,cv.height); const d=img.data; let mn=255,mx=0; for(let i=0;i<d.length;i+=4){ const g=(d[i]*299+d[i+1]*587+d[i+2]*114+500)/1000; d[i]=d[i+1]=d[i+2]=g; if(g<mn)mn=g; if(g>mx)mx=g; } const r=mx-mn||1; for(let i=0;i<d.length;i+=4){ const g=Math.round((d[i]-mn)/r*255); d[i]=d[i+1]=d[i+2]=g; } ctx.putImageData(img,0,0); }
+
+async function ensureTess(){
+  if(tessWorker) return tessWorker;
+  toast('首次使用正在准备识别引擎…');
+  if(LOCAL_APP){
+    // 全本地：worker / 内核(simd+非simd) / 语言包 都在 /lib，离线可用，适配所有机型
+    await loadScriptOnce(['/lib/tesseract.min.js']);
+    tessWorker=await Tesseract.createWorker('eng',1,{
+      workerPath:'/lib/worker.min.js',
+      corePath:'/lib/core/',
+      langPath:'/lib/lang/',
+      logger:m=>{ if(m.status==='recognizing text') toast('识别中 '+Math.round(m.progress*100)+'%'); }
+    });
+  }else{
+    await loadScriptOnce([CDN_TESS,'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js']);
+    tessWorker=await Tesseract.createWorker('eng',1,{
+      workerPath:CDN_TESS_WORKER,
+      corePath:CDN_TESS_CORE,
+      langPath:CDN_TESS_LANG,
+      logger:m=>{ if(m.status==='recognizing text') toast('识别中 '+Math.round(m.progress*100)+'%'); }
+    });
+  }
+  await tessWorker.setParameters({ tessedit_char_whitelist:'0123456789', tessedit_pageseg_mode:7 });
+  return tessWorker;
+}
+function scanAS(){
+  if(!sets.length){ toast('请先导入数据'); return; }
+  const inp=document.createElement('input');
+  inp.type='file'; inp.accept='image/*'; inp.capture='environment';
+  inp.onchange=async()=>{
+    const f=inp.files[0]; if(!f) return;
+    try{
+      const w=await ensureTess();
+      toast('正在识别…');
+      const img=await new Promise((res,rej)=>{
+        const i=new Image(); const u=URL.createObjectURL(f);
+        i.onload=()=>{ URL.revokeObjectURL(u); res(i); };
+        i.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('照片读取失败')); };
+        i.src=u;
+      });
+      let sw=img.width, sh=img.height; const m=Math.max(sw,sh);
+      if(m>1600){ const k=1600/m; sw=Math.round(sw*k); sh=Math.round(sh*k); }
+      const cv=document.createElement('canvas'); cv.width=sw; cv.height=sh;
+      const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,sw,sh); grayTo(ctx,cv);
+      const {data}=await w.recognize(cv);
+      const cands=[...new Set(data.text.match(/\d{6,}/g)||[])];
+      if(!cands.length){ toast('未识别到 AS 号数字，请对准标签重拍'); return; }
+      const exact=cands.filter(c=>sets.some(s=>(s.asNo||'')===c));
+      if(exact.length===1){ applyScan(exact[0]); return; }
+      if(exact.length===0){
+        // 试试单品 AS → 定位所属套装
+        const sub=sets.find(s=>(s.items||[]).some(it=>cands.includes(it.asNo)));
+        if(sub){ applyScan(sub.asNo); return; }
+      }
+      showScanChoices(cands);
+    }catch(e){ toast('识别失败：'+(e.message||e)); }
+  };
+  inp.click();
+}
+function applyScan(v){
+  closeScanModal();
+  $('searchInput').value=v; listPage=0; renderSetList();
+  toast('已识别 AS 号：'+v);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showScanChoices(cands){
+  const box=$('scanCands'); box.innerHTML='';
+  for(const c of cands){
+    const hit=sets.find(s=>(s.asNo||'')===c);
+    const b=document.createElement('button');
+    b.className='btn sm';
+    b.textContent=c+(hit?' ✓':'');
+    b.onclick=()=>applyScan(c);
+    box.appendChild(b);
+  }
+  $('scanModal').classList.remove('hidden');
+}
+function closeScanModal(){ $('scanModal').classList.add('hidden'); }
+
+/* 扫一扫：全屏取景 + 框内数字识别填入搜索框 */
+let liveStream=null, liveTimer=null, liveBusy=false, liveTrack=null, liveLast='', liveStable=0;
+function pickFromCands(cands){
+  const exact=cands.filter(c=>sets.some(s=>(s.asNo||'')===c));
+  if(exact.length) return exact[0];
+  const sub=sets.find(s=>(s.items||[]).some(it=>cands.includes(it.asNo)));
+  return sub?sub.asNo:null;
+}
+/* 焦距（变焦）控制：多摄机型（如华为 Mate 40 Pro 的 5× 潜望长焦）WebView 默认可能
+   打开长焦模组，导致视野约 5 倍放大、近距离标签拍不全。注意：显示缩放只改画面大小、
+   不动摄像头焦距，无法解决此问题；必须真正切换物理镜头（切掉长焦）。本方案两步：
+   1) pickWideBackCamera：枚举摄像头，逐个实测切换到后置主摄/超广角（排除长焦/前置），
+      这是把焦距改小（约 0.6~1.0 倍视野）的唯一可靠手段。
+   2) applyZoom：优先用摄像头原生 zoom 约束真正改焦距（若设备支持）；不支持时退回显示缩放兜底。
+   滑杆默认 0.8（用户确认的正确焦距），可由用户微调。 */
+function setupZoom(stream){
+  const row=$('zoomRow'), slider=$('zoomSlider');
+  if(row) row.classList.remove('hidden');
+  liveTrack=stream.getVideoTracks()[0]||null;
+  let def=0.8;
+  try{
+    const caps=liveTrack.getCapabilities?liveTrack.getCapabilities():{};
+    if(caps&&typeof caps.zoom==='object'&&typeof caps.zoom.min==='number'){
+      def = caps.zoom.min<=0.8 ? 0.8 : caps.zoom.min;
+    }
+  }catch(_){}
+  if(slider) slider.value=def;
+  applyZoom(def);
+}
+/* 应用焦距：优先用摄像头原生 zoom 约束真正改焦距（clamp 到设备范围）；
+   若设备不支持 zoom 约束，则用显示缩放兜底（保证用户始终可调）。 */
+function applyZoom(s){
+  let zoomApplied=false;
+  if(liveTrack){
+    try{
+      const caps=liveTrack.getCapabilities?liveTrack.getCapabilities():{};
+      if(caps&&typeof caps.zoom==='object'&&typeof caps.zoom.min==='number'){
+        const z=Math.min(Math.max(s,caps.zoom.min),caps.zoom.max);
+        Promise.resolve(liveTrack.applyConstraints({advanced:[{zoom:z}]})).catch(()=>{});
+        zoomApplied=true;
+      }
+    }catch(_){}
+  }
+  const stage=document.querySelector('#scanLive .live-stage');
+  if(stage) stage.style.transform='scale('+(zoomApplied?1:s)+')';
+  const v=$('zoomVal'); if(v) v.textContent=Math.round(s*100)+'%';
+}
+/* 切换到后置主摄/超广角：返回最终应使用的新流（始终有效），无法开任何流则 null。
+   关键点（修复华为 Mate 40 Pro 实测问题）：
+   1) 先停掉当前持有的旧流、释放相机，再开新流 —— 避免同时持有长焦+主摄两路相机导致黑屏；
+   2) 用 track.getSettings().facingMode 实测排除前置（label 在华为 WebView 常为空白，不可靠）；
+   3) 所有候选失败则重建默认环境流兜底，保证返回的是可用流，绝不返回已停止的流。 */
+function parseCamId(id){
+  if(!id) return -1;
+  const m=String(id).match(/(\d+)/); // Chromium 在 Android 上 deviceId 常含 cameraId 数字
+  return m?parseInt(m[1],10):-1;
+}
+async function pickWideBackCamera(stream, res){
+  res = res || {w:1280,h:720};
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const vids=devs.filter(d=>d.kind==='videoinput'&&d.deviceId);
+    if(vids.length<2) return stream; // 单摄设备无需切换，保留原流
+    const cur=stream.getVideoTracks()[0];
+    const curId=(cur.getSettings&&cur.getSettings().deviceId)||'';
+    const curN=parseCamId(curId);
+    const scored=vids.filter(d=>d.deviceId!==curId).map(d=>{
+      const lb=(d.label||'').toLowerCase();
+      const n=parseCamId(d.deviceId);
+      let s=10; // 中性基线：label 为空/无法解析时也保留候选，逐个实测
+      if(n===1||n===3) s+=60;            // 超广角/广角优先（约 0.6~0.8 倍视野，贴近用户要的 0.8 倍）
+      else if(n===0) s+=50;              // 主摄（1 倍，清晰稳定）
+      else if(n>=2) s-=100;              // 长焦/其他后置多摄，排除
+      if(/ultra|wide|广角|主摄|back|rear/i.test(lb)) s+=20;
+      if(/front|自拍|前摄|tele|zoom|telephoto|长焦|变焦|macro|微距|tof|depth/i.test(lb)) s-=200;
+      return {d,s};
+    }).sort((a,b)=>b.s-a.s);
+    let active=stream;      // 当前持有的流（初始为默认流）
+    let switched=false;
+    for(const c of scored){
+      try{
+        if(active) active.getTracks().forEach(t=>t.stop()); // 先释放旧相机，再开新相机
+        const s2=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:c.d.deviceId},width:{ideal:res.w},height:{ideal:res.h}},audio:false});
+        const tk=s2.getVideoTracks()[0];
+        const facing=(tk&&tk.getSettings)?(tk.getSettings().facingMode||''):'';
+        if(facing==='user'){ s2.getTracks().forEach(t=>t.stop()); active=null; continue; } // 前置排除，试下一个
+        active=s2; switched=true; break; // 接受后置（或无法判断）新流
+      }catch(_){
+        active=null;
+        await new Promise(r=>setTimeout(r,200)); // 相机可能刚释放，稍候再试下一个候选
+      }
+    }
+    if(!active){ // 全部候选失败：重建默认环境流兜底
+      try{ active=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:res.w},height:{ideal:res.h}},audio:false}); switched=false; }
+      catch(_){ return null; }
+    }
+    return active;
+  }catch(_){ return null; }
+}
+/* 释放所有摄像头流（扫一扫/拍摄共用）：华为 WebView 中摄像头被占用会报 NotReadableError（黑屏），
+   打开扫一扫前先停掉所有流，确保摄像头空闲。 */
+function releaseAllCameras(){
+  try{ if(liveTimer){clearInterval(liveTimer);liveTimer=null;} }catch(_){}
+  try{ if(liveStream){ liveStream.getTracks().forEach(t=>t.stop()); liveStream=null; } }catch(_){}
+  try{ if(capStream){ capStream.getTracks().forEach(t=>t.stop()); capStream=null; } }catch(_){}
+  liveTrack=null; capTrack=null; capImageCapture=null;
+}
+/* 扫一扫专用：只做一次物理镜头切换（挑最优的主摄/广角候选），失败立即用默认环境流兜底。
+   相比 pickWideBackCamera 遍历全部候选，这里最多 2 次开流，大幅减少华为上因频繁切换物理
+   摄像头导致的 NotReadableError / 黑屏 / 慢。始终返回可用流，失败返回 null。 */
+async function pickWideBackCameraOnce(stream){
+  let rebuilt=null;
+  const rebuild=async()=>{ try{ return await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false}); }catch(_){ return null; } };
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const vids=devs.filter(d=>d.kind==='videoinput'&&d.deviceId);
+    if(vids.length<2) return stream; // 单摄直接用原流
+    const t0=stream.getVideoTracks()[0];
+    const curId=(t0.getSettings&&t0.getSettings().deviceId)||'';
+    let best=null,bs=-1;
+    for(const d of vids){
+      if(d.deviceId===curId) continue;
+      const lb=(d.label||'').toLowerCase(); const n=parseCamId(d.deviceId);
+      let s=10;
+      if(n===1||n===3)s+=60; else if(n===0)s+=50; else if(n>=2)s-=100;
+      if(/ultra|wide|广角|主摄|back|rear/i.test(lb))s+=20;
+      if(/front|自拍|前摄|tele|zoom|telephoto|长焦|变焦|macro|微距|tof|depth/i.test(lb))s-=200;
+      if(s>bs){bs=s;best=d;}
+    }
+    if(!best||bs<=0) return stream; // 没有更优候选，保留原流
+    stream.getTracks().forEach(t=>t.stop());
+    try{
+      const s2=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:best.deviceId},width:{ideal:1280},height:{ideal:720}},audio:false});
+      const facing=(s2.getVideoTracks()[0].getSettings&&s2.getVideoTracks()[0].getSettings().facingMode)||'';
+      if(facing!=='user') return s2;
+      s2.getTracks().forEach(t=>t.stop());
+      await new Promise(r=>setTimeout(r,500)); // 给华为相机 HAL 留出释放时间，减少切换兜底失败
+    }catch(_){}
+    rebuilt=await rebuild(); return rebuilt; // 切换失败/前置：重建默认环境流兜底
+  }catch(e){
+    rebuilt=await rebuild(); return rebuilt||stream;
+  }
+}
+
+/* 拍摄专用：按模式挑选物理镜头——'wide'=超广角/广角（默认，视野最广），'main'=主摄 1×。
+   明确排除前置与长焦/变焦镜头，避免被错选成长焦(2x/3x)。找不到目标类时优雅回落，始终返回可用流。 */
+async function pickBackLens(stream, mode){
+  mode = mode||'wide';
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const vids=devs.filter(d=>d.kind==='videoinput'&&d.deviceId);
+    if(vids.length<2) return stream;
+    const cur=stream.getVideoTracks()[0];
+    const curId=(cur.getSettings&&cur.getSettings().deviceId)||'';
+    const classify=(d)=>{
+      const lb=(d.label||'').toLowerCase(); const n=parseCamId(d.deviceId);
+      if(/front|自拍|前摄/i.test(lb)) return 'front';
+      if(/ultra|广角|wide/i.test(lb) || n===1 || n===3) return 'ultra';
+      if(/tele|zoom|telephoto|长焦|变焦|periscope/i.test(lb) || n>=2) return 'tele';
+      return 'main'; // n===0 / back/rear/主摄/其它后置
+    };
+    const want = mode==='wide' ? 'ultra' : 'main';
+    const pools = mode==='wide' ? ['ultra','main'] : ['main','ultra']; // 广角优先超广角，无则退主摄；1× 反之
+    let chosen=null;
+    for(const cls of pools){
+      const cands=vids.filter(d=>d.deviceId!==curId && classify(d)===cls);
+      if(cands.length){ chosen=cands[0]; break; }
+    }
+    if(!chosen) return stream; // 无合适镜头，保留原流
+    await new Promise(r=>setTimeout(r,400)); // 给华为相机 HAL 留出释放时间，减少切换失败
+    const s2=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:chosen.deviceId}, width:{ideal:1920}, height:{ideal:1080}}, audio:false});
+    const facing=(s2.getVideoTracks()[0].getSettings&&s2.getVideoTracks()[0].getSettings().facingMode)||'';
+    if(facing==='user'){ s2.getTracks().forEach(t=>t.stop()); return stream; } // 误选前置：关新流、退回仍可用的原流，不再返回已停死流
+    stream.getTracks().forEach(t=>t.stop()); // 确认新流为后置后再停原流，避免返回死流
+    return s2;
+  }catch(_){ return stream; }
+}
+
+/* 二值化：在灰度归一化后做阈值处理，提升 tesseract 对低对比/小字 AS 号的识别率 */
+function binarize(ctx,cv){
+  const img=ctx.getImageData(0,0,cv.width,cv.height); const d=img.data;
+  for(let i=0;i<d.length;i+=4){ const v=d[i]>128?255:0; d[i]=d[i+1]=d[i+2]=v; }
+  ctx.putImageData(img,0,0);
+}
+function startLiveLoop(){
+  if(liveTimer) clearInterval(liveTimer);
+  liveLast=''; liveStable=0;
+  liveTick();
+  liveTimer=setInterval(liveTick,900);
+}
+async function startLiveScan(){
+  if(!sets.length){ toast('请先导入数据'); go('import'); return; }
+  // 检测 iOS 主屏（PWA）模式：系统会禁用 getUserMedia，无法实时取景
+  const isStandalone = ('standalone' in navigator && navigator.standalone) ||
+                       (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || isStandalone){
+    showScanFallback(isStandalone);
+    return;
+  }
+  releaseAllCameras(); // 先释放所有摄像头，避免 NotReadableError（华为黑屏主因）
+  if(camOpening) return; // 与 openCapture 对称互斥，避免并发双开流导致占用冲突
+  camOpening=true; // 全局开流锁：防止与拍照/其他开流并发双开
+  try{
+    $('scanLive').classList.remove('hidden');
+    $('liveStatus').textContent='正在打开摄像头…';
+    // 打开摄像头并重试：NotReadableError 多为相机 HAL 瞬时未就绪，等待重试即可成功
+    let stream=null, lastErr=null;
+    for(let i=0;i<4;i++){
+      try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false}); break; }
+      catch(e){ lastErr=e; await new Promise(r=>setTimeout(r,700)); }
+    }
+    if(!stream){ stopLiveScan(); showScanFallback(false, (lastErr&&(lastErr.name||lastErr.message))||'摄像头打开失败'); return; }
+    // 多摄机型默认可能走长焦（约 5 倍）：实测切换到后置主摄/超广角，真正改焦距（调回更广的视野）
+    try{ const r=await pickWideBackCamera(stream); if(r&&r.getVideoTracks&&r.getVideoTracks().length) stream=r; }
+    catch(_){}
+    if(!stream||!stream.getVideoTracks().length){ stopLiveScan(); showScanFallback(false,'摄像头切换失败'); return; }
+    liveStream=stream; liveTrack=stream.getVideoTracks()[0];
+    setupZoom(liveStream); // 真正改摄像头焦距（默认 0.8）
+    const v=$('liveVideo'); v.srcObject=stream;
+    await new Promise(res=>{ if(v.readyState>=1) res(); else{ v.onloadedmetadata=()=>res(); setTimeout(res,2000);} });
+    try{ await v.play(); }catch(_){}
+    $('liveStatus').textContent='正在准备识别引擎，请稍候…';
+    // OCR 引擎后台加载，就绪后再启动识别循环（画面先出，显著降低打开延迟）
+    ensureTess().then(()=>{ $('liveStatus').textContent='正在识别，请将 AS 号对准框内…'; startLiveLoop(); })
+               .catch(()=>{ $('liveStatus').textContent='识别引擎加载失败，请重试'; });
+  }finally{
+    camOpening=false; // 解锁：无论成功/失败/提前 return，均释放开流锁
+  }
+}
+function showScanFallback(standalone, err){
+  const box=$('scanFallback');
+  $('scanFallbackMsg').textContent = standalone
+    ? '当前是「添加到主屏幕」模式，iOS 会禁用实时摄像头。请用 Safari 浏览器打开本页面，即可使用对准即识别的实时扫。'
+    : ('当前浏览器无法打开实时摄像头'+(err?('（'+err+'）'):'')+'。'+(err&&/not.?allowed|denied|permission/i.test(err)?'请在地址栏允许摄像头权限。':''));
+  box.classList.remove('hidden');
+}
+function closeScanFallback(){ $('scanFallback').classList.add('hidden'); }
+function stopLiveScan(){
+  if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+  if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null;}
+  liveTrack=null; liveLast=''; liveStable=0;
+  $('scanLive').classList.add('hidden');
+}
+// 取景框区域（与 .live-frame 一致：左右各 24.8%、上下 46.5%~53.5%）
+function liveCropRect(v){
+  const cw=v.videoWidth, ch=v.videoHeight;
+  return {sx:Math.round(cw*0.248), fw:Math.round(cw*0.504), sy:Math.round(ch*0.465), fh:Math.round(ch*0.07), cw, ch};
+}
+async function liveTick(force){
+  if(liveBusy) return; const v=$('liveVideo'); if(!v||!v.videoWidth) return;
+  if(!tessWorker) return; // OCR 未就绪，等待（画面已正常显示）
+  liveBusy=true;
+  try{
+    const {sx,fw,sy,fh,cw,ch}=liveCropRect(v);
+    const tw=1200, th=Math.max(1,Math.round(fh*tw/fw));
+    let cv=document.createElement('canvas'); cv.width=tw; cv.height=th;
+    let ctx=cv.getContext('2d'); ctx.drawImage(v, sx, sy, fw, fh, 0, 0, tw, th); grayTo(ctx,cv); binarize(ctx,cv);
+    const w=await ensureTess();
+    let {data}=await w.recognize(cv);
+    let cands=[...new Set(data.text.match(/\d{6,}/g)||[])];
+    if(!cands.length){ // 再放大一次提高灵敏度
+      const tw2=1600, th2=Math.max(1,Math.round(fh*tw2/fw));
+      cv=document.createElement('canvas'); cv.width=tw2; cv.height=th2;
+      ctx=cv.getContext('2d'); ctx.drawImage(v, sx, sy, fw, fh, 0, 0, tw2, th2); grayTo(ctx,cv); binarize(ctx,cv);
+      ({data}=await w.recognize(cv)); cands=[...new Set(data.text.match(/\d{6,}/g)||[])];
+    }
+    if(cands.length){
+      const pick=pickFromCands(cands); // 优先清单精确匹配，其次单品→所属套装
+      if(pick){ $('liveStatus').textContent='已识别：'+pick; stopLiveScan(); return applyScan(pick); }
+      // 不在清单中：需连续 3 帧识别到同一数字才采用，避免误填随机噪声
+      const top=cands[0];
+      if(top===liveLast) liveStable++; else { liveLast=top; liveStable=1; }
+      $('liveStatus').textContent = liveStable>=2
+        ? ('识别到：'+top+'（即将采用）')
+        : ('检测到 '+top+'（不在清单），请将 AS 号对准框内…');
+      if(liveStable>=3){ stopLiveScan(); return applyScan(top); }
+      return;
+    }
+    liveLast=''; liveStable=0;
+    $('liveStatus').textContent='未识别到数字，请将 AS 号对准框内…';
+  }catch(e){ /* 静默重试 */ }
+  finally{ liveBusy=false; }
+}
+async function liveSnap(){ if(liveBusy)return; const v=$('liveVideo'); if(!v||!v.videoWidth)return; liveBusy=true; $('liveStatus').textContent='识别中…'; try{ await liveTick(true); }finally{ liveBusy=false; } }
+
+async function deleteSet(setId){
+  const s=sets.find(x=>x.id===setId); if(!s)return;
+  if(!confirm('删除套装 '+s.asNo+(s.name?'（'+s.name+'）':'')+' ？\n该套装的整体照片与所有部件照片也会一并删除，不可恢复。')) return;
+  const ids=[];
+  for(const a of ANGLES) ids.push(setId+'#ov_'+a.k);
+  for(const it of (s.items||[])) for(const a of ANGLES) ids.push(it.id+'#'+a.k);
+  for(const id of ids){ if(photos[id]){ await delPhoto(id); delete photos[id]; } }
+  await delSet(setId);
+  if(cur.setId===setId) cur.setId=null;
+  sets=await loadSets();
+  renderSetList(); renderStats();
+  toast('已删除套装 '+s.asNo);
+}
+
+/* ================= 套装详情 ================= */
+function openSet(setId){ if(!sets.find(x=>x.id===setId))return; cur.setId=setId; go('set'); }
+function openGallery(setId){ if(!sets.find(x=>x.id===setId))return; cur.setId=setId; go('gallery'); }
+async function renderGallery(){
+  revokeLive();
+  const s=getCurSet(); if(!s){ go('home'); return; }
+  $('galAs').textContent=s.asNo; $('galName').textContent=s.name||'';
+  const cells=[];
+  for(const a of ANGLES){ const o=photos[s.id+'#ov_'+a.k]; if(o) cells.push({ id:s.id+'#ov_'+a.k, label:'整体·'+a.label, thumb:o.thumb||o.blob }); }
+  for(const it of (s.items||[])){
+    for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p) cells.push({ id:it.id+'#'+a.k, label:(it.asNo||'')+(it.name?(' · '+it.name):'')+' · '+a.label, thumb:p.thumb||p.blob }); }
+  }
+  const cnt=cells.length;
+  $('galHint').textContent = cnt? `共 ${cnt} 张照片（整体 ${overallCount(s)} 张 · 单品 ${partCount(s)} 张）` : '本套装还没有照片，请先拍摄。';
+  const box=$('galGrid'); box.innerHTML='';
+  cells.forEach(c=>{
+    const d=document.createElement('div'); d.className='gal-cell';
+    d.innerHTML=`<div class="gal-img" style="background-image:url('${urlOf(c.thumb)}')"></div><div class="gal-cap">${escHtml(c.label)}</div>`;
+    d.onclick=()=>openLightbox(c.id);
+    box.appendChild(d);
+  });
+}
+async function renderSetDetail(){
+  const s=getCurSet(); if(!s){ go('home'); return; }
+  $('setAs').textContent=s.asNo; $('setName').textContent=s.name||'';
+  const pc=partCount(s), oc=overallCount(s), totalC=oc+pc;
+  $('setProgress').textContent=`整体 ${oc}/${MAX_ANGLES} · 单品 ${totalC-oc} 个已拍面 · 共 ${totalC} 张` + (setDone(s)?' · ✅ 整套已完成':'');
+  const box=$('itemList'); box.innerHTML='';
+  (s.items||[]).forEach((it,i)=>{
+    const c=itemCount(it.id);
+    const badge = c>0?`<span class="badge done">已拍 ${c}/${MAX_ANGLES}</span>`:'<span class="badge todo">未拍</span>';
+    const div=document.createElement('div'); div.className='set-item edit';
+    div.innerHTML=`<div class="idx">${i+1}</div>
+      <div class="info">
+        <input class="mini" data-f="asNo" value="${escAttr(it.asNo)}" placeholder="单品 AS 号" onchange="updateItem('${s.id}','${it.id}','asNo',this.value)" />
+        <input class="mini" data-f="name" value="${escAttr(it.name||'')}" placeholder="单品名称" onchange="updateItem('${s.id}','${it.id}','name',this.value)" />
+      </div>
+      ${badge}
+      <button class="btn sm danger" onclick="deleteItem('${s.id}','${it.id}')">删除</button>`;
+    box.appendChild(div);
+  });
+  if(!(s.items||[]).length){ box.innerHTML='<div class="muted" style="padding:10px;">还没有单品，请在下方添加，或重新导入清单。</div>'; }
+  $('itemHint').textContent='提示：每个单品最多拍 2 个面——正面(打字面,-1) 与 反面(无字面,-2)；可直接修改 AS 号与名称，修改后自动保存；「删除」会连照片一起移除。';
+}
+
+async function addItemManual(){
+  const s=getCurSet(); if(!s)return;
+  const asNo=$('addItemAs').value.trim(), name=$('addItemName').value.trim();
+  if(!asNo){ toast('请填写单品 AS 号'); return; }
+  s.items.push({ id:'it_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), asNo, name, order:s.items.length });
+  await putSet(s); sets=await loadSets();
+  $('addItemAs').value=$('addItemName').value='';
+  renderSetDetail(); renderSetList();
+}
+async function updateItem(setId, itemId, field, val){
+  const s=sets.find(x=>x.id===setId); if(!s)return;
+  const it=s.items.find(x=>x.id===itemId); if(!it)return;
+  it[field]=String(val||'').trim();
+  await putSet(s); sets=await loadSets();
+  renderSetList();
+  toast('已保存');
+}
+async function deleteItem(setId, itemId){
+  if(!confirm('删除该部件？其照片也会一并删除，且不可恢复。')) return;
+  const s=sets.find(x=>x.id===setId); if(!s)return;
+  s.items=s.items.filter(x=>x.id!==itemId);
+  for(const a of ANGLES){ const pid=itemId+'#'+a.k; if(photos[pid]){ await delPhoto(pid); delete photos[pid]; } }
+  await putSet(s); sets=await loadSets();
+  renderSetDetail(); renderSetList(); renderStats();
+  toast('已删除部件');
+}
+async function manualAddSet(){
+  const asNo=$('mAs').value.trim();
+  if(!asNo){ toast('请填写套装 AS 号'); return; }
+  const name=$('mName').value.trim();
+  const s={ id:'set_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), asNo, name, order:sets.length, items:[] };
+  await putSet(s); sets=await loadSets();
+  $('mAs').value=$('mName').value='';
+  toast('已添加套装，请在套装详情里添加单品'); openSet(s.id);
+}
+
+/* ================= 拍摄（套装级） ================= */
+function startShootSet(setId){ const s=sets.find(x=>x.id===setId); if(!s)return; cur.setId=setId; go('shoot'); }
+function startShootNextSet(){
+  if(!sets.length){ toast('请先导入数据'); go('import'); return; }
+  for(const s of sets){
+    if(setState(s)==='done') continue;
+    startShootSet(s.id); return;
+  }
+  toast('全部套装已拍摄完成 🎉');
+}
+async function renderShoot(){
+  revokeLive();
+  const s=getCurSet(); if(!s){ go('home'); return; }
+  $('shootSet').textContent='套装 '+s.asNo; $('shootSetName').textContent=s.name||'';
+  // 套装整体：最多 2 个面（正面/打字面 -1 · 反面/无字面 -2）
+  const ovBox=$('overallAngles'); ovBox.innerHTML='';
+  for(const a of ANGLES){ ovBox.insertAdjacentHTML('beforeend', angleSlotHtml('overall', s.id, a, photos[s.id+'#ov_'+a.k])); }
+  $('ovTip').textContent='套装整体最多 2 个面：正面(打字面) 命名 -1，反面(无字面) 命名 -2。';
+  // 单品：每个单品最多 2 个面
+  const box=$('partList'); box.innerHTML='';
+  (s.items||[]).forEach(it=>{
+    let slots=''; for(const a of ANGLES){ slots+=angleSlotHtml('angle', it.id, a, photos[it.id+'#'+a.k]); }
+    const card=document.createElement('div'); card.className='part-card';
+    card.innerHTML=`<div class="part-card-head"><div class="pas">${escHtml(it.asNo)}</div><div class="pname">${escHtml(it.name)||'—'}</div></div><div class="angle-row">${slots}</div>`;
+    box.appendChild(card);
+  });
+  if(!(s.items||[]).length){ box.innerHTML='<div class="muted" style="padding:6px 2px;">本套装还没有单品。可在套装详情「添加单品」后回来拍摄，或只拍套装整体（正反面）。</div>'; }
+  $('partHint').textContent='每个单品最多 2 个面：正面(打字面) 命名 -1，反面(无字面) 命名 -2。';
+  const totalC=setPhotoCount(s);
+  $('shootTip').textContent = `已拍 ${totalC} 张（整体 ${overallCount(s)} · 单品 ${partCount(s)}）` + (setDone(s)?' · ✅ 该套装可完成':'');
+}
+// 渲染单个“面”拍摄位：kind='overall'|'angle'，ownerId=套装id或单品id，a=ANGLES 元素，p=已有照片或 null
+function angleSlotHtml(kind, ownerId, a, p){
+  const has=!!p;
+  const pid=anglePid(kind, ownerId, a.k);
+  const thumb = has ? `<img src="${urlOf(p.thumb||p.blob)}" onerror="this.onerror=null;this.src='${urlOf(p.blob)}'" />` : `<span class="big">＋</span><span class="aslot-add">拍 ${a.sfx}</span>`; // V92：优先轻量缩略图，失败回退原图，避免黑屏
+  const wrapOnclick = has ? `openLightbox('${pid}')` : `shootAngle('${kind}','${ownerId}','${a.k}')`;
+  const actions = has
+    ? `<button class="btn sm" onclick="openLightbox('${pid}')">查看</button><button class="btn sm warn" onclick="deleteAngle('${kind}','${ownerId}','${a.k}')">删除</button><button class="btn sm" onclick="shootAngle('${kind}','${ownerId}','${a.k}')">重拍</button>`
+    : `<button class="btn sm primary" onclick="shootAngle('${kind}','${ownerId}','${a.k}')">拍 ${a.sfx}</button>`;
+  return `<div class="aslot ${has?'has':''}">
+    <div class="aslot-label">${a.label} <b>${a.sfx}</b></div>
+    <div class="aslot-ph" onclick="${wrapOnclick}">${thumb}</div>
+    <div class="aslot-actions">${actions}</div>
+  </div>`;
+}
+async function deleteAngle(kind, ownerId, ak){ const pid=anglePid(kind,ownerId,ak); if(photos[pid]){ await delPhoto(pid); delete photos[pid]; } refreshCur(); try{ syncBoardDone(); }catch(_){} } // V93：删除后同步副屏 done 状态
+
+async function shootAngle(kind, ownerId, ak){
+  const s=getCurSet(); if(!s)return;
+  const pid=anglePid(kind, ownerId, ak);
+  if(photos[pid]){ if(!confirm('该面已拍，确定重拍覆盖吗？')) return; }
+  openCapture(kind, ownerId, ak);
+}
+// 拍完（来自 App 内相机浮层）后保存：kind='overall'|'part'，blob 为摄像头最高分辨率原图
+async function saveCaptured(blob, kind, id, angle){
+  const s=getCurSet(); if(!s) return;
+  const out = await compress(blob, settings.maxSize, settings.quality, settings.enhance);
+  const ak = angle || 'a1';
+  const pid = anglePid(kind, id, ak);
+  const rec={ id:pid, blob:out, ts:Date.now(), type:kind, setId:s.id };
+  try{ rec.thumb = await makeThumb(out); }catch(_){} // V92：轻量缩略图，避免小窗加载大原图黑屏
+  if(kind==='angle') rec.itemId=id;
+  photos[rec.id]=rec; await putPhoto(rec);
+  const aLabel = (ANGLES.find(x=>x.k===ak)||{}).label||ak;
+  toast(kind==='overall' ? ('已保存整体照片：'+aLabel) : ('已保存单品：'+((s.items.find(x=>x.id===id)||{}).asNo||'')+' '+aLabel));
+  renderShoot(); renderStats();
+  pushBoardQueue(); refreshBoardPanel(); // V87：更新副屏看板的已拍状态
+  try{ boardReportCur(); }catch(_){} // V89：拍照后同步校验状态
+  checkSyncGuard();
+  if(autoSyncEnabled && LOCAL_APP){ syncToFolder(true).catch(()=>{}); }
+}
+/* ================= App 内相机浮层（高清拍摄，取摄像头最高分辨率） ================= */
+let capStream=null, capTrack=null, capImageCapture=null, capKind=null, capId=null, capAngle=null, capBusy=false, capCurDevId=null, capCurDevObj=null; /* V81：capCurDevId 记录当前实际使用的镜头 deviceId，capCurDevObj 记录其在 enumerateDevices 中的完整对象（含 label），供锁定时保存多重指纹；V72：capCurDevId 取自 enumerateDevices 比 getSettings().deviceId 可靠；焦距统一为 facingMode:'environment' 默认后置主摄 1×，全程不做任何 zoom 约束/切换（华为 WebView 调 applyConstraints({zoom}) 会切到逻辑 2× 镜头，是此前焦距放大的根因） */
+let camOpening=false; // 全局开流锁：防止拍照/扫一扫并发双开摄像头导致 NotReadableError
+/* v58：焦距改回 v51 的 facingMode:'environment' 直开（Mate 40 Pro Max 上为正确 1×，不放大）；
+   删除此前"枚举+deviceId 精开物理镜头"机制——华为 WebView 的 deviceId 打开会落到放大流，是焦距放大的根因。 */
+/* 打开相机（带重试）：预览 1080p 保流畅，拍照由 takePhoto 取最高分辨率。
+   焦距策略：直接用 facingMode:'environment' 开默认后置主摄（与 v51 一致，Mate 40 Pro Max 上为正确 1×，不放大）；
+   不再枚举/deviceId 精开物理镜头——华为 WebView 暴露的逻辑镜头经 deviceId 打开会落到长焦/放大流，正是此前焦距放大的根因。 */
+async function openCamStream(){
+  let lastErr=null;
+  for(let i=0;i<4;i++){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment', width:{ideal:1920}, height:{ideal:1440}}, audio:false}); // V92：预览降到 4:3 1440p，避免 4K 预览+takePhoto 双缓冲 OOM 闪退；成片仍由 takePhoto 取最高分辨率原图
+      if(stream && stream.getVideoTracks && stream.getVideoTracks().length) return stream;
+    }catch(e){ lastErr=e; }
+    await new Promise(r=>setTimeout(r,700)); // 相机可能刚被系统占用，稍候重试
+  }
+  throw lastErr||new Error('camera');
+}
+/* 拍摄专用物理镜头选择（v61）：复刻扫一扫 pickWideBackCamera 已验证可用的机制——
+   枚举→逐候选 deviceId 精开→getSettings().facingMode 实测排除前置→返回首个可用后置流；
+   优先主摄 1×（n===0），其次超广角/广角；明确排除长焦/变焦/前置/微距。
+   关键点：绝不调用任何 applyConstraints({zoom})——那才是华为 WebView 触发 2×/5× 放大的真凶。 */
+async function capturePickCamera(stream){
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const vids=devs.filter(d=>d.kind==='videoinput'&&d.deviceId);
+    if(vids.length<2) return stream; // 单摄直接用原流
+    const cur=stream.getVideoTracks()[0];
+    const curId=(cur.getSettings&&cur.getSettings().deviceId)||'';
+    const scored=vids.filter(d=>d.deviceId!==curId).map(d=>{
+      const lb=(d.label||'').toLowerCase();
+      const n=parseCamId(d.deviceId);
+      let s=10; // 中性基线：华为 deviceId 常不含数字/标签为空，绝不能按 s>0 硬过滤（否则全部被滤掉→回退到默认长焦=5×）
+      if(n===0) s+=60;             // 主摄 1×（最高优先，用户要的正常 1×）
+      else if(n===1||n===3) s+=50; // 超广角/广角（次选，约 0.8×）
+      else if(n>=2) s-=100;        // 长焦/其他后置多摄，排除
+      if(/ultra|wide|广角|主摄|back|rear/i.test(lb)) s+=20;
+      if(/front|自拍|前摄|tele|zoom|telephoto|长焦|变焦|periscope|macro|微距|tof|depth/i.test(lb)) s-=200;
+      return {d,s};
+    }).sort((a,b)=>b.s-a.s); // 不按 s>0 硬过滤：华为无数字 deviceId 时保留中性候选逐个实测，否则会全部被滤掉→回退默认长焦（5×）
+    let active=stream;
+    for(const c of scored){
+      try{
+        if(active) active.getTracks().forEach(t=>t.stop());
+        const s2=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:c.d.deviceId},width:{ideal:1920},height:{ideal:1440}},audio:false}); // V92：预览 1440p，避免 4K 双流 OOM
+        const tk=s2.getVideoTracks()[0];
+        const facing=(tk&&tk.getSettings)?(tk.getSettings().facingMode||''):'';
+        if(facing==='user'){ s2.getTracks().forEach(t=>t.stop()); active=null; continue; } // 前置排除，试下一个
+        return s2; // 接受首个非前置后置候选（按分数=主摄优先）
+      }catch(_){
+        active=null;
+        await new Promise(r=>setTimeout(r,200)); // 华为相机 HAL 刚释放，稍候再试下一个
+      }
+    }
+    // 所有候选失败：重建默认环境流兜底（仍是长焦，但至少可用）
+    try{ return await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1440}},audio:false}); }
+    catch(_){ return stream; }
+  }catch(_){ return stream; }
+}
+/* V81 镜头锁定持久化：华为 WebView 重启进程后 enumerateDevices 的 deviceId 会重新生成，
+   只存完整 deviceId 会在下次 exact 开流失败 → 回退自动选镜（又变回 5×/初始镜头）。
+   改为存多重指纹：deviceId（当次会话精确）+ index（枚举序号）+ num（parseCamId 硬件编号）+ label。
+   恢复时按 id→index→num→label 逐级匹配当前设备，命中后用其"当前"deviceId 开流，
+   这样即使 deviceId 变了也能稳定回到用户锁定的那个镜头。 */
+function saveCapLensSel(d, vids){
+  try{
+    if(!d || !d.deviceId) return;
+    const list = vids || [];
+    const idx = list.findIndex(x=>x.deviceId===d.deviceId);
+    const sel = { deviceId:d.deviceId, index:idx, num:parseCamId(d.deviceId), label:(d.label||'').trim(), ts:Date.now() };
+    localStorage.setItem('sp_capCamSel', JSON.stringify(sel));
+    try{ localStorage.removeItem('sp_capCamId'); }catch(_){} // 迁移到新键，避免旧值干扰
+  }catch(_){}
+}
+function hasCapLensLock(){
+  try{ return !!(localStorage.getItem('sp_capCamSel') || localStorage.getItem('sp_capCamId')); }catch(_){ return false; }
+}
+/* V85：返回锁定镜头在当前枚举中的所有候选（按优先级：deviceId→序号→硬件编号→标签），去重。
+   用一个候选失败还可试下一个，避免"单一指纹失效就回退默认"。 */
+async function resolveCapLensCandidates(){
+  let sel=null, raw=null;
+  try{ raw=localStorage.getItem('sp_capCamSel'); if(!raw) raw=localStorage.getItem('sp_capCamId'); }catch(_){}
+  if(!raw) return [];
+  if(raw.charAt(0)==='{'){ try{ sel=JSON.parse(raw); }catch(_){ return []; } }
+  else sel={ deviceId:raw }; // 兼容 V72 旧格式：纯 deviceId 字符串
+  if(!sel) return [];
+  let vids=[];
+  try{ vids=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId); }catch(_){}
+  const out=[], seen={};
+  const add=d=>{ if(d&&d.deviceId&&!seen[d.deviceId]){ seen[d.deviceId]=1; out.push(d); } };
+  if(sel.deviceId) add(vids.find(x=>x.deviceId===sel.deviceId));          // 1) deviceId 直接命中
+  if(typeof sel.index==='number' && sel.index>=0 && sel.index<vids.length) add(vids[sel.index]); // 2) 枚举序号
+  if(typeof sel.num==='number' && sel.num>=0) vids.forEach(x=>{ if(parseCamId(x.deviceId)===sel.num) add(x); }); // 3) 硬件编号
+  if(sel.label) add(vids.find(x=>(x.label||'').trim()===sel.label));      // 4) 标签
+  return out;
+}
+async function resolveCapLensSel(){
+  const c=await resolveCapLensCandidates(); return c.length?c[0]:null; // 兼容旧调用，取首个候选
+}
+/* V85：刷新拍摄页顶部镜头标签——当前第几号/共几号、是否已锁定 */
+async function updateCapLensTag(){
+  const tag=$('capLensTag'); if(!tag) return;
+  try{
+    const vids=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId);
+    const idx=vids.findIndex(d=>d.deviceId===capCurDevId);
+    const locked=hasCapLensLock();
+    tag.textContent='镜头 '+(idx>=0?idx+1:'?')+'/'+vids.length+(locked?' 🔒已锁定':'');
+    tag.style.color=locked?'#4ade80':'#7dd3fc';
+  }catch(_){ tag.textContent='镜头 ?/?'; }
+}
+/* V72 手动镜头切换与锁定（重写，修复闪退+锁定失效）：
+   闪退根因：热切换时 stop 流后立即用 4096×3072 开新流+applyConstraints 拉高，华为 HAL 在物理镜头
+   切换瞬间承受不住 4K → OOM/native 崩溃。修复：①stop 后留 350ms 让 HAL 释放；②预览降为 1920×1080
+   （takePhoto 仍取 PhotoCapabilities 最大分辨率≤4096，不影响最终画质）；③不再 applyConstraints 拉高；
+   ④重试间隔 300ms；⑤全部失败时重建默认流避免黑屏。
+   锁定失效根因：toggleLockLens 用 getSettings().deviceId 取值，华为 WebView 上该值可能为空/与
+   enumerateDevices 不一致 → 存了错的 deviceId → 下次 exact 开流失败 → 回退自动选镜(5×)。
+   修复：cycleCapLens 切换成功时记录 enumerateDevices 的 d.deviceId 到 capCurDevId，锁定优先用它。 */
+async function cycleCapLens(){
+  // V80：切换全程锁快门，避免空窗期点拍照导致取流失败/黑屏
+  if(capBusy) return;
+  capBusy=true; setCapBusy(true);
+  const v=$('captureVideo');
+  const oldStream=capStream, oldTrack=capTrack, oldDevId=capCurDevId, oldDevObj=capCurDevObj;
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const vids=devs.filter(d=>d.kind==='videoinput'&&d.deviceId);
+    if(vids.length<2){ toast('仅检测到 1 个摄像头，无需切换'); return; }
+    const curTid = capCurDevId || ((capTrack&&capTrack.getSettings&&capTrack.getSettings().deviceId)||'');
+    let curIdx=vids.findIndex(d=>d.deviceId===curTid);
+    if(curIdx<0) curIdx=-1;
+    let tries=0;
+    while(tries<vids.length){
+      const nextIdx=(curIdx+1+tries)%vids.length;
+      const d=vids[nextIdx];
+      let s2=null;
+      try{
+        // V81 修复黑屏退出：此前"旧流不停 + 新流并开"在华为上双摄并发 → native 崩溃、整个小程序被杀。
+        // 改为先停旧流释放相机，留 450ms 给 HAL；不清 video 的 srcObject 以保留最后一帧，避免看到全黑。
+        try{ if(oldStream) oldStream.getTracks().forEach(t=>t.stop()); }catch(_){}
+        await new Promise(r=>setTimeout(r,450));
+        s2=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:d.deviceId},width:{ideal:1920},height:{ideal:1080}},audio:false});
+        const tk=s2.getVideoTracks()[0];
+        const facing=(tk&&tk.getSettings)?(tk.getSettings().facingMode||''):'';
+        if(facing==='user'){ try{s2.getTracks().forEach(t=>t.stop());}catch(_){} tries++; await new Promise(r=>setTimeout(r,200)); continue; } // 跳过前置
+        // 新流已确认可用（非前置）：切入画面
+        if(v){ v.srcObject=s2; try{ await v.play(); }catch(_){}; await new Promise(r=>setTimeout(r,120)); }
+        capStream=s2; capTrack=tk; capCurDevId=d.deviceId; capCurDevObj=d;
+        capImageCapture=(typeof ImageCapture!=='undefined')?new ImageCapture(capTrack):null;
+        initCapControls(); startCapGuide(); updateCapLensTag();
+        const locked=hasCapLensLock();
+        toast('镜头 '+(nextIdx+1)+'/'+vids.length+' · 视野正常就点🔒锁定'+(locked?'（将覆盖当前锁定）':''));
+        return;
+      }catch(_){
+        if(s2){ try{s2.getTracks().forEach(t=>t.stop());}catch(_){} }
+        tries++; await new Promise(r=>setTimeout(r,250));
+      }
+    }
+    // 全部候选失败：重建默认环境流，务必恢复可用画面，避免黑屏
+    toast('其他镜头无法打开，已恢复默认镜头');
+    let fb=null;
+    try{ fb=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }catch(_){}
+    if(fb && fb.getVideoTracks().length){
+      capStream=fb; capTrack=fb.getVideoTracks()[0]; capCurDevId=''; capCurDevObj=null;
+      capImageCapture=(typeof ImageCapture!=='undefined')?new ImageCapture(capTrack):null;
+      if(v){ v.srcObject=fb; try{ await v.play(); }catch(_){} }
+      initCapControls(); updateCapLensTag();
+    }else if(oldTrack && oldTrack.readyState==='live'){
+      capStream=oldStream; capTrack=oldTrack; capCurDevId=oldDevId; capCurDevObj=oldDevObj;
+      if(v){ v.srcObject=oldStream; try{ await v.play(); }catch(_){} }
+    }
+  }catch(e){ toast('切换镜头失败'); }
+  finally{ capBusy=false; setCapBusy(false); }
+}
+function toggleLockLens(){
+  // V81：解除时同时清掉新旧键，避免旧 deviceId 残留导致"解除后又恢复"
+  try{
+    if(hasCapLensLock()){
+      localStorage.removeItem('sp_capCamSel');
+      localStorage.removeItem('sp_capCamId');
+      updateCapLensTag();
+      toast('已解除镜头锁定，恢复自动选择');
+      return;
+    }
+  }catch(_){}
+  // V81：锁定时保存多重指纹（含枚举序号），即使重启后 deviceId 变化也能找回同一镜头
+  (async()=>{
+    try{
+      const tid = capCurDevId || (capTrack&&capTrack.getSettings&&capTrack.getSettings().deviceId)||'';
+      if(!tid){ toast('当前无镜头信息，先打开拍照再说'); return; }
+      let vids=[];
+      try{ vids=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId); }catch(_){}
+      const d = capCurDevObj || vids.find(x=>x.deviceId===tid) || { deviceId:tid };
+      saveCapLensSel(d, vids);
+      updateCapLensTag();
+      toast('✅ 已锁定当前镜头，重启后仍自动使用');
+    }catch(_){ toast('操作失败'); }
+  })();
+}
+async function openCapture(kind, id, angle){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('当前环境不支持实时相机'); return; }
+  releaseAllCameras(); // 开环前先闭环：确保拍照开流前释放扫一扫等残留流，避免 NotReadableError
+  if(camOpening){ return; } // 全局开流锁：已有开流进行中，直接放弃本次，防并发双开
+  camOpening=true;
+  try{
+    capKind=kind; capId=id; capAngle=angle; capBusy=false; setCapBusy(false);
+    /* V85 镜头锁定恢复（重写）：
+       旧版先 openCamStream() 开默认流占用相机，再用 exact 开锁定镜头——华为 WebView 同时只允许一路相机，
+       exact 必然失败→回退默认。用户看到"锁4号能恢复"只是因为默认恰好就是4号；锁其他镜头则回退初始。
+       修复：有锁定时【先】在相机空闲状态逐个候选 exact 开流，成功即用；全部失败才开默认流+自动选镜。 */
+    let realStream=null, usedSaved=false;
+    const cands=await resolveCapLensCandidates();
+    for(const c of cands){
+      try{
+        const s2=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:c.deviceId},width:{ideal:1920},height:{ideal:1080}},audio:false});
+        const tk=s2.getVideoTracks()[0];
+        const fc=(tk&&tk.getSettings)?(tk.getSettings().facingMode||''):'';
+        if(fc==='user'){ try{s2.getTracks().forEach(t=>t.stop());}catch(_){} continue; } // 前置跳过
+        realStream=s2; usedSaved=true; capCurDevId=c.deviceId; capCurDevObj=c;
+        break;
+      }catch(_){ /* 该候选失效，试下一个 */ }
+    }
+    if(!usedSaved){
+      // 无锁定，或锁定候选全失败：默认环境流 + pickWideBackCamera 自动选镜（广角优先）
+      let stream=null;
+      try{
+        stream=await openCamStream();
+        const picked=await pickWideBackCamera(stream, {w:1920,h:1440}); // V92：1440p 4:3 预览，与成片同画幅且省内存
+        if(picked && picked.getVideoTracks && picked.getVideoTracks().length) realStream=picked;
+        else realStream=await openCamStream(); // pickWideBackCamera 返回 null（stream 已被停），重建默认流
+      }catch(_){
+        try{ realStream=stream && stream.getVideoTracks().length ? stream : await openCamStream(); }
+        catch(e2){ throw e2; }
+      }
+      capCurDevId=''; capCurDevObj=null;
+    }
+    capStream = realStream; capTrack = realStream.getVideoTracks()[0];
+    try{ capImageCapture = (typeof ImageCapture!=='undefined') ? new ImageCapture(capTrack) : null; }catch(_){ capImageCapture=null; }
+    // V92：删除 applyConstraints 拉高到 4K 的逻辑——这是华为 WebView 上 4K 预览+takePhoto 双缓冲 OOM 闪退的根因。
+    // 预览已用 1440p 4:3 开流（与成片同画幅）；成片由 takePhoto 独立取 PhotoCapabilities 最高分辨率原图，画质不受影响。
+    const v=$('captureVideo'); v.srcObject=realStream; v.onclick=e=>capFocusAt(e.clientX,e.clientY);
+    await new Promise(res=>{
+      if(v.readyState>=1){ res(); } else { v.onloadedmetadata=()=>res(); setTimeout(res,2000); }
+    });
+    try{ await v.play(); }catch(_){}
+    await new Promise(r=>setTimeout(r,120));
+    initCapControls();
+    /* V86：删除底部提示文字（用户反馈干扰取景），用法说明保留在 设置→使用说明 */
+    updateCapAntiShakeBtn();
+    updateCapLensTag(); // V85：显示当前镜头编号与锁定状态
+    $('captureOverlay').classList.remove('hidden');
+    startCapGuide(); // 取景辅助线（九宫格/中心准星/检测框）
+    try{ boardReportCur(); }catch(_){} // V89：上报主手机实际在拍项，供平板校验
+  }catch(e){
+    toast('相机打开失败，请检查相机权限后重试');
+    closeCapture();
+  }finally{
+    camOpening=false; // 解锁：无论成功或失败，均释放开流锁
+  }
+}
+/* 初始化亮度（曝光补偿）调节。焦距统一为 v51 的 facingMode:'environment' 默认后置主摄 1×，
+   拍摄路径不再做任何 zoom 约束/applyConstraints（华为 WebView 一旦调用 applyConstraints({zoom})
+   会切到逻辑 2× 镜头，是此前焦距放大的根因）。 */
+function initCapControls(){
+  const caps = (capTrack && capTrack.getCapabilities) ? (capTrack.getCapabilities()||{}) : {};
+  const br=$('brightRow'), bs=$('brightSlider'), bv=$('brightVal');
+  if(caps.exposureCompensation && typeof caps.exposureCompensation.max==='number'){
+    const mn=caps.exposureCompensation.min, mx=caps.exposureCompensation.max, st=caps.exposureCompensation.step||0.1;
+    br.classList.remove('hidden');
+    bs.min=mn; bs.max=mx; bs.step=st;
+    // V80：曝光记住上次选择——不再强制 1.0。首次默认 1.0，之后用 localStorage 里上次的值，clamp 到设备范围
+    let saved=null; try{ saved=localStorage.getItem('sp_capBright'); }catch(_){}
+    let def = (saved!=null && !isNaN(parseFloat(saved))) ? parseFloat(saved) : 1.0;
+    def = Math.max(mn, Math.min(def, mx));
+    bs.value=def;
+    applyCapBright(def);
+  }else{ br.classList.add('hidden'); }
+}
+/* 亮度（曝光补偿）调节 */
+function applyCapBright(b){
+  b=parseFloat(b);
+  const bv=$('brightVal'); if(bv) bv.textContent=(b>0?'+':'')+b.toFixed(1);
+  if(capTrack){
+    try{
+      const caps=capTrack.getCapabilities?capTrack.getCapabilities():{};
+      if(caps.exposureCompensation && typeof caps.exposureCompensation.max==='number'){
+        const mn=caps.exposureCompensation.min, st=caps.exposureCompensation.step||0.1;
+        let bb=Math.min(Math.max(b, mn), caps.exposureCompensation.max);
+        bb=Math.round(bb/st)*st; // 对齐 step，避免约束因非步进值被忽略而不生效
+        Promise.resolve(capTrack.applyConstraints({advanced:[{exposureCompensation:bb}]})).catch(()=>{});
+        // V80：记住本次曝光值，下次进入拍照沿用（不回落到 1.0）；toFixed 消除 0.1 步进的浮点尾数
+        try{ localStorage.setItem('sp_capBright', bb.toFixed(3)); }catch(_){}
+      }
+    }catch(_){}
+  }
+}
+/* 点击画面聚焦：以点击点为对焦点触发一次单次对焦 + 对焦框动画；设备不支持则只显示动画 */
+function capFocusAt(clientX, clientY){
+  const v=$('captureVideo'); if(!v) return;
+  const r=v.getBoundingClientRect();
+  const f=$('capFocus');
+  f.style.left=clientX+'px'; f.style.top=clientY+'px';
+  f.classList.remove('show'); void f.offsetWidth; f.classList.add('show');
+  if(!capTrack) return;
+  let x=(clientX-r.left)/r.width, y=(clientY-r.top)/r.height;
+  x=Math.min(1,Math.max(0,x)); y=Math.min(1,Math.max(0,y));
+  try{
+    Promise.resolve(capTrack.applyConstraints({advanced:[{focusMode:'single-shot', focusPointOfInterest:[x,y]}]})).catch(()=>{});
+  }catch(_){}
+}
+/* V92 广角模式：仅在设备明确报告 zoom.min<1（支持缩小焦距=更广视野）时才下发，且下发后读回验证确实变广；
+   华为 WebView 上 zoom 能力缺失或被错误实现时一律不调用 applyConstraints，从根源避开 2×/5× 放大 bug。
+   用户主动点按才切换，默认关闭，绝不影响正常取景。 */
+let capWideOn=false;
+async function toggleWide(){
+  const btn=$('capWideBtn');
+  if(!capTrack){ toast('请先打开相机'); return; }
+  let caps={}; try{ caps=capTrack.getCapabilities?capTrack.getCapabilities():{}; }catch(_){}
+  const z=caps.zoom;
+  // 不支持 zoom 或不支持 <1 的广角：安全降级，绝不下发约束
+  if(!z || typeof z.min!=='number' || z.min>=0.99){ toast('当前镜头不支持广角调节，已保持原视野'); return; }
+  try{
+    if(!capWideOn){
+      const target=Math.max(z.min, 0.7); // 轻微广角：优先 0.7，但不低于设备下限
+      await capTrack.applyConstraints({advanced:[{zoom:target}]});
+      await new Promise(r=>setTimeout(r,150));
+      const actual=(capTrack.getSettings&&capTrack.getSettings().zoom);
+      if(typeof actual!=='number' || actual>=0.99){ // 验证失败：设备没真正变广，立即回退，避免误判
+        try{ await capTrack.applyConstraints({advanced:[{zoom:1}]}); }catch(_){}
+        toast('广角未生效，已恢复原视野'); return;
+      }
+      capWideOn=true;
+      if(btn){ btn.textContent='🔭 广角✓'; btn.classList.add('active'); }
+      toast('已开启广角（'+actual.toFixed(2)+'×），视野更宽');
+    }else{
+      await capTrack.applyConstraints({advanced:[{zoom:1}]});
+      capWideOn=false;
+      if(btn){ btn.textContent='🔭 广角'; btn.classList.remove('active'); }
+      toast('已关闭广角，恢复标准视野');
+    }
+  }catch(_){
+    try{ await capTrack.applyConstraints({advanced:[{zoom:1}]}); }catch(e2){}
+    capWideOn=false;
+    if(btn){ btn.textContent='🔭 广角'; btn.classList.remove('active'); }
+    toast('广角调节失败，已恢复原视野');
+  }
+}
+function setCapBusy(b){
+  const ld=$('capLoading'); if(ld) ld.classList.toggle('hidden', !b);
+  const sh=$('btnCaptureShoot'); if(sh){ sh.disabled=b; sh.style.opacity=b?'0.5':'1'; }
+}
+/* V91 恢复旧版取景辅助线：仅九宫格三分线 + 中心准星 + 中心参考框常驻，纯 CSS，不取帧、不检测、不提示。
+   拍照保持相机原图原位置，不再有「拍后自动居中」或实时检测框干扰判断。 */
+function startCapGuide(){
+  const g=$('capGuide'); if(!g) return;
+  if(settings.capGuide===false){ g.classList.add('hidden'); return; }
+  g.classList.remove('hidden');
+}
+function stopCapGuide(){
+  const g=$('capGuide'); if(g) g.classList.add('hidden');
+}
+function updateCapAntiShakeBtn(){ const b=$('capAntiShakeBtn'); if(!b)return; const on=!!settings.antiShake; b.textContent='🛡 防抖 '+(on?'开':'关'); b.classList.toggle('active',on); }
+function toggleCapAntiShake(){ settings.antiShake=!settings.antiShake; setMeta('settings',settings).catch(()=>{}); updateCapAntiShakeBtn(); toast(settings.antiShake?'防抖连拍已开启（多拍几张挑最清晰，略慢）':'防抖已关（单张快拍，手稳时用）'); }
+function closeCapture(){
+  stopCapGuide(); // v69 关闭辅助线计时器
+  capWideOn=false; const _wb=$('capWideBtn'); if(_wb){ _wb.textContent='🔭 广角'; _wb.classList.remove('active'); } // V92：关闭相机重置广角状态
+  $('captureOverlay').classList.add('hidden');
+  setCapBusy(false);
+  releaseAllCameras(); // 闭环：释放所有摄像头流（含拍照流），与开环前清场一致
+  capBusy=false;
+  boardCurIndex=-1;
+  try{ boardReportCur(); }catch(_){} // V89：告知平板主手机已退出拍摄页
+}
+/* v60：取消广角/1× 镜头切换功能（用户要求）。焦距统一使用 v51 的 facingMode:'environment' 默认主摄 1×，拍摄路径不再有任何 zoom 约束/切换逻辑。 */
+async function captureShot(){
+  if(capBusy || !capStream || !capTrack) return;
+  capBusy=true; setCapBusy(true);
+  const v=$('captureVideo');
+  // 轮询等待视频真正就绪（readyState≥2 且画面尺寸有效 videoWidth>0），最多约 1000ms，避免截到黑屏
+  let _waited=0;
+  while(v && (v.readyState<2 || v.videoWidth<=0) && _waited<1000){
+    await new Promise(r=>setTimeout(r,100));
+    _waited+=100;
+  }
+  try{
+    let blob=null, tag='';
+    if(settings.antiShake){
+      blob = await captureBurstBest(); tag='（防抖连拍选优）';   // 连拍挑最清晰帧
+    }
+    if(!blob){
+      blob = await captureSingle();                              // 高清单张（含 canvas 兜底）
+    }
+    if(!blob) throw new Error('无图像');
+    closeCapture();
+    await saveCaptured(blob, capKind, capId, capAngle);
+    toast('已保存高清照片'+tag);
+  }catch(e){
+    toast('拍照失败：'+(e&&e.message||e&&e.name||''));
+    capBusy=false; setCapBusy(false); // 失败不关闭，允许重试
+  }
+}
+/* 单张高清拍照：takePhoto 取最高分辨率，黑图/失败回退 canvas 截帧 */
+async function captureSingle(){
+  const v=$('captureVideo');
+  let blob=null;
+  try{
+    if(capImageCapture && capImageCapture.takePhoto){
+      try{
+        // v66：优先用照片能力里的最大分辨率拍照（独立于预览流，可达 4K 超清），失败再无参降级
+        let opts=null;
+        try{
+          if(capImageCapture.getPhotoCapabilities){
+            const pc=await capImageCapture.getPhotoCapabilities();
+            if(pc.imageWidth && typeof pc.imageWidth.max==='number' && pc.imageWidth.max>=640){
+              const w=Math.min(pc.imageWidth.max,4096);
+              const h=Math.min((pc.imageHeight&&pc.imageHeight.max)||Math.round(w*3/4),4096);
+              opts={imageWidth:w, imageHeight:h};
+            }
+          }
+        }catch(_){ opts=null; }
+        blob = opts ? await capImageCapture.takePhoto(opts) : await capImageCapture.takePhoto();
+      }catch(_){ blob=null; }
+      if(!blob || blob.size < 8000) blob=null; // 取回空图/黑图则放弃，走兜底
+    }
+    if(!blob){
+      const w=v.videoWidth||1920, h=v.videoHeight||1080;
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+      if(!v.videoWidth){ throw new Error('画面未就绪'); } // 防止 videoWidth 为 0 时画黑图
+      ctx.drawImage(v,0,0,w,h);
+      blob = await new Promise(r=>c.toBlob(r,'image/jpeg',settings.quality||0.92));
+    }
+  }catch(_){ blob=null; }
+  return blob;
+}
+/* 防抖连拍选优：连拍多张，按灰度拉普拉斯方差挑“最清晰/最稳”的一张保存（类似实况选最佳帧）。
+   解决手抖/按下瞬间模糊；静态产品照场景效果最佳。使用 takePhoto 保持高分辨率。 */
+async function captureBurstBest(){
+  const N=2, GAP=160; // 连拍张数 / 张间隔(ms)：减为 2 张以显著降低拍照耗时（原 3 张约多 1 秒），仍能挑掉手抖模糊帧
+  const shots=[];
+  for(let i=0;i<N;i++){
+    const b=await captureSingle();
+    if(b) shots.push(b);
+    if(i<N-1) await new Promise(r=>setTimeout(r,GAP));
+  }
+  if(shots.length===0) return null;
+  if(shots.length===1) return shots[0];
+  let best=shots[0], bestScore=-1;
+  for(const b of shots){
+    const s=await sharpnessScore(b);
+    if(s>bestScore){ bestScore=s; best=b; }
+  }
+  return best;
+}
+/* 清晰度评分：灰度化后 4 邻域拉普拉斯绝对值的方差，越大越清晰（边缘越锐利） */
+async function sharpnessScore(blob){
+  try{
+    if(typeof createImageBitmap!=='function') return 0;
+    // V92：在解码阶段就把 4K 图缩到 256px，避免完整解码 4096×3072 占用数十 MB 触发 OOM 闪退
+    const W=256;
+    let bmp=null;
+    try{ bmp=await createImageBitmap(blob,{resizeWidth:W,resizeQuality:'low'}); }
+    catch(_){ try{ bmp=await createImageBitmap(blob); }catch(e2){ return 0; } }
+    const H=Math.max(1,Math.round(W*bmp.height/bmp.width));
+    const c=document.createElement('canvas'); c.width=W; c.height=H;
+    const cx=c.getContext('2d'); cx.drawImage(bmp,0,0,W,H); if(bmp.close) bmp.close();
+    const img=cx.getImageData(0,0,W,H), d=img.data;
+    for(let i=0;i<d.length;i+=4){ const g=(d[i]*299+d[i+1]*587+d[i+2]*114+500)/1000; d[i]=d[i+1]=d[i+2]=g; }
+    let sum=0, cnt=0; const arr=new Float32Array((W-2)*(H-2)); let k=0;
+    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+      const idx=(y*W+x)*4, p=d[idx];
+      const l=Math.abs(4*p - d[((y-1)*W+x)*4] - d[((y+1)*W+x)*4] - d[(y*W+x-1)*4] - d[(y*W+x+1)*4]);
+      arr[k++]=l; sum+=l; cnt++;
+    }
+    const mean=sum/cnt; let v=0; for(let i=0;i<cnt;i++){ const dd=arr[i]-mean; v+=dd*dd; }
+    return v/cnt;
+  }catch(_){ return 0; }
+}
+
+function finishSetAndExit(){ toast('套装已保存'); go('home'); }
+
+// 注：拍摄已改为 App 内相机流（openCapture + ImageCapture.takePhoto）取摄像头最高分辨率原图；原 systemCamera（调系统相机）已停用。
+/* v67 自动白平衡（白点法）：按画面最亮处（白底/高光）拉齐 R/G/B 三通道白点，
+   纠正暖光导致的整体偏红/偏黄——金属银灰还原为中性冷灰、白底保持纯白，更接近标准产品图效果。 */
+/* ===== v69：白底静物主体检测 + 自动统一占比裁切 =====
+   思路：白底/浅灰阴影判为背景，其余像素为「主体」；用 0.5%/99.5% 分位滤掉孤立噪点得到产品边界框，
+   再按目标占比算出 4:3 裁切窗口，使产品居中且占画面固定比例。全程纯 canvas，不碰相机 API。 */
+function detectSubjectBox(ctx,w,h){
+  try{
+    const d=ctx.getImageData(0,0,w,h).data;
+    const hx=new Uint32Array(w), hy=new Uint32Array(h);
+    let total=0;
+    for(let y=0;y<h;y++){
+      for(let x=0;x<w;x++){
+        const i=(y*w+x)*4, r=d[i], g=d[i+1], b=d[i+2];
+        const mx=Math.max(r,g,b), mn=Math.min(r,g,b), diff=mx-mn;
+        const isBg=(mn>198 && diff<34) || (mn>176 && diff<26); // 纯白 + 浅灰阴影都算背景
+        if(!isBg){ hx[x]++; hy[y]++; total++; }
+      }
+    }
+    if(total < w*h*0.0015) return null; // 几乎无主体（全白）→ 交给兜底
+    function bounds(hist,n){
+      let cum=0, lo=-1, hi=-1;
+      const cutLo=total*0.005, cutHi=total*0.995;
+      for(let i=0;i<n;i++){ cum+=hist[i]; if(lo<0 && cum>=cutLo) lo=i; if(hi<0 && cum>=cutHi){ hi=i; break; } }
+      if(lo<0) lo=0; if(hi<0) hi=n-1;
+      return [lo,hi];
+    }
+    const bx=bounds(hx,w), by=bounds(hy,h);
+    const bw=(bx[1]-bx[0]+1)/w, bh=(by[1]-by[0]+1)/h;
+    if(bw<0.02 || bh<0.02) return null;      // 主体过小/异常
+    if(bw>0.97 && bh>0.97) return null;      // 几乎全非白 → 非白底场景，不裁
+    return { x1:bx[0]/w, y1:by[0]/h, x2:(bx[1]+1)/w, y2:(by[1]+1)/h };
+  }catch(_){ return null; }
+}
+function detectSubjectBoxFromImage(img,sw,sh){
+  try{
+    const k=Math.min(1, 320/Math.max(sw,sh));
+    const w=Math.max(1,Math.round(sw*k)), h=Math.max(1,Math.round(sh*k));
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    const cx=c.getContext('2d',{willReadFrequently:true});
+    cx.drawImage(img,0,0,w,h);
+    return detectSubjectBox(cx,w,h);
+  }catch(_){ return null; }
+}
+/* V82 由归一化主体框算 4:3 裁切窗口：产品最长边占 fit。
+   关键变化：窗口不再 clamp 到原图内——高机位拍摄时产品常偏画面下方，若把窗口夹回图内产品就无法真正居中。
+   允许窗口越界，越出原图的部分在 compress() 里填白底（白底静物场景完全合理），产品中心即成片中心。
+   W/H 仍限制不超过原图，避免产品占比被稀释太多。 */
+function smartCropWindow(sw,sh,box,fit,TARGET){
+  const bw=(box.x2-box.x1)*sw, bh=(box.y2-box.y1)*sh;
+  const bcx=(box.x1+box.x2)/2*sw, bcy=(box.y1+box.y2)/2*sh;
+  let W=Math.max(bw, bh*TARGET)/fit, H=W/TARGET;
+  if(W>sw){ W=sw; H=W/TARGET; }
+  if(H>sh){ H=sh; W=H*TARGET; }
+  W=Math.max(1,Math.round(W)); H=Math.max(1,Math.round(H));
+  const sx=Math.round(bcx-W/2), sy=Math.round(bcy-H/2); // V82：允许负值/越界，越界部分由白底补齐
+  return {sx,sy,cw:W,ch:H};
+}
+function autoWhiteBalance(ctx, w, h){
+  try{
+    const d=ctx.getImageData(0,0,w,h), p=d.data;
+    const hR=new Uint32Array(256), hG=new Uint32Array(256), hB=new Uint32Array(256);
+    let n=0;
+    for(let i=0;i<p.length;i+=16){ hR[p[i]]++; hG[p[i+1]]++; hB[p[i+2]]++; n++; } // 1/4 采样建直方图
+    if(!n) return;
+    const cut=Math.max(1,Math.round(n*0.01)); // 取最亮 1% 像素作为白点
+    function wp(hs){ let c=0; for(let v=255;v>=0;v--){ c+=hs[v]; if(c>=cut) return v; } return 255; }
+    const wr=wp(hR), wg=wp(hG), wb=wp(hB);
+    if(wr<10||wg<10||wb<10) return; // 近乎全黑不处理
+    const target=Math.max(wr,wg,wb);
+    const cl=k=>Math.max(0.7,Math.min(1.4,k)); // 单通道校正幅度限制，防过校正
+    const R=cl(target/wr), G=cl(target/wg), B=cl(target/wb);
+    if(Math.abs(R-1)<0.02 && Math.abs(G-1)<0.02 && Math.abs(B-1)<0.02) return; // 色偏可忽略
+    for(let i=0;i<p.length;i+=4){
+      p[i]=Math.min(255,p[i]*R); p[i+1]=Math.min(255,p[i+1]*G); p[i+2]=Math.min(255,p[i+2]*B);
+    }
+    ctx.putImageData(d,0,0);
+  }catch(_){}
+}
+
+function compress(blob,maxSize,quality,enhance){
+  /* V91 恢复相机原图直出：默认既不缩放也不增强时，直接原样返回 ImageCapture.takePhoto() 的原始 blob，
+     像素、位置、构图、色彩完全保留相机输出，不经过任何 canvas 重绘/平移/拉伸。
+     仅当用户显式开启「照片增强」或设置最长边缩小时，才走 canvas 等比处理（绝不做居中/平移/裁切产品）。 */
+  if(!enhance && !(maxSize>0)) return Promise.resolve(blob);
+  return new Promise((res,rej)=>{
+    const img=new Image(); const url=URL.createObjectURL(blob);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const sw=img.naturalWidth||img.width, sh=img.naturalHeight||img.height;
+      // 输出尺寸：最长边仅在用户显式设置时等比缩小，绝不拉伸、不平移、不裁切
+      let w=sw, h=sh;
+      if(maxSize && maxSize>0){ const m=Math.max(w,h); if(m>maxSize){ const k=maxSize/m; w=Math.round(w*k); h=Math.round(h*k); } }
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d');
+      if(enhance) ctx.filter='brightness(1.12) contrast(1.12) saturate(1.05)';
+      ctx.drawImage(img,0,0,w,h); // 等比贴合整张原图，1:1 保持产品原位置/形状
+      ctx.filter='none';
+      if(enhance) autoWhiteBalance(ctx, w, h); // 仅增强开启时做白平衡
+      c.toBlob(b=> b?res(b):rej(new Error('compress fail')), 'image/jpeg', quality);
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); res(blob); };
+    img.src=url;
+  });
+}
+
+/* V92 生成轻量缩略图（最长边 480px，JPEG 0.72）：小窗/list 用它，避免大原图 objectURL 在华为 WebView 解码慢导致黑屏。失败返回 null，调用方回退原图。 */
+function makeThumb(blob){
+  return new Promise((res)=>{
+    try{
+      if(typeof createImageBitmap==='function'){
+        createImageBitmap(blob,{resizeWidth:480,resizeQuality:'medium'}).then(bmp=>{
+          try{
+            const W=bmp.width, H=bmp.height;
+            const c=document.createElement('canvas'); c.width=W; c.height=H;
+            c.getContext('2d').drawImage(bmp,0,0,W,H);
+            if(bmp.close) bmp.close();
+            c.toBlob(b=>res(b||null),'image/jpeg',0.72);
+          }catch(_){ res(null); }
+        }).catch(()=>res(null));
+        return;
+      }
+      const img=new Image(), url=URL.createObjectURL(blob);
+      img.onload=()=>{ URL.revokeObjectURL(url);
+        try{ const k=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));
+          const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.naturalWidth*k)); c.height=Math.max(1,Math.round(img.naturalHeight*k));
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          c.toBlob(b=>res(b||null),'image/jpeg',0.72);
+        }catch(_){ res(null); }
+      };
+      img.onerror=()=>{ URL.revokeObjectURL(url); res(null); };
+      img.src=url;
+    }catch(_){ res(null); }
+  });
+}
+
+/* ---- 全屏预览 ---- */
+function openLightbox(id){ const p=photos[id]; if(!p)return; lbId=id; const img=$('lightboxImg'); img.src=urlOf(p.blob); img.style.transform=''; lbScale=1; lbX=0; lbY=0; lbPointers.clear(); $('lbStage').classList.remove('zoomed'); const lz=$('lbZoomLabel'); if(lz) lz.textContent='1.0×'; $('lightbox').classList.remove('hidden'); }
+function closeLightbox(){ $('lightbox').classList.add('hidden'); lbId=null; }
+/* 灯箱缩放：双击/双指捏合/±按钮放大，拖拽平移，便于确认照片细节 */
+function lbApply(){ const img=$('lightboxImg'); if(!img)return; img.style.transform='translate('+lbX+'px,'+lbY+'px) scale('+lbScale+')'; const st=$('lbStage'); if(st) st.classList.toggle('zoomed',lbScale>1); }
+function lbReset(){ lbScale=1; lbX=0; lbY=0; lbApply(); const lz=$('lbZoomLabel'); if(lz) lz.textContent='1.0×'; }
+function lbZoomAbs(ns,px,py){ ns=Math.min(6,Math.max(1,ns)); const img=$('lightboxImg'); if(!img)return; const r=img.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2; const dx=px-cx, dy=py-cy; lbX=dx*(1-ns/lbScale)+lbX*(ns/lbScale); lbY=dy*(1-ns/lbScale)+lbY*(ns/lbScale); lbScale=ns; lbApply(); const lz=$('lbZoomLabel'); if(lz) lz.textContent=lbScale.toFixed(1)+'×'; }
+function lbZoomAt(f,px,py){ lbZoomAbs(lbScale*f,px,py); }
+function lbZoomBtn(f){ lbZoomAt(f, window.innerWidth/2, window.innerHeight/2); }
+function lbDbl(e){ if(lbScale>1){ lbReset(); } else { lbZoomAt(2.5, e.clientX, e.clientY); } }
+function lbWheel(e){ e.preventDefault(); lbZoomAt(e.deltaY<0?1.15:0.87, e.clientX, e.clientY); }
+function lbPointerDown(e){ lbPointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(lbPointers.size===1){ lbPanX=e.clientX; lbPanY=e.clientY; } else if(lbPointers.size===2){ const p=[...lbPointers.values()]; lbPinchDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); lbPinchScale=lbScale; } }
+function lbPointerMove(e){ if(lbPointers.has(e.pointerId)) lbPointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(lbPointers.size===2){ const p=[...lbPointers.values()]; const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); const mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}; lbZoomAbs(lbPinchScale*(d/lbPinchDist), mid.x, mid.y); return; } if(lbScale>1 && lbPointers.size===1 && e.buttons){ lbX+=e.clientX-lbPanX; lbY+=e.clientY-lbPanY; lbPanX=e.clientX; lbPanY=e.clientY; lbApply(); } }
+function lbPointerUp(e){ lbPanX=e.clientX; lbPanY=e.clientY; lbPointers.delete(e.pointerId); }
+async function delLightbox(){
+  if(!lbId) return;
+  const id=lbId; lbId=null; $('lightbox').classList.add('hidden');
+  if(photos[id]){ await delPhoto(id); delete photos[id]; refreshCur(); }
+}
+
+/* ================= 导入（套装AS / 单品AS / 套装名称 / 单品名称） ================= */
+async function onFilePicked(input){
+  const f=input.files&&input.files[0]; if(!f)return;
+  try{ await ensureXLSX(); }catch(e){ toast('表格组件加载失败，请检查网络后重试'); return; }
+  try{
+    const buf=await f.arrayBuffer();
+    const wb=XLSX.read(buf,{type:'array'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+    if(!rows.length) throw new Error('空文件');
+    parseRows(rows);
+  }catch(e){ toast('解析失败：'+e.message); console.error(e); }
+}
+/* ===== V74：表格列识别（表头关键词 + 数据特征双重判定）=====
+   核心依据：套装 AS 号在同一套装的多行里重复出现（唯一值率低），单品 AS 号几乎每行唯一（唯一值率高）。
+   比只猜表头文字可靠，兼容「套装 / 套装名 / 单品 / 单品名」等各种列顺序与命名，
+   修复旧版把「单品名称」误认成单品号、或表头无 AS 字样导致第一行数据被当成表头的问题。 */
+const ID_KW   = /(AS|料号|编号|编码|货号|CODE|NO\.?|号)/i;
+const SET_KW  = /(套装|套件|主件|成品|整机|母件|SET|KIT|BUNDLE|PARENT|GROUP)/i;
+const ITEM_KW = /(单品|子件|零件|组件|明细|子料|子项|ITEM|SUB|COMPONENT|CHILD|PART|DETAIL)/i;
+const NAME_KW = /(名称|品名|名字|描述|备注|NAME|DESC|REMARK)/i;
+function isNameCol(h){ return NAME_KW.test(h) && !ID_KW.test(h); }
+function colStat(data, ci){
+  const vals=data.map(r=>String(r[ci]??'').trim()).filter(Boolean);
+  const n=vals.length, uniq=new Set(vals).size;
+  const idish=vals.filter(v=>/^[A-Za-z0-9]/.test(v) && !/[\u4e00-\u9fa5]/.test(v)).length; // 以字母数字开头且不含汉字＝编码型（允许逗号/换行分隔的一格多件）
+  return { n, uniq, ratio:n?uniq/n:1, idRate:n?idish/n:0 };
+}
+function guessColumns(headers, data){
+  const cand=headers.map((h,i)=>({ i, h:String(h).toUpperCase(), st:colStat(data,i), name:isNameCol(String(h)) }));
+  let pool=cand.filter(c=>!c.name && c.st.n>0 && c.st.idRate>=0.6);
+  if(!pool.length) pool=cand.filter(c=>!c.name && c.st.n>0);
+  const setScore =c=>(SET_KW.test(c.h)?120:0)+(ID_KW.test(c.h)?30:0)+(1-c.st.ratio)*90-(ITEM_KW.test(c.h)?150:0);
+  const itemScore=c=>(ITEM_KW.test(c.h)?120:0)+(ID_KW.test(c.h)?30:0)+c.st.ratio*90-(SET_KW.test(c.h)?150:0);
+  let colSetAs=-1, colItemAs=-1;
+  if(pool.length){
+    colSetAs=[...pool].sort((a,b)=>setScore(b)-setScore(a))[0].i;
+    const ib=[...pool].filter(c=>c.i!==colSetAs).sort((a,b)=>itemScore(b)-itemScore(a))[0];
+    colItemAs=ib?ib.i:-1;
+  }
+  if(colSetAs<0) colSetAs=0;
+  const nameCols=cand.filter(c=>NAME_KW.test(c.h));
+  let colSetName =(nameCols.find(c=>SET_KW.test(c.h))||{}).i ?? -1;
+  let colItemName=(nameCols.find(c=>ITEM_KW.test(c.h))||{}).i ?? -1;
+  if(colSetName<0 && nameCols.length) colSetName=nameCols[0].i;
+  if(colItemName<0){ const rest=nameCols.find(c=>c.i!==colSetName); colItemName=rest?rest.i:-1; }
+  return {colSetAs,colItemAs,colSetName,colItemName};
+}
+/* 预览与正式导入共用同一套分组逻辑，避免两处口径不一致。
+   支持「一行一个单品」和「一行一个套装、单品号在同一格用逗号/顿号/分号/换行分隔」两种表结构。 */
+function splitItemVals(v){
+  return String(v).split(/[,，、;；\n\r]+|\s{2,}/).map(x=>x.trim()).filter(Boolean);
+}
+function buildSetsFromRows(rows,cSA,cIA,cSN,cIN){
+  const setsOut=[]; let curSet=null; const setSeen={}, itemSeen={};
+  for(const r of rows){
+    const sAs=String(r[cSA]??'').trim();
+    const iAs=cIA>=0?String(r[cIA]??'').trim():'';
+    const sName=cSN>=0?String(r[cSN]??'').trim():'';
+    const iName=cIN>=0?String(r[cIN]??'').trim():'';
+    if(sAs){
+      if(!setSeen[sAs]){ const st={asNo:sAs,name:sName,items:[]}; setsOut.push(st); setSeen[sAs]=st; }
+      curSet=setSeen[sAs];
+      if(sName && !curSet.name) curSet.name=sName;
+    }
+    if(iAs){
+      if(!curSet){ curSet={asNo:'',name:'',items:[]}; setsOut.push(curSet); }
+      const codes=splitItemVals(iAs);                 // 一格多件单品时自动拆成多件
+      const names=cIN>=0?splitItemVals(iName):[];
+      codes.forEach((code,idx)=>{
+        const ik=curSet.asNo+'|'+code;
+        if(!itemSeen[ik]){ curSet.items.push({ asNo:code, name:(names.length===codes.length?names[idx]:(codes.length===1?iName:'')) }); itemSeen[ik]=true; }
+      });
+    }
+  }
+  return setsOut;
+}
+function parseRows(rows){
+  // 表头行：前 20 行中表头关键词命中最多的行；无关键词时兜底第一行非空行
+  const HKW=/(套装|单品|子件|零件|名称|品名|NAME|AS|料号|编号|编码|货号|SET|ITEM|CODE)/i;
+  let hdrIdx=-1, best=0;
+  for(let i=0;i<Math.min(20,rows.length);i++){
+    const cells=rows[i].map(c=>String(c));
+    if(!cells.join('').trim()) continue;
+    let sc=0; for(const c of cells) if(HKW.test(c)) sc++;
+    if(sc>best){ best=sc; hdrIdx=i; }
+  }
+  if(hdrIdx<0) hdrIdx=rows.findIndex(r=>r.some(c=>String(c).trim()!=''));
+  if(hdrIdx<0){ toast('未找到表头行'); return; }
+  const headers=rows[hdrIdx].map(String);
+  const data=rows.slice(hdrIdx+1).filter(r=>r.some(c=>String(c).trim()!=''));
+  const g=guessColumns(headers,data);
+  pendingImport={ rows:data, headers, ...g };
+  const fill=(sel,def,allowNone)=>{ sel.innerHTML=''; if(allowNone){ const o=document.createElement('option'); o.value=-1; o.textContent='无（不导入）'; o.selected=(def<0); sel.appendChild(o); } headers.forEach((h,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=(h||('列'+(i+1)))+' (第'+i+'列)'; o.selected=(i===def); sel.appendChild(o); }); };
+  fill($('colSetAs'),g.colSetAs); fill($('colItemAs'),g.colItemAs,true); fill($('colSetName'),g.colSetName,true); fill($('colItemName'),g.colItemName,true);
+  const mode=$('importMode'); if(mode) mode.value='replace';
+  $('mappingPanel').classList.remove('hidden');
+  $('previewHint').textContent=`共读取 ${data.length} 行数据；表头：${headers.join(' / ')}`;
+  renderPreview();
+  go('import');
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function renderPreview(){
+  if(!pendingImport)return;
+  const {rows,headers}=pendingImport;
+  const gi=id=>{ const el=$(id); return el?Number(el.value):-1; };
+  const cSA=gi('colSetAs'), cIA=gi('colItemAs'), cSN=gi('colSetName'), cIN=gi('colItemName');
+  let html='<table><tr><th>#</th>'+headers.map(h=>'<th>'+escHtml(h)+'</th>').join('')+'</tr>';
+  for(let i=0;i<Math.min(5,rows.length);i++) html+='<tr><td>'+(i+1)+'</td>'+rows[i].map(c=>'<td>'+escHtml(c)+'</td>').join('')+'</tr>';
+  html+='</table>'; $('previewBox').innerHTML=html;
+  const parsed=buildSetsFromRows(rows,cSA,cIA,cSN,cIN);
+  const setN=parsed.length, itemN=parsed.reduce((a,s)=>a+s.items.length,0);
+  const avg=setN?(itemN/setN).toFixed(1):'0';
+  let out='<div>预计导入：<b style="font-size:16px;color:var(--accent)">'+setN+'</b> 个套装 / <b style="font-size:16px;color:var(--accent)">'+itemN+'</b> 件单品 <span style="color:var(--muted)">（平均每套 '+avg+' 件）</span></div>';
+  const warns=[];
+  if(cIA<0) warns.push('未选择「单品 AS 号」列 → 将不会导入任何单品');
+  if(cSA>=0 && cSA===cIA) warns.push('套装号与单品号选了同一列');
+  if(cIA>=0 && cSA!==cIA && itemN<setN) warns.push('单品数('+itemN+')少于套装数('+setN+') → 列对应关系很可能选反了');
+  if(cIA>=0 && itemN===0) warns.push('未解析到任何单品');
+  if(cIA>=0 && setN>1 && itemN/setN<1.5) warns.push('平均每套不足 1.5 件单品 → 若原表是「一行一个套装」，请确认单品号是否都在同一列（多个单品请用逗号/换行分隔）');
+  if(warns.length){
+    out+='<div style="margin-top:6px;color:#f59e0b;font-weight:700;">⚠️ '+warns.map(escHtml).join('；')+'</div>';
+    out+='<div style="color:var(--muted);font-size:12px;">请在上方 4 个下拉框调整，直到数字符合预期（一套通常含 3~10 件单品）。</div>';
+  }else{
+    out+='<div style="margin-top:6px;color:#4ade80;">✅ 分组正常，可确认导入</div>';
+  }
+  out+='<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);">';
+  out+=parsed.slice(0,3).map(s=>'<div><b style="color:var(--fg,#e2e8f0)">'+escHtml(s.asNo||'(空)')+'</b>（'+s.items.length+' 件）：'+escHtml(s.items.slice(0,10).map(it=>it.asNo).join('、')||'无')+(s.items.length>10?' …':'')+'</div>').join('');
+  if(parsed.length>3) out+='<div>… 其余 '+(parsed.length-3)+' 个套装</div>';
+  out+='</div>';
+  const box=$('previewResult'); if(box) box.innerHTML=out;
+  const btn=$('btnDoImport'); if(btn){ btn.textContent=warns.length?'⚠️ 仍要导入':'确认导入'; btn.style.background=warns.length?'#b45309':''; }
+}
+/* 重导前把已拍照片按 AS 号留档，替换清单后按新 id 重新挂上（尽力而为，匹配不上的原照片仍留在库中） */
+function snapshotPhotoMap(oldSets){
+  const map={};
+  for(const s of oldSets){
+    for(const a of ANGLES){
+      const p=photos[s.id+'#ov_'+a.k]; if(p) map['S|'+s.asNo+'|'+a.k]=p;
+      for(const it of (s.items||[])){ const p2=photos[it.id+'#'+a.k]; if(p2) map['I|'+s.asNo+'|'+it.asNo+'|'+a.k]=p2; }
+    }
+  }
+  return map;
+}
+async function relinkPhotos(map,newSets){
+  let n=0; const used=[];
+  for(const st of newSets){
+    for(const a of ANGLES){
+      const p=map['S|'+st.asNo+'|'+a.k];
+      if(p){ const np=Object.assign({},p,{id:st.id+'#ov_'+a.k,setId:st.id}); delete np.itemId; await putPhoto(np); used.push(p.id); n++; }
+    }
+    for(const it of st.items){
+      for(const a of ANGLES){
+        const p=map['I|'+st.asNo+'|'+it.asNo+'|'+a.k];
+        if(p){ await putPhoto(Object.assign({},p,{id:it.id+'#'+a.k,setId:st.id,itemId:it.id})); used.push(p.id); n++; }
+      }
+    }
+  }
+  // 删除已重新挂载的旧键，避免照片总数翻倍；未能匹配的旧照片原地保留（防丢，可通过备份导出查看）
+  for(const oldId of used){ try{ await reqAsPromise(tx('photos','readwrite').delete(oldId)); }catch(_){} }
+  return n;
+}
+async function doImport(){
+  if(!pendingImport){ toast('请先上传文件'); return; }
+  const gi=id=>{ const el=$(id); return el?Number(el.value):-1; };
+  const cSA=gi('colSetAs'), cIA=gi('colItemAs'), cSN=gi('colSetName'), cIN=gi('colItemName');
+  const {rows}=pendingImport;
+  const setsOut=buildSetsFromRows(rows,cSA,cIA,cSN,cIN);
+  if(!setsOut.length){ toast('没有解析到任何套装，请检查列对应关系'); return; }
+  const itemN=setsOut.reduce((a,s)=>a+s.items.length,0);
+  const modeEl=$('importMode'); const replace=(modeEl?modeEl.value:'replace')==='replace';
+  const existing=await loadSets();
+  let photoMap={};
+  if(replace && existing.length) photoMap=snapshotPhotoMap(existing);
+  const base=replace?0:(existing.length?Math.max(...existing.map(s=>s.order))+1:0);
+  setsOut.forEach((st,i)=>{ st.id='set_'+Date.now()+'_'+i+'_'+Math.random().toString(36).slice(2,6); st.order=base+i; if(!st.asNo) st.asNo='AS-'+pad(i+1); st.items.forEach((it,j)=>{ it.id=st.id+'_i'+j; it.order=j; if(!it.asNo) it.asNo=st.asNo+'-'+(j+1); }); });
+  let kept=0;
+  if(replace && existing.length){
+    await new Promise((res,rej)=>{ const rq=tx('sets','readwrite').clear(); rq.onsuccess=()=>res(); rq.onerror=()=>rej(rq.error); });
+    await putSets(setsOut);
+    kept=await relinkPhotos(photoMap,setsOut);
+  }else{
+    await putSets(setsOut);
+  }
+  sets=await loadSets(); photos={}; const all=await allPhotos(); for(const p of all) photos[p.id]=p;
+  renderStats();
+  toast((replace&&existing.length?'已替换导入 ':'成功导入 ')+setsOut.length+' 个套装、'+itemN+' 件单品'+((replace&&kept)?'（保留 '+kept+' 张已拍照片）':''));
+  pendingImport=null; $('mappingPanel').classList.add('hidden'); $('fileInput').value='';
+  go('home'); renderSetList();
+  checkSyncGuard();
+  if(autoSyncEnabled && LOCAL_APP){ syncToFolder(true).catch(()=>{}); }
+}
+function cancelImport(){ pendingImport=null; $('mappingPanel').classList.add('hidden'); $('fileInput').value=''; }
+
+async function loadSample(){
+  const n=6; const out=[];
+  const names=['无线充电套装','智能音箱套装','安防摄像头套装','车载支架套装','桌面收纳套装','游戏外设套装'];
+  const itemNames=[['充电器','数据线','说明书'],['音箱','电源','支架'],['摄像头','电源','支架','网线'],['支架','底座','螺丝包'],['收纳盒','隔板','标签'],['鼠标','垫','接收器']];
+  for(let i=1;i<=n;i++){
+    const items=itemNames[i-1].map((nm,j)=>({ id:'it_s'+i+'_'+j, asNo:'AS-'+pad(i)+'-'+j, name:nm, order:j }));
+    out.push({ id:'sample_set_'+i, asNo:'AS-'+pad(i), name:names[i-1], order:i-1, items });
+  }
+  await putSets(out); sets=await loadSets();
+  toast('已生成 '+n+' 个示例套装（含单品）'); renderSetList();
+  checkSyncGuard();
+  if(autoSyncEnabled && LOCAL_APP){ syncToFolder(true).catch(()=>{}); }
+}
+
+/* ================= 导出 ================= */
+async function renderExport(){
+  const total=await countPhotos();
+  let bytes=0; for(const k in photos) if(photos[k].blob) bytes+=photos[k].blob.size;
+  $('exportInfo').innerHTML=`已存储 <b>${total}</b> 张照片，约 ${fmtSize(bytes)}。<br/>${sets.length? '共 '+sets.length+' 个套装、'+sets.reduce((a,s)=>a+(s.items||[]).length,0)+' 件单品。':''}`;
+  // 安卓 APK 导出落点提示（网页版走浏览器下载，无需提示）
+  const ph=$('expPathHint');
+  if(ph){ ph.innerHTML = LOCAL_APP
+    ? '安卓导出位置：文件管理器 → <b>Android/data/com.example.setphoto/files/Download/产品拍摄套件归档</b>（或在系统“下载”里找“产品拍摄套件归档”文件夹）。'
+    : '网页版导出会保存到浏览器的下载目录。'; }
+  // 实时同步面板仅安卓 APK 显示（网页版无文件夹写入权限）
+  const sp=$('syncPanel'); if(sp) sp.style.display = LOCAL_APP ? '' : 'none';
+}
+function rangeSet(){
+  const from=parseInt($('expFrom').value), to=parseInt($('expTo').value);
+  if(!isNaN(from)||!isNaN(to)){
+    const lo=isNaN(from)?1:Math.max(1,from), hi=isNaN(to)?sets.length:Math.min(sets.length,to);
+    return sets.filter(s=>s.order+1>=lo && s.order+1<=hi);
+  }
+  return sets;
+}
+async function exportZip(list){
+  list=list||rangeSet(); if(!list.length){ toast('没有可导出的套装'); return; }
+  try{ await ensureJSZip(); }catch(e){ toast('压缩组件加载失败，请检查网络'); return; }
+  const zip=new JSZip();
+  let cnt=0;
+  const btn=$('btnExport'); if(btn){btn.disabled=true; btn.innerHTML='<span class="spin"></span> 正在打包…';}
+  try{
+    for(const s of list){
+      const folder=zip.folder(esc(asBase(s)));
+      for(const a of ANGLES){ const o=photos[s.id+'#ov_'+a.k]; if(o){ folder.file(esc(asBase(s))+a.sfx+'.jpg', o.blob); cnt++; } }
+      for(const it of (s.items||[])){
+        for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p){ folder.file(esc(asBase(it))+a.sfx+'.jpg', p.blob); cnt++; } }
+      }
+      if(list.indexOf(s)%20===0) await new Promise(r=>setTimeout(r,0));
+    }
+    if(cnt===0){ toast('所选范围内还没有照片'); if(btn){btn.disabled=false; btn.textContent='⬇ 打包下载照片 (ZIP)';} return; }
+    const u8=await zip.generateAsync({type:'uint8array',compression:'STORE'}, meta=>{ if(btn) btn.innerHTML='<span class="spin"></span> 打包 '+Math.round(meta.percent)+'%'; });
+    await writeBytesOut(u8, '套装照片_'+new Date().toISOString().slice(0,10)+'.zip', 'application/zip', p=>{ if(btn) btn.innerHTML='<span class="spin"></span> 写入 '+p+'%'; });
+    toast('已导出 '+cnt+' 张照片');
+  }catch(e){ toast('导出失败：'+e.message); }
+  if(btn){btn.disabled=false; btn.textContent='⬇ 打包下载照片 (ZIP)';}
+}
+function base64FromArrayBuffer(buf){
+  let binary=''; const bytes=new Uint8Array(buf); const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH){ binary+=String.fromCharCode.apply(null, bytes.subarray(i,i+CH)); }
+  return btoa(binary);
+}
+/* V70 防闪退核心：旧版把整个 ZIP「arrayBuffer -> 完整 base64 字符串 -> 切块传」，
+   4K 照片几十张时内存峰值上 GB，安卓 WebView 直接被系统 OOM 杀掉（表现为闪退），
+   且同步 for 循环几百次 JSBridge 调用会长时间占住主线程导致 ANR。
+   现改为按 384KB 原始字节流式切片、逐块 btoa 后立刻交给原生写盘，每块用完即弃；
+   内存恒定约 1MB，每 4 块让出一次主线程。384*1024 能被 3 整除，每块 base64 无中间 padding。 */
+async function streamWriteBytes(u8, name, mime, onProgress){
+  if(!(window.Android && typeof window.Android.saveFileStart==='function')) return false;
+  const CH=384*1024;
+  let started=false;
+  try{
+    window.Android.saveFileStart(name); started=true;
+    for(let i=0,blk=0;i<u8.length;i+=CH,blk++){
+      const slice=u8.subarray(i, Math.min(i+CH, u8.length));
+      let bin='';
+      for(let j=0;j<slice.length;j+=0x8000) bin+=String.fromCharCode.apply(null, slice.subarray(j,j+0x8000));
+      window.Android.saveFileAppend(name, btoa(bin));
+      bin=null;
+      if(onProgress) onProgress(Math.min(100, Math.round((i+slice.length)/u8.length*100)));
+      if(blk%4===3) await new Promise(r=>setTimeout(r,0)); // 让出主线程，避免 ANR
+    }
+    window.Android.saveFileFinish(name, mime||'application/octet-stream');
+    return true;
+  }catch(e){
+    if(started){ try{ window.Android.saveFileFinish(name, mime||'application/octet-stream'); }catch(_){} }
+    return false;
+  }
+}
+function fallbackDownload(blob,name){
+  const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function writeBytesOut(u8,name,mime,onProgress){
+  if(await streamWriteBytes(u8,name,mime,onProgress)) return 'android';
+  fallbackDownload(new Blob([u8],{type:mime||'application/octet-stream'}), name);
+  return 'browser';
+}
+/* 导出落地：安卓端（window.Android 桥接）流式写入手机 Download 目录；其他环境走浏览器下载。 */
+async function downloadBlob(blob,name){
+  const u8=new Uint8Array(await blob.arrayBuffer());
+  const how=await writeBytesOut(u8, name, blob.type||'application/octet-stream');
+  if(how==='android') toast('正在导出到手机存储，请稍候在文件管理器查看');
+}
+/* ===== 实时同步到文件夹（安卓 APK 专属）：把照片以真实图片文件增量写入手机文件夹 ===== */
+async function createFolder(){
+  if(!(window.Android && typeof window.Android.syncFolderStart==='function')){
+    toast('当前环境不支持文件夹同步，请使用安卓 APK'); return;
+  }
+  const name=($('syncFolderName').value||'产品拍摄套件归档').trim()||'产品拍摄套件归档';
+  window.Android.syncFolderStart(name);
+  const hint=$('syncPathHint');
+  if(hint) hint.innerHTML='已创建/打开文件夹：<b>'+escHtml(name)+'</b>。之后点“同步照片”即可每日增量更新；点“📂 打开此文件夹”可在手机文件管理器里直接跳到该目录。';
+  toast('文件夹已就绪：'+name);
+  autoSyncEnabled=true; try{ localStorage.setItem('sp_autoSync','1'); }catch(_){}
+}
+async function openFolder(){
+  if(!(window.Android && typeof window.Android.openFolder==='function')){
+    toast('当前环境不支持打开文件夹，请使用安卓 APK'); return;
+  }
+  window.Android.openFolder();
+}
+async function syncToFolder(quiet){
+  if(!(window.Android && typeof window.Android.syncFolderStart==='function')){
+    toast('当前环境不支持文件夹同步，请使用安卓 APK 或用 ZIP 导出'); return;
+  }
+  const inp=$('syncFolderName');
+  const saved=(localStorage.getItem('sp_syncFolder')||'').trim();
+  const name=((inp&&inp.value)||saved||'产品拍摄套件归档').trim()||'产品拍摄套件归档';
+  if(inp) inp.value=name;
+  try{ localStorage.setItem('sp_syncFolder', name); }catch(_){}
+  try{
+    window.Android.syncFolderStart(name); // 确保工作文件夹存在
+    let map={}; try{ map=JSON.parse(localStorage.getItem('sp_syncMap')||'{}'); }catch(_){}
+    // 收集全部照片（整体 2 个面 + 每个单品 2 个面）
+    const items=[];
+    for(const s of sets){
+      const base=esc(asBase(s));
+      for(const a of ANGLES){ const o=photos[s.id+'#ov_'+a.k]; if(o) items.push({rel:base+'/'+base+a.sfx+'.jpg', id:s.id+'#ov_'+a.k, ts:o.ts, blob:o.blob}); }
+      for(const it of (s.items||[])){
+        const ib=esc(asBase(it));
+        for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p) items.push({rel:base+'/'+ib+a.sfx+'.jpg', id:it.id+'#'+a.k, ts:p.ts, blob:p.blob}); }
+      }
+    }
+    let added=0, updated=0, skipped=0, failed=0;
+    for(const it of items){
+      const old=map[it.id];
+      if(old===it.ts){ skipped++; continue; } // 未变化则跳过（增量核心）
+      try{
+        const buf=await it.blob.arrayBuffer();
+        const b64=base64FromArrayBuffer(buf);
+        const CH=512*1024; let ok=true;
+        for(let i=0;i<b64.length;i+=CH){ if(!window.Android.syncFolderWrite(it.rel, b64.substr(i,CH))){ ok=false; break; } }
+        if(ok){ map[it.id]=it.ts; if(old===undefined) added++; else updated++; }
+        else failed++;
+      }catch(e){ failed++; }
+    }
+    window.Android.syncFolderFinish();
+    try{ localStorage.setItem('sp_syncMap', JSON.stringify(map)); }catch(_){}
+    try{ localStorage.setItem('sp_lastSyncDate', todayStr()); localStorage.setItem('sp_autoSync','1'); autoSyncEnabled=true; }catch(_){}
+    const hint=$('syncPathHint');
+    if(hint) hint.innerHTML='上次同步：'+new Date().toLocaleString()+' · 新增 '+added+' · 更新 '+updated+' · 跳过 '+skipped+(failed?(' · 失败 '+failed):'');
+    if(!quiet) toast('同步完成：新增 '+added+' · 更新 '+updated+(failed?(' · 失败 '+failed):''));
+  }catch(e){ toast('同步失败：'+e.message); }
+}
+function checkSyncGuard(){
+  const banner=$('syncGuard'); if(!banner) return;
+  if(!(autoSyncEnabled && LOCAL_APP)){ banner.classList.add('hidden'); return; }
+  let cnt=0; for(const k in photos) if(photos[k]&&photos[k].blob) cnt++;
+  const c=$('sgCount'); if(c) c.textContent=cnt+' 张';
+  const last=(localStorage.getItem('sp_lastSyncDate')||'');
+  if(cnt>0 && last!==todayStr()) banner.classList.remove('hidden');
+  else banner.classList.add('hidden');
+}
+
+function resetSync(){
+  if(!confirm('确定重置同步记录吗？\n仅清除“已同步”的缓存记录，照片不会被删除；之后同步将全量重导。')) return;
+  try{ localStorage.removeItem('sp_syncMap'); }catch(_){}
+  toast('已重置同步记录，下次同步将全量写入');
+}
+function csvCell(x){ return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'; }
+function p2(n){ return String(n).padStart(2,'0'); }
+function dayKey(ts){ const d=new Date(ts); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function fmtTs(ts){ const d=new Date(ts); return dayKey(ts)+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
+function fmtHm(ts){ const d=new Date(ts); return p2(d.getHours())+':'+p2(d.getMinutes()); }
+/* V76：报表文本生成与「落地导出」分离，手动导出与邮件周报共用同一口径 */
+function buildProgressCsvText(list){
+  list=list||sets;
+  // 原 8 列位置不变，末尾追加「分类」「拍摄完成时间」两列
+  const lines=['序号,套装AS,套装名称,整体已拍面,单品数,单品已拍面,总照片数,状态,分类,拍摄完成时间'];
+  let n=0;
+  // 每日汇总：日期 -> {setN, itemN, first, last, photos}
+  const dayMap={};
+  for(const k in photos){
+    const p=photos[k]; if(!p||!p.ts) continue;
+    const dk=dayKey(p.ts); const r=dayMap[dk]||(dayMap[dk]={setN:0,itemN:0,first:p.ts,last:p.ts,photos:0});
+    r.photos++; if(p.ts<r.first) r.first=p.ts; if(p.ts>r.last) r.last=p.ts;
+  }
+  for(const s of list){
+    n++;
+    const real=isRealSet(s);
+    const oc=overallCount(s); const pc=partCount(s); const total=setPhotoCount(s); const cnt=(s.items||[]).length;
+    const st=setState(s); const stTxt=st==='done'?'已完成':st==='doing'?'进行中':'未开始';
+    const ts=completionTs(s);
+    // V78：分数写成文字，避免 Excel/WPS 把「2/2」「4/8」自动转成日期（显示为 2月2日）
+    const overallTxt='已拍'+oc+'面/共'+MAX_ANGLES+'面';
+    const partTxt='已拍'+pc+'面/共'+(cnt*MAX_ANGLES)+'面';
+    lines.push([n, s.asNo, s.name||'', overallTxt, cnt, partTxt, total, stTxt,
+                real?'套装':'单品', ts?fmtTs(ts):''].map(csvCell).join(','));
+    if(st==='done' && ts){ // 已完成物料计入当天的「完成」数
+      const dk=dayKey(ts); const r=dayMap[dk]||(dayMap[dk]={setN:0,itemN:0,first:ts,last:ts,photos:0});
+      if(real) r.setN++; else r.itemN++;
+    }
+  }
+  // V75：按天汇总（每天一行，列出当天完成拍摄的时间段）
+  lines.push('');
+  lines.push(['【每日拍摄完成汇总】'].map(csvCell).join(','));
+  lines.push(['日期','完成套装数','完成单品数','完成物料合计','拍摄时间段','当天照片数'].map(csvCell).join(','));
+  Object.keys(dayMap).sort().forEach(dk=>{
+    const r=dayMap[dk];
+    lines.push([dk, r.setN, r.itemN, r.setN+r.itemN, fmtHm(r.first)+'~'+fmtHm(r.last), r.photos].map(csvCell).join(','));
+  });
+  return '\ufeff'+lines.join('\n');
+}
+async function exportCsv(list){
+  const text=buildProgressCsvText(list||sets);
+  const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+  downloadBlob(blob,'拍摄进度报表_'+dayKey(Date.now())+'.csv');
+  toast('进度报表已下载');
+}
+
+/* ================= V76 每周五进度周报邮件 ================= */
+function mailBridge(){ return (window.Android && typeof window.Android.mailCacheStart==='function') ? window.Android : null; }
+function mailWeekStart(){ const d=new Date(); d.setHours(0,0,0,0); const diff=(d.getDay()===0?6:d.getDay()-1); d.setDate(d.getDate()-diff); return d.getTime(); }
+function mailStats(){
+  const realSets=sets.filter(isRealSet), alone=sets.filter(isStandaloneItem);
+  const done=realSets.filter(s=>setState(s)==='done').length;
+  const itemDone=alone.filter(s=>setState(s)==='done').length;
+  let subTotal=0; for(const s of realSets) subTotal += (s.items||[]).length;
+  const photoTotal=Object.keys(photos).length;
+  const w0=mailWeekStart();
+  const weekSet=realSets.filter(s=>setState(s)==='done'&&completionTs(s)>=w0).length;
+  const weekItem=alone.filter(s=>setState(s)==='done'&&completionTs(s)>=w0).length;
+  let weekPhotos=0; for(const k in photos){ if(photos[k]&&photos[k].ts&&photos[k].ts>=w0) weekPhotos++; }
+  const progressTotal=realSets.length+alone.length, progressDone=done+itemDone;
+  const rate=progressTotal?Math.round(progressDone/progressTotal*100):0;
+  return {realSets,alone,done,itemDone,subTotal,photoTotal,w0,weekSet,weekItem,weekPhotos,rate,progressTotal,progressDone};
+}
+function buildMailSummary(){
+  const st=mailStats();
+  const wd=new Date(st.w0);
+  const wEnd=dayKey(Date.now());
+  const L=[];
+  L.push('产品拍摄进度周报 · '+wEnd);
+  L.push('');
+  L.push('【总进度】');
+  L.push('整体完成率：'+st.rate+'%（按 总套装 '+st.realSets.length+' + 总单品 '+st.alone.length+' = '+st.progressTotal+' 件物料计，已完成 '+st.progressDone+' 件）');
+  L.push('套装：已完成 '+st.done+' / 共 '+st.realSets.length+' 套');
+  L.push('独立单品：已完成 '+st.itemDone+' / 共 '+st.alone.length+' 件');
+  L.push('套装内子件：共 '+st.subTotal+' 件');
+  L.push('照片总数：'+st.photoTotal+' 张');
+  L.push('');
+  L.push('【本周完成】'+dayKey(st.w0)+' ~ '+wEnd);
+  L.push('完成套装 '+st.weekSet+' 套 · 完成单品 '+st.weekItem+' 件 · 新增照片 '+st.weekPhotos+' 张');
+  // 本周每日明细（只列有拍摄的天）
+  const days={};
+  for(const k in photos){ const p=photos[k]; if(!p||!p.ts||p.ts<st.w0) continue;
+    const dk=dayKey(p.ts); const r=days[dk]||(days[dk]={n:0,first:p.ts,last:p.ts});
+    r.n++; if(p.ts<r.first)r.first=p.ts; if(p.ts>r.last)r.last=p.ts; }
+  const dks=Object.keys(days).sort();
+  if(dks.length){
+    L.push('');
+    L.push('【本周每日拍摄】');
+    dks.forEach(dk=>L.push('  '+dk+'  '+days[dk].n+' 张  '+fmtHm(days[dk].first)+'~'+fmtHm(days[dk].last)));
+  }
+  L.push('');
+  L.push('完整明细见附件 CSV：每行含分类与拍摄完成时间，末尾附每日拍摄完成汇总。');
+  L.push('（本邮件由「套装拍照流水线」自动生成）');
+  return L.join('\n');
+}
+function bytesToB64(u8){
+  let bin='';
+  for(let j=0;j<u8.length;j+=0x8000) bin+=String.fromCharCode.apply(null,u8.subarray(j,j+0x8000));
+  return btoa(bin);
+}
+/* 把最新报表与摘要写入应用私有目录，后台定时任务无需 WebView 也能取到数据 */
+async function refreshMailCache(){
+  const A=mailBridge(); if(!A) return false;
+  try{
+    const csvText=buildProgressCsvText(sets);
+    const u8=new Uint8Array(await new Blob([csvText]).arrayBuffer());
+    A.mailCacheStart();
+    const CH=128*1024;
+    for(let i=0,blk=0;i<u8.length;i+=CH,blk++){
+      A.mailCacheAppend(bytesToB64(u8.subarray(i,Math.min(i+CH,u8.length))));
+      if(blk%4===3) await new Promise(r=>setTimeout(r,0));
+    }
+    const sum=new Uint8Array(await new Blob([buildMailSummary()]).arrayBuffer());
+    A.mailCacheFinish(bytesToB64(sum));
+    return true;
+  }catch(e){
+    try{ A.mailCacheFinish(''); }catch(_){}
+    return false;
+  }
+}
+let _mailCacheTimer=null;
+function queueMailCache(){
+  if(!mailBridge()) return;
+  clearTimeout(_mailCacheTimer);
+  _mailCacheTimer=setTimeout(()=>{ refreshMailCache().catch(()=>{}); }, 1200);
+}
+let BACKUP_VOL_MAX = 40*1024*1024; // 每卷照片上限 40MB；调小可测试分卷，照片再多也不会 OOM
+async function exportBackup(){
+  try{ await ensureJSZip(); }catch(e){ toast('压缩组件加载失败，请检查网络'); return; }
+  const prog=$('backupProgress');
+  const setProg=t=>{ if(prog) prog.textContent=t; };
+  try{
+    // 直接用已加载在内存中的 photos 对象，不再 allPhotos() 从 IndexedDB 全量二次读取（旧版闪退帮凶之一）
+    const recs=Object.values(photos).filter(p=>p&&p.blob);
+    const meta={ sets, settings, exportedAt:new Date().toISOString(), photoCount:recs.length };
+    // 按体积自动分卷：每卷一个独立完整 ZIP（都带 data.json，任一一卷单独也可恢复清单）
+    const vols=[]; let cur=[], curSize=0;
+    for(const p of recs){
+      const sz=p.blob.size||0;
+      if(cur.length && curSize+sz>BACKUP_VOL_MAX){ vols.push(cur); cur=[]; curSize=0; }
+      cur.push(p); curSize+=sz;
+    }
+    if(cur.length||!vols.length) vols.push(cur);
+    const total=vols.length, date=new Date().toISOString().slice(0,10);
+    setProg('准备备份：'+recs.length+' 张照片，分 '+total+' 卷…');
+    await new Promise(r=>setTimeout(r,0));
+    let written=0;
+    for(let vi=0; vi<total; vi++){
+      const zip=new JSZip();
+      zip.file('data.json', JSON.stringify(Object.assign({}, meta, {partIndex:vi+1, partTotal:total})));
+      const ph=zip.folder('photos');
+      for(const p of vols[vi]) ph.file(esc(p.id)+'.jpg', p.blob);
+      const u8=await zip.generateAsync({type:'uint8array',compression:'STORE'}, m=>{
+        setProg('第 '+(vi+1)+'/'+total+' 卷：打包 '+Math.round(m.percent)+'%');
+      });
+      const name = total===1 ? ('拍照流水线备份_'+date+'.zip')
+                             : ('拍照流水线备份_'+date+'_第'+(vi+1)+'卷(共'+total+'卷).zip');
+      setProg('第 '+(vi+1)+'/'+total+' 卷：写入手机存储…');
+      const how=await writeBytesOut(u8, name, 'application/zip', p=>{
+        setProg('第 '+(vi+1)+'/'+total+' 卷：写入 '+p+'%');
+      });
+      written++;
+      await new Promise(r=>setTimeout(r,150)); // 卷间让出，便于回收上一卷内存
+    }
+    setProg('');
+    if(total===1) toast('备份完成（'+recs.length+' 张照片）'+(written?'，已保存到手机存储':''));
+    else toast('备份完成：共 '+total+' 卷 / '+recs.length+' 张照片\n请全部保留，恢复时一次多选所有卷');
+  }catch(e){
+    setProg('');
+    toast('备份失败：'+(e&&e.message||e)); console.error(e);
+  }
+}
+function importBackup(){ $('backupInput').click(); }
+async function onBackupPicked(input){
+  const files=Array.from(input.files||[]); if(!files.length) return;
+  try{ await ensureJSZip(); }catch(e){ toast('压缩组件加载失败，请检查网络'); return; }
+  const prog=$('backupProgress');
+  const setProg=t=>{ if(prog) prog.textContent=t; };
+  try{
+    let first=true, cnt=0, setCnt=0, used=0;
+    for(let fi=0; fi<files.length; fi++){
+      const f=files[fi];
+      setProg('正在恢复 '+(fi+1)+'/'+files.length+' …');
+      const zip=await JSZip.loadAsync(f);
+      const dj=zip.file('data.json'); if(!dj){ toast('跳过：'+f.name+' 缺少 data.json'); continue; }
+      const data=JSON.parse(await dj.async('string'));
+      if(first){ // 仅第一卷清空并导入清单，后续卷只追加照片，避免互相清空
+        await clearSets();
+        const all=await allPhotos(); for(const p of all) await delPhoto(p.id);
+        for(const s of (data.sets||[])) if(!s.items) s.items=[];
+        await putSets(data.sets||[]); setCnt=(data.sets||[]).length;
+        if(data.settings) await setMeta('settings',data.settings);
+        first=false;
+      }
+      const phFolder=zip.folder('photos');
+      for(const name in phFolder.files){
+        const zf=phFolder.files[name]; if(zf.dir) continue;
+        if(!/\.jpg$/i.test(name)) continue; // V70：folder.files 会带上顶层 data.json 等非照片文件，须跳过，否则会往照片库塞垃圾记录
+        const blob=await zf.async('blob');
+        // V70 修正：JSZip folder.files 的键可能是完整路径 'photos/xxx.jpg'，
+        // 旧版未去前缀会把照片存成 'photos/S1#ov_a1'，导致恢复后照片查不到。
+        const id0=name.replace(/^photos\//,'').replace(/\.jpg$/i,'');
+        let id=id0, type='angle', itemId=null, setId='';
+        if(id0.endsWith('#overall')){ id=id0.replace(/#overall$/,'#ov_a1'); type='overall'; setId=id0.replace(/#overall$/,''); }
+        else if(id0.endsWith('#part')){ id=id0.replace(/#part$/,'#a1'); type='angle'; itemId=id0.replace(/#part$/,'');
+          setId=(data.sets||[]).find(s=>s.items&&s.items.some(it=>it.id===itemId))?.id||''; }
+        else if(id0.endsWith('#ov_a1')||id0.endsWith('#ov_a2')){ type='overall'; setId=id0.split('#')[0]; }
+        else if(/#a[12]$/.test(id0)){ type='angle'; itemId=id0.split('#')[0]; setId=(data.sets||[]).find(s=>s.items&&s.items.some(it=>it.id===itemId))?.id||''; }
+        await putPhoto({id,blob,ts:Date.now(),type,setId,itemId}); cnt++;
+      }
+      used++;
+      await new Promise(r=>setTimeout(r,0));
+    }
+    await refreshData();
+    setProg('');
+    toast('已恢复 '+setCnt+' 个套装、'+cnt+' 张照片'+(used>1?'（合并 '+used+' 个分卷）':''));
+  }catch(e){ setProg(''); toast('恢复失败：'+(e&&e.message||e)); console.error(e); }
+  input.value='';
+}
+let __clearArmed=false;
+async function clearAll(){
+  if(!__clearArmed){
+    __clearArmed=true;
+    toast('⚠ 再点一次确认：将清空全部套装与照片，不可恢复！建议先「备份」');
+    setTimeout(()=>{ __clearArmed=false; }, 4000);
+    return;
+  }
+  __clearArmed=false;
+  await clearSets();
+  const all=await allPhotos(); for(const p of all) await delPhoto(p.id);
+  await refreshData();
+  toast('已清空全部数据');
+}
+async function refreshData(){ await migratePhotos(); sets=await loadSets(); photos={}; const all=await allPhotos(); for(const p of all) photos[p.id]=p; renderSetList(); renderStats(); pushBoardQueue(); refreshBoardPanel(); }
+// 旧版数据迁移：将 #overall → #ov_a1（整体正面）、#part → #a1（单品正面），避免改版后旧照片丢失
+async function migratePhotos(){
+  const flag=await getMeta('mig_v63'); if(flag&&flag.v) return;
+  for(const p of await allPhotos()){
+    let nk=null, np=null;
+    if(p.id.endsWith('#overall')){ nk=p.id.replace('#overall','#ov_a1'); np=Object.assign({},p,{id:nk,type:'overall'}); }
+    else if(p.id.endsWith('#part')){ nk=p.id.replace('#part','#a1'); np=Object.assign({},p,{id:nk,type:'angle',itemId:p.itemId||p.id.split('#')[0]}); }
+    if(nk){ await putPhoto(np); await delPhoto(p.id); }
+  }
+  await setMeta('mig_v63',{v:1});
+}
+
+/* ================= 初始化 ================= */
+// 拍摄面的“拍/重拍/删除”按钮已改为套装/单品角度位内联 onclick（shootAngle / deleteAngle），无需统一绑定
+
+(async function init(){
+  try{ await openDB(); }catch(e){ toast('无法打开本地存储：'+e.message); }
+  await refreshData();
+  await loadSettings();
+  loadMailConfig();          // V76：回填邮件设置并刷新状态
+  queueMailCache();          // V76：启动即生成首份报表缓存
+  try{ autoSyncEnabled = localStorage.getItem('sp_autoSync')==='1'; }catch(_){}
+  checkSyncGuard();
+  // 仅安卓 APK 显示原生相关按钮（文件夹同步）
+  if(LOCAL_APP){ try{ document.querySelectorAll('.only-android').forEach(e=>e.style.display=''); }catch(_){} }
+  setTimeout(()=>toast(verShort()+' · 打开扫一扫会自动切换到主摄/广角'), 600); // 启动提示当前版本，便于确认已安装最新版
+  // 后台预热 OCR 引擎，点扫一扫时引擎已就绪，显著降低首次打开延迟
+  setTimeout(()=>{ ensureTess().catch(()=>{}); }, 2000);
+  // 切后台自动释放摄像头：避免页面切到后台时相机被长期占用，切回后黑屏/NotReadableError
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ releaseAllCameras(); } else { if(autoSyncEnabled && LOCAL_APP) syncToFolder(true).catch(()=>{}); checkSyncGuard(); queueMailCache(); } });
+  window.addEventListener('pagehide', ()=> releaseAllCameras());
+})();
+</script>
+</body>
+</html>
