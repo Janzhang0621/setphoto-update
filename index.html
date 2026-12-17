@@ -1013,8 +1013,8 @@
 
 <nav>
   <div class="tab on" data-t="home" onclick="go('home')"><span class="ic">🏠</span>工作台</div>
-  <button class="nav-scan" onclick="startLiveScan()" title="扫一扫识别 AS 号"><span class="ns-ic">📷</span><span class="ns-tx">扫一扫</span></button>
   <div class="tab" data-t="board" onclick="go('board')"><span class="ic">📺</span>看板</div>
+  <button class="nav-scan" onclick="startLiveScan()" title="扫一扫识别 AS 号"><span class="ns-ic">📷</span><span class="ns-tx">扫一扫</span></button>
   <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic">📊</span>进度</div>
   <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic">⚙️</span>设置</div>
 </nav>
@@ -1119,7 +1119,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261216-99'; // V99：进度口径改为总任务(套装+独立单品) + 工具栏精简 + 导航中间凸起扫码按钮
+const BUILD = '20261216-100'; // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 function verShort(){ return 'V'+((BUILD.split('-').pop()||BUILD).replace(/^v/i,'')); }
 
 /* ================= V94 在线热更新 ================= */
