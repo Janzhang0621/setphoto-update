@@ -53,9 +53,11 @@
 
   main{padding:10px;}
   .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
-  .search{flex:1; min-width:140px;}
-  /* V97：工作台清单选择器——与搜索框同排，宽度自适应不挤占搜索框 */
-  .list-sel{flex:0 1 auto; width:auto; max-width:46%; min-width:120px; text-overflow:ellipsis;}
+  .search{flex:1; min-width:110px;}
+  /* V99：工作台工具栏——清单选择器缩小让位给搜索框，搜索/清除紧凑同排 */
+  .toolbar.home-toolbar{gap:6px; flex-wrap:nowrap;}
+  .list-sel{flex:0 1 auto; width:auto; max-width:38%; min-width:92px; font-size:12px; text-overflow:ellipsis;}
+  .list-sel option{font-size:12px;}
 
   input[type=text],input[type=number],select,textarea{
     background:var(--bg2); border:1px solid var(--line); color:var(--text);
@@ -66,7 +68,7 @@
   .set-list{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
   .set-item{
     position:relative;
-    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; padding-right:34px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px;
     box-shadow:0 1px 3px rgba(0,0,0,.35);
     display:flex; align-items:center; gap:10px;
   }
@@ -81,16 +83,7 @@
   .set-item.edit .mini{width:100%; padding:8px 10px; font-size:14px; border-radius:9px;}
   .set-item .btn.danger{background:rgba(239,68,68,.15); border-color:rgba(239,68,68,.4); color:#fca5a5; flex-shrink:0;}
   .set-item .btn.danger:active{background:rgba(239,68,68,.3);}
-  /* 右上角隐形式删除（×），降低误触 */
   .set-right{display:flex; align-items:center; gap:6px; flex-shrink:0;}
-  .set-del{
-    position:absolute; top:5px; right:5px;
-    width:24px; height:24px; border-radius:50%; border:none;
-    background:transparent; color:var(--muted); opacity:.3;
-    font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center;
-    cursor:pointer; -webkit-tap-highlight-color:transparent;
-  }
-  .set-del:active{opacity:1; color:#fff; background:var(--err);}
   .badge{font-size:11px; padding:2px 8px; border-radius:999px; font-weight:700; white-space:nowrap;}
   .badge.done{background:rgba(34,197,94,.15); color:var(--ok);}
   .badge.doing{background:rgba(245,158,11,.15); color:var(--warn);}
@@ -159,6 +152,19 @@
   nav .tab{flex:1; text-align:center; padding:6px 2px; border-radius:12px; cursor:pointer; color:var(--muted); font-size:10px;}
   nav .tab .ic{font-size:16px; display:block; line-height:1;}
   nav .tab.on{color:var(--accent); font-weight:700; background:rgba(56,189,248,.08);}
+  /* V99：中间凸起的大扫码按钮——不加 .tab，不参与 go() 的页面高亮 */
+  nav .nav-scan{
+    flex:0 0 auto; align-self:center; margin:0 3px; padding:0;
+    width:50px; height:50px; border-radius:50%; border:3px solid var(--bg2);
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#082f49; cursor:pointer; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; line-height:1;
+    transform:translateY(-10px); box-shadow:0 4px 14px rgba(56,189,248,.45);
+    -webkit-tap-highlight-color:transparent;
+  }
+  nav .nav-scan .ns-ic{font-size:19px; display:block;}
+  nav .nav-scan .ns-tx{font-size:9px; display:block; margin-top:1px; font-weight:700;}
+  nav .nav-scan:active{transform:translateY(-8px) scale(.94);}
 
   .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-top:10px;}
   .panel h3{font-size:14px; margin-bottom:10px;}
@@ -475,7 +481,7 @@
     <div class="hero-card">
       <div class="hero-eyebrow">SHOOTING OVERVIEW</div>
       <div class="hero-title">拍摄进度总览</div>
-      <div class="hero-sub">每一套都清晰在握 · 进度实时同步<span id="heroListTag"></span></div>
+      <div class="hero-sub">每一项都清晰在握 · 进度实时同步<span id="heroListTag"></span></div>
       <div class="hero-main">
         <div class="hero-ring">
           <svg viewBox="0 0 118 118">
@@ -487,13 +493,13 @@
         </div>
         <div class="hero-metrics">
           <div class="hero-metric"><b id="ovDone">0</b><span>已完成</span></div>
-          <div class="hero-metric"><b id="ovTotal">0</b><span>总套装</span></div>
+          <div class="hero-metric"><b id="ovTotal">0</b><span>总任务</span></div>
+          <div class="hero-metric"><b id="ovSet">0</b><span>套装</span></div>
           <div class="hero-metric"><b id="ovItem">0</b><span>单品</span></div>
-          <div class="hero-metric"><b id="ovPhoto">0</b><span>照片</span></div>
         </div>
       </div>
       <div class="hero-bar"><i id="ovBar"></i></div>
-      <div class="hero-foot"><span>今日新增 <b id="ovToday">0</b> 张</span><span>已完成 / 全部套装</span></div>
+      <div class="hero-foot"><span>今日新增 <b id="ovToday">0</b> 张 · 照片 <b id="ovPhoto">0</b> 张</span><span>已完成 / 总任务</span></div>
     </div>
     <div class="stats" id="statsBar" style="padding:0 0 4px;">
       <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
@@ -501,23 +507,14 @@
       <div class="stat" data-f="todo" onclick="setFilter('todo')"><div class="num c-warn" id="stTodo">0</div><div class="lbl">未完成</div></div>
       <div class="stat info"><div class="num c-purple" id="stPhoto">0</div><div class="lbl">已拍照片</div></div>
     </div>
-    <div class="toolbar">
-      <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选套装"><option value="">全部清单（共 0 套）</option></select>
+    <div class="toolbar home-toolbar">
+      <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选"><option value="">全部 (0)</option></select>
       <input type="text" class="search" id="searchInput" placeholder="搜索 套装 AS 号…" oninput="renderSetList()" />
-      <button class="btn" onclick="startLiveScan()" title="打开摄像头，识别框内 AS 号并填入搜索框"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px;"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/><line x1="3.5" y1="12" x2="20.5" y2="12"/></svg>扫一扫</button>
-      <button class="btn" onclick="resetSearch()">清空</button>
+      <button class="btn" onclick="resetSearch()" title="清除搜索与筛选条件">✕ 清除</button>
     </div>
     <div class="muted" id="listHint" style="margin-top:4px;"></div>
     <div class="set-list" id="setList"></div>
     <div class="toolbar" id="pager"></div>
-    <div class="panel" style="margin-top:14px;">
-      <h3>导出当前列表</h3>
-      <div class="hint" id="curExpHint"></div>
-      <div class="toolbar">
-        <button class="btn block" onclick="exportZip(currentList())">⬇ 导出照片 (ZIP)</button>
-        <button class="btn block" onclick="exportCsv(currentList())">⬇ 导出清单 (CSV)</button>
-      </div>
-    </div>
   </section>
 
   <!-- V96 副屏看板（从设置页前置为一级页面） -->
@@ -1016,6 +1013,7 @@
 
 <nav>
   <div class="tab on" data-t="home" onclick="go('home')"><span class="ic">🏠</span>工作台</div>
+  <button class="nav-scan" onclick="startLiveScan()" title="扫一扫识别 AS 号"><span class="ns-ic">📷</span><span class="ns-tx">扫一扫</span></button>
   <div class="tab" data-t="board" onclick="go('board')"><span class="ic">📺</span>看板</div>
   <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic">📊</span>进度</div>
   <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic">⚙️</span>设置</div>
@@ -1121,7 +1119,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261216-98'; // V98：副屏看板实时预览已拍照片 + QA 修复(新建套装清单归属/切换清单标签/详情页删除/缩略图点击与FIFO淘汰)
+const BUILD = '20261216-99'; // V99：进度口径改为总任务(套装+独立单品) + 工具栏精简 + 导航中间凸起扫码按钮
 function verShort(){ return 'V'+((BUILD.split('-').pop()||BUILD).replace(/^v/i,'')); }
 
 /* ================= V94 在线热更新 ================= */
@@ -1191,13 +1189,13 @@ function selectList(id){
   el.value=(id && lists.some(l=>l.id===id)) ? id : '';
   const tag=$('heroListTag'); if(tag) tag.textContent = el.value ? ' · 当前：'+listNameOf(el.value) : '';
 }
-/* 刷新清单选择器选项：全部清单(共 N 套) + 每份清单 清单名(N 套)；数量按当前 sets 实时计算，保持已有选中项 */
+/* 刷新清单选择器选项：全部 (N) + 每份清单 清单名 (N)；数量按当前 sets 实时计算，保持已有选中项 */
 function renderListSel(){
   const el=$('listSel'); if(!el) return;
   const prev=el.value;
   const cnt={}; for(const s of sets){ const id=s.listId||DEFAULT_LIST_ID; cnt[id]=(cnt[id]||0)+1; }
-  let html=`<option value="">全部清单（共 ${sets.length} 套）</option>`;
-  for(const l of lists){ const n=cnt[l.id]||0; if(!n) continue; html+=`<option value="${escHtml(l.id)}">${escHtml(l.name||DEFAULT_LIST_NAME)}（${n} 套）</option>`; }
+  let html=`<option value="">全部 (${sets.length})</option>`;
+  for(const l of lists){ const n=cnt[l.id]||0; if(!n) continue; html+=`<option value="${escHtml(l.id)}">${escHtml(l.name||DEFAULT_LIST_NAME)} (${n})</option>`; }
   el.innerHTML=html;
   selectList(prev);
 }
@@ -1804,18 +1802,18 @@ function forceReload(){ const u=new URL(location.href); u.searchParams.set('_', 
 
 /* ================= 统计与工作台 ================= */
 async function renderStats(){
-  // V97：选中具体清单时，hero 卡与统计条按该清单范围计算；选「全部清单」时按全部计算（进度页图表仍按全部）
+  // V99：总任务 = 真实套装 + 独立单品（与进度页 isRealSet/isStandaloneItem 分类口径一致）。
+  // 选中具体清单时按该清单范围统计，选「全部」时按全部；进度页图表始终按全部数据。
   const sc=scopedSets(), scoped=(sc!==sets);
+  const realSets=sc.filter(isRealSet), aloneItems=sc.filter(isStandaloneItem);
+  const setTotal=realSets.length, itemTotal=aloneItems.length;
+  const total=setTotal+itemTotal; // 总任务数（套装 + 独立单品）
   let done=0,doing=0;
   for(const s of sc){ const st=setState(s); if(st==='done')done++; else if(st==='doing')doing++; }
-  const todo=sc.length-done; // 未完成 = 非已完成
-  $('stTotal').textContent=sc.length; $('stDone').textContent=done; $('stTodo').textContent=todo;
-  // V97：顶部 header 已移除，不再操作 #headerSub（统计口径见下方进度概览）
-  // 进度概览：口径与进度页环形图一致 = (已完成套装+已完成单品)/(总套装+总单品)，
-  // 由于每个物料非套装即单品，等价于 已完成物料数 / 全部物料数。
-  const total=sc.length;
+  const todo=total-done; // 未完成 = 非已完成
+  $('stTotal').textContent=total; $('stDone').textContent=done; $('stTodo').textContent=todo;
+  // 顶部 header 已移除，不再操作 #headerSub
   const rate= total? Math.round(done/total*100):0;
-  let itemTotal=0; for(const s of sc) itemTotal += (s.items||[]).length;
   let photoTotal=0;
   // 今日新增照片（按照片 ts 计算）
   const t0=new Date(); t0.setHours(0,0,0,0); const t0ms=t0.getTime();
@@ -1831,7 +1829,8 @@ async function renderStats(){
   $('stPhoto').textContent=photoTotal;
   const setT=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
   setT('ovDone', done); setT('ovTotal', total); setT('ovRate', rate+'%');
-  setT('ovPhoto', photoTotal); setT('ovItem', itemTotal); setT('ovToday', todayN);
+  setT('ovSet', setTotal); setT('ovItem', itemTotal);
+  setT('ovPhoto', photoTotal); setT('ovToday', todayN);
   const bar=document.getElementById('ovBar'); if(bar) bar.style.width=rate+'%';
   const hring=document.getElementById('heroRingFg');
   if(hring){
@@ -1940,7 +1939,6 @@ async function renderSetList(){
   const start=listPage*PAGE, part=list.slice(start,start+PAGE);
   const box=$('setList'); box.innerHTML='';
   $('listHint').textContent = total? `共 ${total} 个套装${lname?'（清单：'+lname+'）':''}${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在 设置 → 数据管理 → 导入清单 上传清单，或加载示例数据。');
-  if($('curExpHint')){ const pc=list.reduce((a,s)=>a+setPhotoCount(s),0); $('curExpHint').textContent=`当前共 ${total} 个套装、${pc} 张照片，可一键导出下方数据。`; }
   for(const s of part){
     const pc=partCount(s), oc=overallCount(s), totalC=oc+pc, pct= setDone(s)?100: Math.round(totalC/Math.max(1,2*((s.items||[]).length+1))*100);
     const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
@@ -1956,11 +1954,8 @@ async function renderSetList(){
       <div class="set-right">
         ${badge}
         <button class="btn sm" data-act="open">查看</button>
-      </div>
-      <button class="set-del" data-act="clearFilter" title="清空搜索与筛选">×</button>`;
+      </div>`;
     div.querySelector('[data-act=open]').onclick=()=>openGallery(s.id);
-    // V80：列表卡片右上角 × 改为「清空当前筛选」，不再删除套装；删除套装移到详情页与删除单品放一起
-    div.querySelector('[data-act=clearFilter]').onclick=e=>{ e.stopPropagation(); resetSearch(); setFilter('all'); toast('已清空搜索与筛选'); };
     div.onclick=e=>{ if(e.target.tagName!=='BUTTON') openGallery(s.id); };
     box.appendChild(div);
   }
